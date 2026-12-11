@@ -1,0 +1,778 @@
+identity_id,national_id,employee_no,full_name,department,status,termination_date,previous_department,transfer_date,manager_id,feed_date
+ID-1001,121003339,E41001,Ananya Navon,Executive Office,Active,,,,,2026-12-11
+ID-1002,190636050,E41002,Assaf Rao,Finance,Active,,,,ID-1001,2026-12-11
+ID-1003,105301337,E41003,Nadav Rossi,Treasury,Active,,,,ID-1001,2026-12-11
+ID-1004,233049220,E41004,Nadav Grant,Payments Operations,Active,,,,ID-1001,2026-12-11
+ID-1005,393636006,E41005,Grace Navon,People & Payroll,Active,,,,ID-1001,2026-12-11
+ID-1006,231351941,E41006,Ariel Walsh,Sales,Active,,,,ID-1001,2026-12-11
+ID-1007,369097126,E41007,Mia Ronen,Customer Service,Active,,,,ID-1001,2026-12-11
+ID-1008,109689513,E41008,Itai Navon,Technology,Active,,,,ID-1001,2026-12-11
+ID-1009,289315335,E41009,Ivan Barak,Data & Analytics,Active,,,,ID-1001,2026-12-11
+ID-1010,216589903,E41010,Priya Hughes,Risk & Compliance,Active,,,,ID-1001,2026-12-11
+ID-1011,252582887,E41011,Ananya Brenner,Finance,Active,,,,ID-1002,2026-12-11
+ID-1012,308861004,E41012,Michal Morgan,Finance,Active,,,,ID-1011,2026-12-11
+ID-1013,189663610,E41013,Yoav Costa,Finance,Active,,,,ID-1011,2026-12-11
+ID-1014,259004786,E41014,Grace Brenner,Finance,Active,,,,ID-1011,2026-12-11
+ID-1015,217000892,E41015,Tomas Nasser,Finance,Active,,,,ID-1011,2026-12-11
+ID-1016,293113064,E41016,Liam Weiss,Finance,Active,,,,ID-1011,2026-12-11
+ID-1017,361237639,E41017,Michal Kaplan,Finance,Active,,,,ID-1011,2026-12-11
+ID-1018,141997213,E41018,Leo Harel,Finance,Active,,,,ID-1011,2026-12-11
+ID-1019,371665845,E41019,Roni Duarte,Finance,Active,,,,ID-1011,2026-12-11
+ID-1020,134595727,E41020,Ines Iyer,Finance,Active,,,,ID-1011,2026-12-11
+ID-1021,100460914,E41021,Nadav Ellis,Finance,Active,,,,ID-1011,2026-12-11
+ID-1022,287190615,E41022,Ron Tal,Finance,Active,,,,ID-1011,2026-12-11
+ID-1023,180321275,E41023,Grace Iyer,Finance,Active,,,,ID-1011,2026-12-11
+ID-1024,353684905,E41024,Matan Katz,Finance,Active,,,,ID-1011,2026-12-11
+ID-1025,143720613,E41025,Elad Fleming,Finance,Active,,,,ID-1011,2026-12-11
+ID-1026,302167853,E41026,Tomas Quinn,Finance,Active,,,,ID-1011,2026-12-11
+ID-1027,202821831,E41027,Guy Dahan,Finance,Active,,,,ID-1011,2026-12-11
+ID-1028,334552940,E41028,Yael Ellis,Finance,Active,,,,ID-1011,2026-12-11
+ID-1029,149458796,E41029,Omer Shamir,Finance,Active,,,,ID-1011,2026-12-11
+ID-1030,163408560,E41030,Tomer Cohen,Finance,Active,,,,,2026-12-11
+ID-1031,387511181,E41031,Mateo Golan,Finance,Terminated,2026-11-16,,,ID-1011,2026-12-11
+ID-1032,286771415,E41032,Marco Rossi,Finance,Active,,Risk & Compliance,2026-08-03,ID-1011,2026-12-11
+ID-1033,331076133,E41033,Guy Brooks,Finance,Active,,,,ID-1011,2026-12-11
+ID-1034,111629796,E41034,Grace Kaplan,Finance,Active,,,,ID-1011,2026-12-11
+ID-1035,371546185,E41035,Elena Iyer,Finance,Active,,,,ID-1011,2026-12-11
+ID-1036,126086875,E41036,Keren Ellis,Finance,Active,,,,ID-1011,2026-12-11
+ID-1037,116756404,E41037,Sivan Ben-David,Finance,Active,,,,ID-1002,2026-12-11
+ID-1038,312587603,E41038,Elena Malka,Finance,Active,,,,ID-1037,2026-12-11
+ID-1039,264429804,E41039,Leo Sutton,Finance,Active,,,,ID-1037,2026-12-11
+ID-1040,101298370,E41040,Assaf Brenner,Finance,Active,,,,ID-1037,2026-12-11
+ID-1041,226152411,E41041,Karim Quinn,Finance,Active,,,,ID-1037,2026-12-11
+ID-1042,354198368,E41042,Mia Sutton,Finance,Active,,,,ID-1037,2026-12-11
+ID-1043,186466462,E41043,Rami Segal,Finance,Active,,,,ID-1037,2026-12-11
+ID-1044,140426941,E41044,Ava Katz,Finance,Active,,,,ID-1037,2026-12-11
+ID-1045,274840560,E41045,Yael Kaplan,Finance,Active,,,,ID-1037,2026-12-11
+ID-1046,154215016,E41046,Dana Hadad,Finance,Active,,,,ID-1037,2026-12-11
+ID-1047,228563482,E41047,Owen Lavi,Finance,Active,,,,ID-1037,2026-12-11
+ID-1048,228562096,E41048,Mateo Shamir,Finance,Active,,,,ID-1037,2026-12-11
+ID-1049,342083813,E41049,Daniel Grant,Finance,Active,,,,ID-1037,2026-12-11
+ID-1050,370984031,E41050,Guy Stern,Finance,Active,,,,ID-1037,2026-12-11
+ID-1051,120632237,E41051,Mei Golan,Finance,Active,,,,ID-1037,2026-12-11
+ID-1052,148133358,E41052,Ben Tal,Finance,Active,,,,ID-1037,2026-12-11
+ID-1053,258287721,E41053,Sofia Oren,Finance,Active,,,,ID-1037,2026-12-11
+ID-1054,224667451,E41054,Ido Kaplan,Finance,Active,,,,ID-1037,2026-12-11
+ID-1055,293102562,E41055,Shira Kaplan,Finance,Active,,,,ID-1002,2026-12-11
+ID-1056,363903196,E41056,Avi Biton,Finance,Active,,,,ID-1055,2026-12-11
+ID-1057,368391652,E41057,Leah Lavi,Finance,Active,,,,ID-1055,2026-12-11
+ID-1058,361808850,E41058,Erez Brooks,Finance,Active,,,,ID-1055,2026-12-11
+ID-1059,235166329,E41059,Gal Rosen,Finance,Active,,,,ID-1055,2026-12-11
+ID-1060,235014370,E41060,Eitan Malka,Finance,Active,,,,ID-1055,2026-12-11
+ID-1061,186506945,E41061,Daniel Haddad,Finance,Active,,Sales,2026-07-14,ID-1055,2026-12-11
+ID-1062,242677375,E41062,Avi Cohen,Finance,Active,,,,ID-1055,2026-12-11
+ID-1063,183743863,E41063,Leah Amar,Finance,Active,,,,ID-1055,2026-12-11
+ID-1064,119806586,E41064,Yael Grant,Finance,Active,,,,ID-1055,2026-12-11
+ID-1065,207403361,E41065,Noa Marsh,Finance,Active,,,,ID-1055,2026-12-11
+ID-1066,248517393,E41066,Hannah Brooks,Finance,Active,,,,ID-1055,2026-12-11
+ID-1067,265652644,E41067,Guy Rosen,Finance,Active,,,,ID-1055,2026-12-11
+ID-1068,224162552,E41068,Uri Kowalski,Finance,Active,,,,ID-1055,2026-12-11
+ID-1069,245128855,E41069,David Petrov,Finance,Active,,,,ID-1055,2026-12-11
+ID-1070,253568505,E41070,Sofia Costa,Finance,Active,,,,ID-1055,2026-12-11
+ID-1071,154542765,E41071,Mia Amar,Finance,Active,,,,ID-1055,2026-12-11
+ID-1072,116176116,E41072,Itai Rosen,Finance,Active,,,,ID-1055,2026-12-11
+ID-1073,343413779,E41073,Amit Eshel,Finance,Active,,Sales,2026-09-22,ID-1055,2026-12-11
+ID-1074,362578866,E41074,Nadav Hadad,Finance,Active,,,,ID-1055,2026-12-11
+ID-1075,388400343,E41075,Itai Malka,Finance,Active,,,,ID-1055,2026-12-11
+ID-1076,239108806,E41076,Shira Mizrahi,Finance,Terminated,2026-11-30,,,ID-1055,2026-12-11
+ID-1077,272188004,E41077,Yuki Rosen,Finance,Active,,,,ID-1055,2026-12-11
+ID-1078,343376851,E41078,Lucas Peretz,Finance,Active,,,,ID-1055,2026-12-11
+ID-1079,207770595,E41079,Keren Foster,Finance,Active,,,,ID-1055,2026-12-11
+ID-1080,383488939,E41080,Inbar Avraham,Finance,Active,,,,ID-1055,2026-12-11
+ID-1081,223292293,E41081,Elena Levi,Finance,Active,,,,ID-1055,2026-12-11
+ID-1082,317609220,E41082,Elena Walsh,Finance,Active,,,,ID-1055,2026-12-11
+ID-1083,189342173,E41083,Erez Ellis,Finance,Active,,,,ID-1055,2026-12-11
+ID-1084,282832708,E41084,Yael Ronen,Finance,Active,,,,ID-1055,2026-12-11
+ID-1085,210880530,E41085,Keren Bennett,Finance,Active,,,,ID-1055,2026-12-11
+ID-1086,139362826,E41086,Ananya Hughes,Finance,Active,,,,ID-1055,2026-12-11
+ID-1087,132587908,E41087,Ido Carmi,Finance,Active,,,,ID-1055,2026-12-11
+ID-1088,236750865,E41088,Jacob Golan,Finance,Active,,,,ID-1055,2026-12-11
+ID-1089,228226718,E41089,Ethan Brenner,Finance,Active,,,,ID-1002,2026-12-11
+ID-1090,299693416,E41090,Lior Dahan,Finance,Active,,,,ID-1089,2026-12-11
+ID-1091,353856883,E41091,Guy Rao,Finance,Active,,,,ID-1089,2026-12-11
+ID-1092,279135487,E41092,Ido Rosen,Finance,Active,,,,ID-1089,2026-12-11
+ID-1093,206397432,E41093,Ethan Foster,Finance,Active,,Technology,2026-06-28,ID-1089,2026-12-11
+ID-1094,137932851,E41094,Rami Rosen,Finance,Active,,,,ID-1089,2026-12-11
+ID-1095,313428500,E41095,Yoav Moreau,Finance,Active,,,,ID-1089,2026-12-11
+ID-1096,310358882,E41096,Avi Peretz,Finance,Active,,,,ID-1089,2026-12-11
+ID-1097,107413452,E41097,Diego Duarte,Finance,Active,,People & Payroll,2026-09-21,ID-1089,2026-12-11
+ID-1098,270356983,E41098,Efrat Hughes,Finance,Active,,,,ID-1089,2026-12-11
+ID-1099,293501144,E41099,Ivan Grant,Finance,Active,,,,ID-1089,2026-12-11
+ID-1100,127849065,E41100,Daniel Harel,Finance,Active,,,,ID-1089,2026-12-11
+ID-1101,200813814,E41101,Orly Levi,Finance,Active,,,,ID-1089,2026-12-11
+ID-1102,218555985,E41102,Noa Rossi,Finance,Active,,,,ID-1089,2026-12-11
+ID-1103,204664403,E41103,Ananya Katz,Finance,Active,,,,ID-1089,2026-12-11
+ID-1104,144424249,E41104,Itai Porter,Finance,Active,,,,ID-1089,2026-12-11
+ID-1105,298753336,E41105,Assaf Levi,Finance,Active,,,,ID-1089,2026-12-11
+ID-1106,285010336,E41106,Yoav Mizrahi,Finance,Terminated,2026-07-17,,,ID-1089,2026-12-11
+ID-1107,182680397,E41107,Samuel Turner,Finance,Active,,,,ID-1089,2026-12-11
+ID-1108,235507928,E41108,Efrat Navon,Finance,Active,,,,ID-1089,2026-12-11
+ID-1109,393000880,E41109,Emma Barak,Treasury,Active,,,,ID-1003,2026-12-11
+ID-1110,243514551,E41110,Chloe Kowalski,Treasury,Active,,,,ID-1109,2026-12-11
+ID-1111,144954849,E41111,Hannah Cohen,Treasury,Active,,,,,2026-12-11
+ID-1112,217957364,E41112,Adam Hughes,Treasury,Active,,,,ID-1109,2026-12-11
+ID-1113,392702007,E41113,Keren Dahan,Treasury,Active,,,,ID-1109,2026-12-11
+ID-1114,157024936,E41114,Jacob Silva,Treasury,Active,,,,ID-1109,2026-12-11
+ID-1115,246058580,E41115,Mei Hayes,Treasury,Active,,,,ID-1109,2026-12-11
+ID-1116,105037949,E41116,Hila Moreau,Treasury,Active,,,,ID-1109,2026-12-11
+ID-1117,397113077,E41117,Nadav Bennett,Treasury,Active,,,,ID-1109,2026-12-11
+ID-1118,388110793,E41118,Eitan Turner,Treasury,Active,,,,ID-1109,2026-12-11
+ID-1119,180111320,E41119,Hila Kaplan,Treasury,Active,,,,ID-1109,2026-12-11
+ID-1120,244350468,E41120,Owen Iyer,Treasury,Terminated,2026-08-18,,,ID-1109,2026-12-11
+ID-1121,393311675,E41121,Uri Porter,Treasury,Active,,,,ID-1109,2026-12-11
+ID-1122,184563260,E41122,Jacob Grant,Treasury,Active,,Technology,2026-10-28,ID-1109,2026-12-11
+ID-1123,108873159,E41123,Tomas Walsh,Treasury,Active,,,,ID-1003,2026-12-11
+ID-1124,228964730,E41124,Olivia Grant,Treasury,Active,,,,ID-1123,2026-12-11
+ID-1125,305844177,E41125,Daniel Hayes,Treasury,Active,,,,ID-1123,2026-12-11
+ID-1126,358704237,E41126,Nadav Ronen,Treasury,Active,,,,ID-1123,2026-12-11
+ID-1127,153519558,E41127,Roni Kaplan,Treasury,Active,,,,ID-1123,2026-12-11
+ID-1128,137073847,E41128,David Costa,Treasury,Active,,,,ID-1123,2026-12-11
+ID-1129,238831747,E41129,Yuki Brenner,Treasury,Active,,,,ID-1123,2026-12-11
+ID-1130,129617403,E41130,Tomas Foster,Treasury,Active,,,,ID-1123,2026-12-11
+ID-1131,391064631,E41131,Priya Ben-David,Treasury,Active,,,,ID-1123,2026-12-11
+ID-1132,368509360,E41132,Elad Sasson,Treasury,Active,,,,ID-1123,2026-12-11
+ID-1133,262848310,E41133,Neta Ellis,Treasury,Active,,,,ID-1123,2026-12-11
+ID-1134,285828612,E41134,Ariel Haddad,Treasury,Active,,,,ID-1123,2026-12-11
+ID-1135,358409746,E41135,Elena Tanaka,Treasury,Active,,,,ID-1123,2026-12-11
+ID-1136,329218812,E41136,Elad Bennett,Treasury,Active,,,,ID-1123,2026-12-11
+ID-1137,351206230,E41137,Noa Harel,Payments Operations,Active,,,,ID-1004,2026-12-11
+ID-1138,263509788,E41138,Neta Adler,Payments Operations,Active,,,,ID-1137,2026-12-11
+ID-1139,313075822,E41139,Matan Golan,Payments Operations,Active,,,,ID-1137,2026-12-11
+ID-1140,115081671,E41140,Mateo Adler,Payments Operations,Active,,,,ID-1137,2026-12-11
+ID-1141,289023798,E41141,Shira Porter,Payments Operations,Active,,,,ID-1137,2026-12-11
+ID-1142,116326950,E41142,Michal Lavi,Payments Operations,Active,,,,ID-1137,2026-12-11
+ID-1143,211459011,E41143,Leo Tanaka,Payments Operations,Active,,,,ID-1137,2026-12-11
+ID-1144,387996721,E41144,Rami Tal,Payments Operations,Active,,,,ID-1137,2026-12-11
+ID-1145,266466457,E41145,Omer Mizrahi,Payments Operations,Active,,,,ID-1137,2026-12-11
+ID-1146,349544668,E41146,Mia Lindqvist,Payments Operations,On leave,,,,ID-1137,2026-12-11
+ID-1147,207648379,E41147,Sarah Duarte,Payments Operations,Terminated,2026-08-09,,,ID-1137,2026-12-11
+ID-1148,221025471,E41148,Grace Ronen,Payments Operations,Active,,,,ID-1137,2026-12-11
+ID-1149,370916959,E41149,Dana Katz,Payments Operations,Active,,,,ID-1137,2026-12-11
+ID-1150,335329009,E41150,Elena Segal,Payments Operations,Active,,,,ID-1137,2026-12-11
+ID-1151,215958539,E41151,Keren Ronen,Payments Operations,Active,,,,ID-1137,2026-12-11
+ID-1152,179212105,E41152,Noa Sasson,Payments Operations,Active,,,,ID-1137,2026-12-11
+ID-1153,181924150,E41153,Yoav Walsh,Payments Operations,Active,,,,ID-1137,2026-12-11
+ID-1154,297352288,E41154,Jacob Ohana,Payments Operations,Active,,,,ID-1137,2026-12-11
+ID-1155,203080833,E41155,Yoav Levi,Payments Operations,Active,,,,ID-1137,2026-12-11
+ID-1156,333964492,E41156,Neta Bennett,Payments Operations,Active,,,,ID-1137,2026-12-11
+ID-1157,137844510,E41157,Orly Stern,Payments Operations,Terminated,2026-07-19,,,ID-1137,2026-12-11
+ID-1158,379140759,E41158,Roni Harel,Payments Operations,Active,,Technology,2026-11-17,ID-1137,2026-12-11
+ID-1159,296184245,E41159,Maya Hadad,Payments Operations,Terminated,2026-10-06,,,ID-1137,2026-12-11
+ID-1160,324788058,E41160,Sofia Avraham,Payments Operations,Active,,,,ID-1137,2026-12-11
+ID-1161,156793234,E41161,Diego Brooks,Payments Operations,Terminated,2026-11-14,,,ID-1137,2026-12-11
+ID-1162,381324599,E41162,Michal Brooks,Payments Operations,Active,,,,ID-1137,2026-12-11
+ID-1163,292106754,E41163,Olivia Oren,Payments Operations,Active,,Technology,2026-08-23,ID-1137,2026-12-11
+ID-1164,117626804,E41164,Ben Duarte,Payments Operations,Active,,,,ID-1137,2026-12-11
+ID-1165,128625407,E41165,Guy Moreau,Payments Operations,Active,,,,ID-1137,2026-12-11
+ID-1166,365058106,E41166,Chloe Avraham,Payments Operations,Active,,,,ID-1137,2026-12-11
+ID-1167,223055492,E41167,Ben Morgan,Payments Operations,Active,,,,ID-1137,2026-12-11
+ID-1168,225274273,E41168,Mia Kaplan,Payments Operations,Active,,,,ID-1137,2026-12-11
+ID-1169,361497209,E41169,Nadia Malka,Payments Operations,Active,,,,ID-1137,2026-12-11
+ID-1170,209900422,E41170,Nadav Barak,Payments Operations,Active,,,,ID-1137,2026-12-11
+ID-1171,327121562,E41171,Samuel Lavi,Payments Operations,Active,,,,ID-1137,2026-12-11
+ID-1172,224306167,E41172,Ben Walsh,Payments Operations,Active,,,,ID-1137,2026-12-11
+ID-1173,235227261,E41173,Shira Rossi,Payments Operations,Active,,,,ID-1004,2026-12-11
+ID-1174,290150267,E41174,Ido Cohen,Payments Operations,Active,,,,ID-1173,2026-12-11
+ID-1175,296954514,E41175,Omar Cohen,Payments Operations,Active,,,,ID-1173,2026-12-11
+ID-1176,292845971,E41176,Ben Ohana,Payments Operations,Active,,,,ID-1173,2026-12-11
+ID-1177,307108589,E41177,Gal Shamir,Payments Operations,Active,,,,ID-1173,2026-12-11
+ID-1178,204806327,E41178,Ivan Shapiro,Payments Operations,Active,,,,ID-1173,2026-12-11
+ID-1179,356241695,E41179,Adam Moreau,Payments Operations,Active,,,,ID-1173,2026-12-11
+ID-1180,195968276,E41180,Dana Shamir,Payments Operations,Active,,,,ID-1173,2026-12-11
+ID-1181,331400036,E41181,Ethan Avraham,Payments Operations,Active,,,,ID-1173,2026-12-11
+ID-1182,300537453,E41182,Matan Stern,Payments Operations,Active,,,,ID-1173,2026-12-11
+ID-1183,325816841,E41183,Efrat Novak,Payments Operations,Active,,,,,2026-12-11
+ID-1184,253093942,E41184,Marco Hughes,Payments Operations,Active,,,,ID-1173,2026-12-11
+ID-1185,294963293,E41185,Guy Ben-David,Payments Operations,Active,,,,ID-1173,2026-12-11
+ID-1186,256299298,E41186,Ron Bennett,Payments Operations,Active,,,,ID-1173,2026-12-11
+ID-1187,178289906,E41187,Amit Carmi,Payments Operations,Active,,,,ID-1173,2026-12-11
+ID-1188,346835184,E41188,Efrat Costa,Payments Operations,Active,,,,ID-1173,2026-12-11
+ID-1189,270586290,E41189,Leah Levi,People & Payroll,Active,,,,ID-1005,2026-12-11
+ID-1190,184374023,E41190,Adi Silva,People & Payroll,Active,,,,ID-1189,2026-12-11
+ID-1191,287047948,E41191,Hugo Weiss,People & Payroll,Active,,,,ID-1189,2026-12-11
+ID-1192,339333445,E41192,Mei Ben-David,People & Payroll,Active,,,,ID-1189,2026-12-11
+ID-1193,263161937,E41193,Adam Barak,People & Payroll,Active,,,,ID-1189,2026-12-11
+ID-1194,302413166,E41194,Chloe Navon,People & Payroll,Active,,,,ID-1189,2026-12-11
+ID-1195,165764366,E41195,Mia Harel,People & Payroll,Active,,Finance,2026-08-24,ID-1189,2026-12-11
+ID-1196,306648106,E41196,Lior Silva,People & Payroll,Active,,,,ID-1189,2026-12-11
+ID-1197,155231079,E41197,Amit Hayes,People & Payroll,Active,,,,ID-1189,2026-12-11
+ID-1198,333883585,E41198,Mateo Barak,People & Payroll,Active,,,,ID-1189,2026-12-11
+ID-1199,258938554,E41199,Leo Quinn,People & Payroll,Active,,,,ID-1189,2026-12-11
+ID-1200,201929908,E41200,Amit Tal,People & Payroll,Active,,,,ID-1189,2026-12-11
+ID-1201,333676211,E41201,Sivan Morgan,People & Payroll,Active,,,,ID-1189,2026-12-11
+ID-1202,114148463,E41202,Rachel Golan,People & Payroll,Active,,,,ID-1189,2026-12-11
+ID-1203,172298309,E41203,Efrat Hayes,People & Payroll,Active,,,,ID-1189,2026-12-11
+ID-1204,211964663,E41204,Eitan Duarte,People & Payroll,Active,,,,ID-1189,2026-12-11
+ID-1205,334750932,E41205,Daniel Amar,People & Payroll,Active,,,,ID-1189,2026-12-11
+ID-1206,265011528,E41206,Ethan Berg,People & Payroll,Active,,,,ID-1189,2026-12-11
+ID-1207,150259042,E41207,Mei Duarte,People & Payroll,Active,,,,ID-1005,2026-12-11
+ID-1208,315712109,E41208,Liam Azulay,People & Payroll,Active,,,,ID-1207,2026-12-11
+ID-1209,190044289,E41209,Gal Sato,People & Payroll,Active,,,,ID-1207,2026-12-11
+ID-1210,379854722,E41210,Daniel Rosen,People & Payroll,Active,,,,ID-1207,2026-12-11
+ID-1211,187769807,E41211,Tomer Marsh,People & Payroll,Active,,,,ID-1207,2026-12-11
+ID-1212,143034262,E41212,Maya Rosen,People & Payroll,Active,,,,ID-1207,2026-12-11
+ID-1213,216547976,E41213,Hannah Ben-David,People & Payroll,Active,,,,ID-1207,2026-12-11
+ID-1214,151820826,E41214,Lior Berg,People & Payroll,Active,,,,ID-1207,2026-12-11
+ID-1215,377549548,E41215,Eitan Ohana,People & Payroll,Active,,,,ID-1207,2026-12-11
+ID-1216,137177796,E41216,Matan Weiss,People & Payroll,Active,,,,ID-1207,2026-12-11
+ID-1217,254466352,E41217,Tomas Dahan,People & Payroll,Active,,,,ID-1207,2026-12-11
+ID-1218,258500198,E41218,Inbar Brenner,People & Payroll,Active,,,,ID-1207,2026-12-11
+ID-1219,167772896,E41219,Sivan Ronen,People & Payroll,Active,,,,ID-1005,2026-12-11
+ID-1220,307398032,E41220,Owen Fleming,People & Payroll,Active,,,,ID-1219,2026-12-11
+ID-1221,178514386,E41221,Amit Grant,People & Payroll,On leave,,,,ID-1219,2026-12-11
+ID-1222,364566158,E41222,Mia Eshel,People & Payroll,Active,,,,ID-1219,2026-12-11
+ID-1223,295253348,E41223,Dana Sato,People & Payroll,Active,,,,ID-1219,2026-12-11
+ID-1224,395135197,E41224,Ava Iyer,People & Payroll,Active,,Technology,2026-10-17,ID-1219,2026-12-11
+ID-1225,283724342,E41225,Noa Rao,People & Payroll,Active,,,,ID-1219,2026-12-11
+ID-1226,180562019,E41226,Roni Brenner,People & Payroll,Active,,,,ID-1219,2026-12-11
+ID-1227,101719201,E41227,Ron Fleming,Sales,Active,,,,ID-1006,2026-12-11
+ID-1228,102249307,E41228,Lucas Katz,Sales,Active,,,,ID-1227,2026-12-11
+ID-1229,121260798,E41229,Yuki Tanaka,Sales,Active,,,,ID-1227,2026-12-11
+ID-1230,147441661,E41230,Karim Cohen,Sales,Active,,,,ID-1229,2026-12-11
+ID-1231,234821684,E41231,Hugo Grant,Sales,Active,,,,ID-1228,2026-12-11
+ID-1232,246971824,E41232,Avi Bennett,Sales,Active,,,,ID-1228,2026-12-11
+ID-1233,360035786,E41233,Sarah Shamir,Sales,Active,,,,ID-1229,2026-12-11
+ID-1234,133009712,E41234,Ido Ben-David,Sales,Active,,,,ID-1229,2026-12-11
+ID-1235,212047799,E41235,Diego Rao,Sales,Active,,,,ID-1229,2026-12-11
+ID-1236,220325989,E41236,Lucas Carmi,Sales,Active,,,,ID-1228,2026-12-11
+ID-1237,227441078,E41237,Uri Bennett,Sales,Active,,,,ID-1228,2026-12-11
+ID-1238,223372400,E41238,Ines Rossi,Sales,Active,,,,ID-1229,2026-12-11
+ID-1239,248906935,E41239,Hila Silva,Sales,Active,,Technology,2026-09-08,ID-1228,2026-12-11
+ID-1240,357791573,E41240,Erez Biton,Sales,Active,,,,ID-1228,2026-12-11
+ID-1241,190291963,E41241,Itai Kowalski,Sales,Active,,,,ID-1229,2026-12-11
+ID-1242,146584750,E41242,Tamar Sasson,Sales,Active,,,,ID-1228,2026-12-11
+ID-1243,317573855,E41243,Karim Brooks,Sales,Active,,,,,2026-12-11
+ID-1244,101262145,E41244,Rami Novak,Sales,Active,,,,ID-1228,2026-12-11
+ID-1245,261827620,E41245,Efrat Ben-David,Sales,Active,,,,ID-1228,2026-12-11
+ID-1246,270999378,E41246,Keren Berg,Sales,Active,,,,ID-1229,2026-12-11
+ID-1247,270267420,E41247,Hila Turner,Sales,Active,,,,ID-1228,2026-12-11
+ID-1248,109145177,E41248,Yuki Avraham,Sales,Active,,,,ID-1229,2026-12-11
+ID-1249,236512778,E41249,Talia Biton,Sales,Active,,,,ID-1229,2026-12-11
+ID-1250,316792423,E41250,Chloe Bennett,Sales,Active,,,,ID-1229,2026-12-11
+ID-1251,391973435,E41251,Grace Morgan,Sales,Active,,Technology,2026-10-21,ID-1228,2026-12-11
+ID-1252,263100430,E41252,Assaf Amar,Sales,Active,,,,ID-1229,2026-12-11
+ID-1253,344266895,E41253,Ava Marsh,Sales,Active,,,,ID-1229,2026-12-11
+ID-1254,237968995,E41254,Noa Sato,Sales,Active,,,,ID-1228,2026-12-11
+ID-1255,308887280,E41255,Ivan Carmi,Sales,Active,,,,ID-1229,2026-12-11
+ID-1256,394373518,E41256,Leo Brenner,Sales,Active,,,,ID-1229,2026-12-11
+ID-1257,281814970,E41257,Michal Moreau,Sales,Active,,,,ID-1228,2026-12-11
+ID-1258,221333081,E41258,Uri Petrov,Sales,Active,,,,ID-1228,2026-12-11
+ID-1259,323002220,E41259,Efrat Rossi,Sales,Active,,,,ID-1228,2026-12-11
+ID-1260,396057747,E41260,Noah Tal,Sales,Active,,,,ID-1229,2026-12-11
+ID-1261,269025755,E41261,Ariel Bennett,Sales,Active,,,,ID-1228,2026-12-11
+ID-1262,150249654,E41262,Eitan Eshel,Sales,Active,,,,ID-1228,2026-12-11
+ID-1263,322309592,E41263,Sofia Porter,Sales,Active,,,,ID-1228,2026-12-11
+ID-1264,216207761,E41264,Mia Segal,Sales,Active,,,,,2026-12-11
+ID-1265,335903811,E41265,Ananya Haddad,Sales,Active,,,,ID-1228,2026-12-11
+ID-1266,192950137,E41266,Mateo Shapiro,Sales,Active,,,,ID-1229,2026-12-11
+ID-1267,273447458,E41267,David Hughes,Sales,Active,,,,ID-1229,2026-12-11
+ID-1268,103589669,E41268,Talia Iyer,Sales,Active,,,,ID-1229,2026-12-11
+ID-1269,268842523,E41269,Tomer Fleming,Sales,Active,,,,ID-1229,2026-12-11
+ID-1270,125151670,E41270,Yael Navon,Sales,Active,,,,,2026-12-11
+ID-1271,346833536,E41271,Michal Friedman,Sales,Active,,,,ID-1228,2026-12-11
+ID-1272,330409087,E41272,Ethan Golan,Sales,Active,,,,ID-1228,2026-12-11
+ID-1273,116631433,E41273,Noa Morgan,Sales,Active,,,,ID-1228,2026-12-11
+ID-1274,136654845,E41274,Ariel Oren,Sales,Active,,,,ID-1229,2026-12-11
+ID-1275,396059669,E41275,Priya Harel,Sales,Active,,Risk & Compliance,2026-11-05,ID-1229,2026-12-11
+ID-1276,100269117,E41276,Noah Adler,Sales,Active,,,,ID-1228,2026-12-11
+ID-1277,394825277,E41277,Ananya Iyer,Sales,Active,,,,ID-1229,2026-12-11
+ID-1278,239297070,E41278,Ava Ellis,Sales,Active,,,,ID-1229,2026-12-11
+ID-1279,300133857,E41279,Grace Biton,Sales,Active,,,,ID-1229,2026-12-11
+ID-1280,255250896,E41280,Leo Navon,Sales,Active,,,,ID-1229,2026-12-11
+ID-1281,305221798,E41281,Talia Brenner,Sales,Active,,,,ID-1228,2026-12-11
+ID-1282,346833890,E41282,Ariel Rosen,Sales,Active,,,,ID-1229,2026-12-11
+ID-1283,247283112,E41283,David Oren,Sales,Active,,Technology,2026-06-24,ID-1228,2026-12-11
+ID-1284,250868320,E41284,Sofia Quinn,Sales,Active,,,,ID-1229,2026-12-11
+ID-1285,140415266,E41285,Erez Golan,Sales,Active,,,,ID-1229,2026-12-11
+ID-1286,333905404,E41286,Amit Levi,Sales,Active,,,,ID-1228,2026-12-11
+ID-1287,270617996,E41287,Rachel Brooks,Sales,Active,,,,ID-1229,2026-12-11
+ID-1288,295505531,E41288,Owen Segal,Sales,Active,,,,ID-1228,2026-12-11
+ID-1289,350954996,E41289,Yuki Harel,Sales,Active,,,,ID-1228,2026-12-11
+ID-1290,310259379,E41290,Itai Novak,Sales,Active,,,,ID-1229,2026-12-11
+ID-1291,133753244,E41291,Elena Lavi,Sales,Active,,,,ID-1228,2026-12-11
+ID-1292,276479250,E41292,Noa Barak,Sales,Active,,,,ID-1229,2026-12-11
+ID-1293,394159958,E41293,Dana Reed,Sales,Active,,,,ID-1228,2026-12-11
+ID-1294,107506545,E41294,Amira Segal,Sales,Active,,,,ID-1229,2026-12-11
+ID-1295,322150517,E41295,Rami Berg,Sales,Active,,,,ID-1228,2026-12-11
+ID-1296,258193788,E41296,Chloe Sutton,Sales,Active,,,,ID-1229,2026-12-11
+ID-1297,282132547,E41297,Mei Harel,Sales,Active,,,,ID-1006,2026-12-11
+ID-1298,236403895,E41298,Layla Fleming,Sales,Active,,,,ID-1297,2026-12-11
+ID-1299,276452836,E41299,Olivia Shapiro,Sales,Active,,,,ID-1297,2026-12-11
+ID-1300,199230574,E41300,Priya Tanaka,Sales,Active,,,,ID-1297,2026-12-11
+ID-1301,158707646,E41301,Noah Costa,Sales,Active,,,,ID-1297,2026-12-11
+ID-1302,305392086,E41302,Ivan Kowalski,Sales,Active,,,,ID-1297,2026-12-11
+ID-1303,281033704,E41303,Owen Reed,Sales,Terminated,2026-10-16,,,ID-1297,2026-12-11
+ID-1304,389587312,E41304,Samuel Hayes,Sales,Active,,,,ID-1297,2026-12-11
+ID-1305,332740976,E41305,Ananya Shamir,Sales,Active,,,,ID-1297,2026-12-11
+ID-1306,270052616,E41306,Hila Iyer,Sales,Active,,,,ID-1297,2026-12-11
+ID-1307,276475464,E41307,Gal Morgan,Sales,Active,,,,ID-1297,2026-12-11
+ID-1308,251954913,E41308,Ariel Hadad,Sales,Active,,,,ID-1297,2026-12-11
+ID-1309,355057373,E41309,Ben Ben-David,Sales,Active,,,,ID-1297,2026-12-11
+ID-1310,219176526,E41310,Talia Novak,Sales,Active,,,,ID-1297,2026-12-11
+ID-1311,143092401,E41311,Owen Tal,Sales,Active,,,,ID-1297,2026-12-11
+ID-1312,113933410,E41312,Yoav Oren,Sales,Active,,,,ID-1297,2026-12-11
+ID-1313,374915619,E41313,Leah Haddad,Sales,Active,,,,ID-1297,2026-12-11
+ID-1314,396950313,E41314,Sarah Segal,Sales,Active,,,,ID-1297,2026-12-11
+ID-1315,299620245,E41315,Sivan Shapiro,Sales,Active,,,,ID-1297,2026-12-11
+ID-1316,363010869,E41316,Neta Brooks,Sales,Active,,,,ID-1297,2026-12-11
+ID-1317,244399002,E41317,Ivan Moreau,Sales,Active,,,,ID-1297,2026-12-11
+ID-1318,214817835,E41318,Leah Marsh,Sales,Active,,,,ID-1297,2026-12-11
+ID-1319,261211965,E41319,Keren Sutton,Sales,Active,,,,ID-1297,2026-12-11
+ID-1320,309201077,E41320,Assaf Katz,Sales,Active,,,,ID-1297,2026-12-11
+ID-1321,325457935,E41321,Yonatan Turner,Sales,Active,,,,ID-1297,2026-12-11
+ID-1322,131592347,E41322,Marco Morgan,Sales,Terminated,2026-10-11,,,ID-1297,2026-12-11
+ID-1323,141470831,E41323,Rami Kowalski,Sales,Active,,,,ID-1297,2026-12-11
+ID-1324,382182202,E41324,Neta Rossi,Sales,Active,,,,ID-1297,2026-12-11
+ID-1325,158471185,E41325,Noa Shapiro,Sales,Active,,,,ID-1297,2026-12-11
+ID-1326,219231370,E41326,Lior Hadad,Sales,Active,,,,ID-1297,2026-12-11
+ID-1327,303451934,E41327,Hila Bennett,Sales,Active,,,,ID-1297,2026-12-11
+ID-1328,279732606,E41328,Chloe Tal,Sales,Active,,,,ID-1297,2026-12-11
+ID-1329,194023354,E41329,Omar Iyer,Sales,Active,,,,ID-1297,2026-12-11
+ID-1330,198945982,E41330,Olivia Dahan,Sales,Active,,,,ID-1297,2026-12-11
+ID-1331,208743385,E41331,Elad Kowalski,Customer Service,Active,,,,ID-1007,2026-12-11
+ID-1332,327156907,E41332,Talia Kaplan,Customer Service,Active,,,,ID-1331,2026-12-11
+ID-1333,305786394,E41333,Elena Ben-David,Customer Service,Active,,,,ID-1331,2026-12-11
+ID-1334,151240728,E41334,Gal Rossi,Customer Service,Active,,,,ID-1331,2026-12-11
+ID-1335,371357419,E41335,Sivan Malka,Customer Service,Active,,,,ID-1331,2026-12-11
+ID-1336,248181463,E41336,Ido Porter,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1337,374113967,E41337,Roni Biton,Customer Service,On leave,,,,ID-1334,2026-12-11
+ID-1338,160410460,E41338,Ben Nasser,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1339,276337433,E41339,Elad Brooks,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1340,330676461,E41340,Guy Navon,Customer Service,Active,,,,ID-1332,2026-12-11
+ID-1341,129339008,E41341,Gal Fleming,Customer Service,Active,,,,ID-1334,2026-12-11
+ID-1342,300274909,E41342,Rami Costa,Customer Service,Terminated,2026-10-19,,,ID-1335,2026-12-11
+ID-1343,236761623,E41343,Sivan Haddad,Customer Service,Active,,,,ID-1334,2026-12-11
+ID-1344,290669019,E41344,Amira Ellis,Customer Service,Terminated,2026-08-15,,,ID-1332,2026-12-11
+ID-1345,308150887,E41345,Tomas Moreau,Customer Service,Active,,,,ID-1332,2026-12-11
+ID-1346,360449987,E41346,Mia Iyer,Customer Service,Active,,Technology,2026-08-23,ID-1332,2026-12-11
+ID-1347,325310340,E41347,Nadav Ohana,Customer Service,Active,,,,ID-1332,2026-12-11
+ID-1348,365557057,E41348,Samuel Carmi,Customer Service,Active,,,,ID-1335,2026-12-11
+ID-1349,276426111,E41349,Elad Marsh,Customer Service,Active,,,,ID-1335,2026-12-11
+ID-1350,229447875,E41350,Emma Lindqvist,Customer Service,Active,,,,ID-1335,2026-12-11
+ID-1351,356754689,E41351,Samuel Brooks,Customer Service,Active,,,,ID-1334,2026-12-11
+ID-1352,250262664,E41352,Keren Brenner,Customer Service,Active,,,,ID-1335,2026-12-11
+ID-1353,179540752,E41353,David Ben-David,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1354,281252197,E41354,Mateo Malka,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1355,258337575,E41355,Noa Friedman,Customer Service,Active,,,,ID-1332,2026-12-11
+ID-1356,319304382,E41356,Liam Walsh,Customer Service,Active,,,,ID-1335,2026-12-11
+ID-1357,243488459,E41357,Matan Eshel,Customer Service,Active,,,,ID-1334,2026-12-11
+ID-1358,214027823,E41358,Ava Rao,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1359,338895691,E41359,Adi Tanaka,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1360,118491042,E41360,Ananya Grant,Customer Service,Active,,,,ID-1335,2026-12-11
+ID-1361,281468652,E41361,Zoe Iyer,Customer Service,Active,,,,ID-1334,2026-12-11
+ID-1362,360471742,E41362,Sivan Harel,Customer Service,Active,,Finance,2026-10-22,ID-1332,2026-12-11
+ID-1363,282204981,E41363,Ariel Kowalski,Customer Service,Active,,,,ID-1334,2026-12-11
+ID-1364,128181369,E41364,Ben Lindqvist,Customer Service,Active,,,,ID-1335,2026-12-11
+ID-1365,108116328,E41365,Rachel Oren,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1366,127171205,E41366,Ido Hadad,Customer Service,Active,,,,ID-1334,2026-12-11
+ID-1367,259792745,E41367,Layla Ellis,Customer Service,Active,,,,ID-1332,2026-12-11
+ID-1368,315362525,E41368,Layla Ronen,Customer Service,Active,,,,ID-1332,2026-12-11
+ID-1369,368516563,E41369,Tomas Tal,Customer Service,Active,,,,ID-1334,2026-12-11
+ID-1370,111202685,E41370,Mei Lavi,Customer Service,Active,,,,ID-1335,2026-12-11
+ID-1371,360425334,E41371,Ethan Peretz,Customer Service,Active,,,,ID-1335,2026-12-11
+ID-1372,269887915,E41372,Layla Hadad,Customer Service,Active,,,,ID-1332,2026-12-11
+ID-1373,118751346,E41373,Tamar Shapiro,Customer Service,Terminated,2026-11-21,,,ID-1333,2026-12-11
+ID-1374,376599841,E41374,Ron Moreau,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1375,154135578,E41375,Elad Costa,Customer Service,Active,,,,ID-1332,2026-12-11
+ID-1376,155398233,E41376,Neta Golan,Customer Service,Active,,,,ID-1335,2026-12-11
+ID-1377,208628800,E41377,Assaf Novak,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1378,309660306,E41378,Mia Silva,Customer Service,Active,,,,ID-1335,2026-12-11
+ID-1379,175471457,E41379,Hugo Bennett,Customer Service,Active,,,,ID-1332,2026-12-11
+ID-1380,212163992,E41380,Michal Hughes,Customer Service,Terminated,2026-10-08,,,ID-1332,2026-12-11
+ID-1381,209614270,E41381,Nadav Peretz,Customer Service,Active,,,,ID-1334,2026-12-11
+ID-1382,387648645,E41382,Priya Brooks,Customer Service,Active,,,,ID-1332,2026-12-11
+ID-1383,295610216,E41383,Guy Oren,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1384,148571946,E41384,Daniel Quinn,Customer Service,Active,,,,ID-1332,2026-12-11
+ID-1385,356731109,E41385,Gal Kaplan,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1386,197661564,E41386,Yael Carmi,Customer Service,Active,,,,ID-1334,2026-12-11
+ID-1387,317769917,E41387,Yael Iyer,Customer Service,Active,,,,ID-1334,2026-12-11
+ID-1388,205072788,E41388,Emma Levi,Customer Service,Active,,,,ID-1334,2026-12-11
+ID-1389,352756365,E41389,Amit Golan,Customer Service,Terminated,2026-10-16,,,ID-1334,2026-12-11
+ID-1390,223733866,E41390,Noah Shapiro,Customer Service,Active,,,,ID-1332,2026-12-11
+ID-1391,184086809,E41391,Elena Oren,Customer Service,Active,,,,ID-1334,2026-12-11
+ID-1392,191918697,E41392,Noa Weiss,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1393,312972375,E41393,Roni Grant,Customer Service,Active,,,,ID-1334,2026-12-11
+ID-1394,105421648,E41394,Tamar Haddad,Customer Service,Active,,,,ID-1334,2026-12-11
+ID-1395,246655815,E41395,Grace Dahan,Customer Service,Active,,,,ID-1335,2026-12-11
+ID-1396,286767926,E41396,Sarah Silva,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1397,306903428,E41397,Amira Novak,Customer Service,Active,,,,ID-1332,2026-12-11
+ID-1398,163963523,E41398,Jacob Brenner,Customer Service,Active,,,,ID-1332,2026-12-11
+ID-1399,155053291,E41399,David Rosen,Customer Service,Active,,,,ID-1332,2026-12-11
+ID-1400,184566636,E41400,Pavel Petrov,Customer Service,Active,,,,ID-1334,2026-12-11
+ID-1401,106435217,E41401,Leo Bennett,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1402,138564554,E41402,Avi Mizrahi,Customer Service,Active,,,,ID-1335,2026-12-11
+ID-1403,352854624,E41403,Daniel Biton,Customer Service,Active,,,,ID-1334,2026-12-11
+ID-1404,126731900,E41404,Adam Berg,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1405,137221990,E41405,Tomas Kaplan,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1406,267682326,E41406,Hila Sato,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1407,106781339,E41407,Diego Malka,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1408,215738287,E41408,Zoe Oren,Customer Service,Active,,,,ID-1334,2026-12-11
+ID-1409,361006232,E41409,Lucas Petrov,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1410,144579075,E41410,Yoav Marsh,Customer Service,Active,,,,ID-1335,2026-12-11
+ID-1411,238941967,E41411,Dana Lavi,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1412,143463271,E41412,Karim Ben-David,Customer Service,Active,,,,ID-1334,2026-12-11
+ID-1413,174018622,E41413,Inbar Moreau,Customer Service,Active,,,,ID-1332,2026-12-11
+ID-1414,165115551,E41414,Jacob Reed,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1415,223356080,E41415,Michal Costa,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1416,273694430,E41416,Pavel Rosen,Customer Service,Active,,,,ID-1335,2026-12-11
+ID-1417,339965212,E41417,Ananya Golan,Customer Service,Active,,,,ID-1335,2026-12-11
+ID-1418,222565673,E41418,Layla Rao,Customer Service,Active,,,,ID-1335,2026-12-11
+ID-1419,369416789,E41419,Leah Iyer,Customer Service,Active,,,,ID-1332,2026-12-11
+ID-1420,374688844,E41420,Matan Brenner,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1421,398286153,E41421,Yonatan Peretz,Customer Service,Active,,,,ID-1334,2026-12-11
+ID-1422,278421508,E41422,Ava Friedman,Customer Service,Active,,,,ID-1335,2026-12-11
+ID-1423,387345564,E41423,Pavel Iyer,Customer Service,Active,,,,ID-1332,2026-12-11
+ID-1424,340674803,E41424,Mei Levi,Customer Service,Active,,,,ID-1332,2026-12-11
+ID-1425,250191756,E41425,Tomer Peretz,Customer Service,Active,,,,ID-1334,2026-12-11
+ID-1426,360383616,E41426,Owen Golan,Customer Service,Active,,,,ID-1335,2026-12-11
+ID-1427,144695574,E41427,Amit Mizrahi,Customer Service,Active,,,,ID-1335,2026-12-11
+ID-1428,236525606,E41428,Grace Turner,Customer Service,Active,,,,ID-1332,2026-12-11
+ID-1429,370905176,E41429,Rachel Rosen,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1430,372747394,E41430,Ariel Rossi,Customer Service,Active,,,,ID-1335,2026-12-11
+ID-1431,334705217,E41431,Samuel Ronen,Customer Service,Active,,,,ID-1335,2026-12-11
+ID-1432,317643708,E41432,Mei Brooks,Customer Service,Active,,,,ID-1334,2026-12-11
+ID-1433,197086770,E41433,Amira Adler,Customer Service,Active,,,,ID-1332,2026-12-11
+ID-1434,293521191,E41434,Gal Sutton,Customer Service,Active,,,,ID-1332,2026-12-11
+ID-1435,271039646,E41435,Inbar Adler,Customer Service,Active,,,,ID-1334,2026-12-11
+ID-1436,149666869,E41436,Amira Shapiro,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1437,258142140,E41437,Hannah Harel,Customer Service,Active,,,,ID-1335,2026-12-11
+ID-1438,354506149,E41438,Sarah Weiss,Customer Service,Active,,,,ID-1334,2026-12-11
+ID-1439,129302782,E41439,Daniel Oren,Customer Service,Terminated,2026-10-10,,,ID-1334,2026-12-11
+ID-1440,337878664,E41440,Nadav Silva,Customer Service,Active,,,,ID-1335,2026-12-11
+ID-1441,245059522,E41441,Grace Walsh,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1442,269362539,E41442,Keren Shamir,Customer Service,Active,,,,ID-1335,2026-12-11
+ID-1443,245088950,E41443,Olivia Golan,Customer Service,Active,,,,ID-1334,2026-12-11
+ID-1444,292390770,E41444,Sivan Hughes,Customer Service,Active,,,,ID-1334,2026-12-11
+ID-1445,367813706,E41445,Michal Kowalski,Customer Service,Terminated,2026-08-23,,,ID-1334,2026-12-11
+ID-1446,378957765,E41446,Keren Quinn,Customer Service,Terminated,2026-11-09,,,ID-1332,2026-12-11
+ID-1447,205683832,E41447,Lior Reed,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1448,284878402,E41448,Sofia Malka,Customer Service,Terminated,2026-08-05,,,ID-1333,2026-12-11
+ID-1449,111205282,E41449,Dana Grant,Customer Service,Active,,,,ID-1332,2026-12-11
+ID-1450,167906742,E41450,Shira Ohana,Customer Service,Active,,,,ID-1333,2026-12-11
+ID-1451,244688842,E41451,Neta Carmi,Customer Service,Active,,,,ID-1007,2026-12-11
+ID-1452,124790569,E41452,Emma Sato,Customer Service,Active,,,,ID-1451,2026-12-11
+ID-1453,283995363,E41453,Rachel Lindqvist,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1454,207662982,E41454,Dana Friedman,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1455,125159277,E41455,Michal Sutton,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1456,144970779,E41456,Rachel Kaplan,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1457,120928932,E41457,Neta Rosen,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1458,122733934,E41458,Efrat Amar,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1459,297474967,E41459,Grace Brooks,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1460,280629429,E41460,Hannah Walsh,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1461,281540377,E41461,Elad Sutton,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1462,143510345,E41462,Hannah Dahan,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1463,162447932,E41463,Gal Weiss,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1464,314042268,E41464,Avi Oren,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1465,253088124,E41465,Shira Peretz,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1466,332164326,E41466,Mateo Lindqvist,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1467,374638591,E41467,Yael Foster,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1468,285325700,E41468,Uri Turner,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1469,276223922,E41469,Emma Bennett,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1470,369888920,E41470,Karim Ronen,Customer Service,Terminated,2026-10-25,,,ID-1452,2026-12-11
+ID-1471,209435692,E41471,Omar Tanaka,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1472,352692859,E41472,Mia Navon,Customer Service,Active,,Finance,2026-11-20,ID-1452,2026-12-11
+ID-1473,289577546,E41473,Hila Stern,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1474,109974428,E41474,Efrat Segal,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1475,117382333,E41475,Sivan Peretz,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1476,204654958,E41476,Zoe Brooks,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1477,360148837,E41477,Yael Costa,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1478,250166808,E41478,Zoe Moreau,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1479,291423002,E41479,Elad Moreau,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1480,112229059,E41480,Emma Rossi,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1481,154193965,E41481,Leah Walsh,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1482,159006378,E41482,Marco Ohana,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1483,310072236,E41483,Itai Segal,Customer Service,Active,,Sales,2026-08-01,ID-1452,2026-12-11
+ID-1484,223501339,E41484,Emma Sutton,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1485,112408810,E41485,Yael Amar,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1486,329232508,E41486,Grace Hadad,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1487,372693556,E41487,Rachel Petrov,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1488,334234739,E41488,Noa Moreau,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1489,142782739,E41489,Ariel Marsh,Customer Service,Active,,Finance,2026-08-28,ID-1452,2026-12-11
+ID-1490,191728377,E41490,Yuki Ben-David,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1491,293427811,E41491,Nadav Berg,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1492,393888060,E41492,Emma Shamir,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1493,124875238,E41493,Adi Fleming,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1494,140346107,E41494,Ron Weiss,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1495,304240237,E41495,Jacob Carmi,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1496,112932546,E41496,Omer Peretz,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1497,278186804,E41497,Leo Hayes,Customer Service,Active,,,,ID-1452,2026-12-11
+ID-1498,310991195,E41498,Matan Carmi,Customer Service,Terminated,2026-07-15,,,ID-1452,2026-12-11
+ID-1499,281667535,E41499,Tamar Stern,Technology,Active,,,,ID-1008,2026-12-11
+ID-1500,165873118,E41500,Ivan Rossi,Technology,Active,,,,ID-1499,2026-12-11
+ID-1501,353975659,E41501,Ido Dahan,Technology,Active,,,,ID-1499,2026-12-11
+ID-1502,268532207,E41502,Diego Ben-David,Technology,Active,,,,ID-1499,2026-12-11
+ID-1503,162251433,E41503,Amit Rosen,Technology,Active,,,,ID-1499,2026-12-11
+ID-1504,196567325,E41504,Grace Harel,Technology,Active,,,,ID-1499,2026-12-11
+ID-1505,197410178,E41505,Talia Lindqvist,Technology,Active,,,,ID-1499,2026-12-11
+ID-1506,384560546,E41506,Mei Fleming,Technology,Active,,,,ID-1499,2026-12-11
+ID-1507,324854470,E41507,Emma Mizrahi,Technology,Terminated,2026-11-16,,,ID-1499,2026-12-11
+ID-1508,261818942,E41508,Mei Reed,Technology,Active,,,,ID-1499,2026-12-11
+ID-1509,360976963,E41509,Sarah Tal,Technology,Active,,Customer Service,2026-07-26,ID-1499,2026-12-11
+ID-1510,385103973,E41510,Ivan Golan,Technology,Active,,,,ID-1499,2026-12-11
+ID-1511,254659360,E41511,Itai Barak,Technology,Active,,,,ID-1499,2026-12-11
+ID-1512,123212995,E41512,Itai Golan,Technology,Active,,,,ID-1499,2026-12-11
+ID-1513,254669559,E41513,Owen Petrov,Technology,Active,,,,ID-1499,2026-12-11
+ID-1514,106124027,E41514,Amit Segal,Technology,Active,,,,ID-1499,2026-12-11
+ID-1515,209127729,E41515,Nadia Dahan,Technology,Active,,,,ID-1499,2026-12-11
+ID-1516,118059401,E41516,Priya Rao,Technology,Active,,,,ID-1499,2026-12-11
+ID-1517,157935446,E41517,Sofia Bennett,Technology,Active,,,,ID-1499,2026-12-11
+ID-1518,294619333,E41518,Guy Amar,Technology,Active,,,,ID-1499,2026-12-11
+ID-1519,182732933,E41519,Ben Ronen,Technology,Active,,,,ID-1499,2026-12-11
+ID-1520,293626628,E41520,Lior Harel,Technology,Active,,,,ID-1499,2026-12-11
+ID-1521,268312857,E41521,Marco Marsh,Technology,On leave,,,,ID-1499,2026-12-11
+ID-1522,257288803,E41522,Ava Brooks,Technology,Active,,,,ID-1499,2026-12-11
+ID-1523,315380857,E41523,Maya Reed,Technology,Active,,,,ID-1008,2026-12-11
+ID-1524,238979975,E41524,Inbar Barak,Technology,Active,,,,ID-1523,2026-12-11
+ID-1525,381226588,E41525,Elena Moreau,Technology,Active,,,,ID-1523,2026-12-11
+ID-1526,337599104,E41526,Ava Novak,Technology,Active,,,,ID-1523,2026-12-11
+ID-1527,276065885,E41527,Noa Brenner,Technology,Active,,,,ID-1523,2026-12-11
+ID-1528,209425073,E41528,Karim Rao,Technology,Active,,,,ID-1523,2026-12-11
+ID-1529,182900241,E41529,Erez Amar,Technology,Active,,,,ID-1523,2026-12-11
+ID-1530,301556775,E41530,Gal Hayes,Technology,Terminated,2026-09-01,,,ID-1523,2026-12-11
+ID-1531,242763464,E41531,Tomas Rossi,Technology,Active,,,,ID-1523,2026-12-11
+ID-1532,361668197,E41532,Adam Tanaka,Technology,Active,,,,ID-1523,2026-12-11
+ID-1533,312281892,E41533,Maya Mizrahi,Technology,Active,,,,ID-1008,2026-12-11
+ID-1534,378050041,E41534,Yoav Ellis,Technology,Active,,,,ID-1533,2026-12-11
+ID-1535,259068716,E41535,Samuel Petrov,Technology,Active,,,,ID-1533,2026-12-11
+ID-1536,348567223,E41536,Maya Petrov,Technology,Active,,,,ID-1533,2026-12-11
+ID-1537,296740970,E41537,Avi Kowalski,Technology,Active,,,,ID-1533,2026-12-11
+ID-1538,278570262,E41538,Rami Cohen,Technology,Terminated,2026-09-12,,,ID-1533,2026-12-11
+ID-1539,351578893,E41539,Marco Lavi,Technology,Active,,,,ID-1533,2026-12-11
+ID-1540,390356947,E41540,Lior Ben-David,Technology,Active,,,,ID-1533,2026-12-11
+ID-1541,392441622,E41541,Nadav Malka,Technology,Terminated,2026-10-26,,,ID-1533,2026-12-11
+ID-1542,274035476,E41542,Olivia Hadad,Technology,Active,,,,ID-1533,2026-12-11
+ID-1543,259820447,E41543,Itai Stern,Technology,Active,,,,ID-1533,2026-12-11
+ID-1544,127001964,E41544,Ron Novak,Technology,Active,,,,ID-1533,2026-12-11
+ID-1545,178429205,E41545,Liam Duarte,Technology,Active,,,,ID-1533,2026-12-11
+ID-1546,255523441,E41546,Samuel Iyer,Technology,Active,,,,ID-1533,2026-12-11
+ID-1547,277147369,E41547,Rami Turner,Technology,Active,,,,ID-1533,2026-12-11
+ID-1548,254255441,E41548,Noah Nasser,Technology,Active,,,,ID-1533,2026-12-11
+ID-1549,135049237,E41549,Yuki Stern,Technology,Active,,,,ID-1533,2026-12-11
+ID-1550,338568082,E41550,Karim Sato,Technology,Terminated,2026-11-20,,,ID-1533,2026-12-11
+ID-1551,212882138,E41551,Tamar Peretz,Technology,Active,,,,ID-1533,2026-12-11
+ID-1552,360677280,E41552,Amit Duarte,Technology,Active,,,,ID-1533,2026-12-11
+ID-1553,392562872,E41553,Elad Turner,Technology,Active,,,,ID-1533,2026-12-11
+ID-1554,123114795,E41554,Adam Ellis,Technology,Active,,,,ID-1533,2026-12-11
+ID-1555,165650862,E41555,Orly Moreau,Technology,Active,,,,ID-1008,2026-12-11
+ID-1556,338258239,E41556,Dana Harel,Technology,Active,,,,ID-1555,2026-12-11
+ID-1557,101348373,E41557,Lior Mizrahi,Technology,Active,,,,ID-1555,2026-12-11
+ID-1558,282805076,E41558,Hila Hughes,Technology,Active,,,,ID-1555,2026-12-11
+ID-1559,175008713,E41559,Dana Avraham,Technology,Active,,,,ID-1555,2026-12-11
+ID-1560,225406487,E41560,Amira Duarte,Technology,Active,,,,ID-1555,2026-12-11
+ID-1561,215734492,E41561,Inbar Duarte,Technology,Active,,,,ID-1555,2026-12-11
+ID-1562,216991943,E41562,Inbar Katz,Technology,Active,,,,ID-1555,2026-12-11
+ID-1563,328608104,E41563,Yael Reed,Technology,Active,,,,ID-1555,2026-12-11
+ID-1564,125389544,E41564,Orly Tanaka,Technology,Active,,,,ID-1008,2026-12-11
+ID-1565,398748491,E41565,Ido Sutton,Technology,Active,,,,ID-1564,2026-12-11
+ID-1566,391554748,E41566,Ines Costa,Technology,Active,,,,ID-1565,2026-12-11
+ID-1567,225770429,E41567,Karim Barak,Technology,Terminated,2026-10-30,,,ID-1565,2026-12-11
+ID-1568,126540889,E41568,Ron Brooks,Technology,Active,,,,ID-1565,2026-12-11
+ID-1569,113445670,E41569,Mei Tal,Technology,Active,,,,ID-1565,2026-12-11
+ID-1570,374271260,E41570,Leo Mizrahi,Technology,Active,,,,ID-1565,2026-12-11
+ID-1571,208750943,E41571,Diego Sasson,Technology,Active,,,,ID-1565,2026-12-11
+ID-1572,187531074,E41572,Matan Silva,Technology,Active,,,,ID-1565,2026-12-11
+ID-1573,151124492,E41573,Hugo Avraham,Technology,Active,,,,ID-1565,2026-12-11
+ID-1574,313695306,E41574,Roni Azulay,Technology,Active,,,,ID-1565,2026-12-11
+ID-1575,109313155,E41575,Noah Iyer,Technology,Active,,Finance,2026-10-10,ID-1565,2026-12-11
+ID-1576,160813598,E41576,Yonatan Navon,Technology,Active,,Risk & Compliance,2026-09-15,ID-1565,2026-12-11
+ID-1577,377793161,E41577,Leo Levi,Technology,Active,,,,ID-1565,2026-12-11
+ID-1578,271069080,E41578,Ron Hadad,Technology,Active,,,,ID-1565,2026-12-11
+ID-1579,288223035,E41579,Nadav Carmi,Technology,Active,,Sales,2026-06-25,ID-1565,2026-12-11
+ID-1580,212046304,E41580,Owen Avraham,Technology,Active,,,,ID-1565,2026-12-11
+ID-1581,351420435,E41581,Assaf Avraham,Technology,Active,,,,ID-1565,2026-12-11
+ID-1582,154166722,E41582,Inbar Mizrahi,Technology,Active,,,,ID-1565,2026-12-11
+ID-1583,293208716,E41583,Guy Petrov,Technology,Active,,,,ID-1565,2026-12-11
+ID-1584,180058182,E41584,Roni Moreau,Technology,Active,,,,ID-1565,2026-12-11
+ID-1585,253949200,E41585,Elad Dahan,Technology,Active,,,,ID-1565,2026-12-11
+ID-1586,263893158,E41586,Jacob Novak,Technology,Active,,,,ID-1565,2026-12-11
+ID-1587,285158960,E41587,Dana Ellis,Technology,Active,,,,ID-1565,2026-12-11
+ID-1588,255386583,E41588,Priya Walsh,Technology,Active,,,,ID-1565,2026-12-11
+ID-1589,129218749,E41589,Talia Weiss,Technology,Active,,,,ID-1565,2026-12-11
+ID-1590,128218377,E41590,David Weiss,Technology,Active,,,,ID-1565,2026-12-11
+ID-1591,287068639,E41591,Omar Turner,Technology,Terminated,2026-09-26,,,ID-1565,2026-12-11
+ID-1592,310774237,E41592,Elad Oren,Technology,Active,,,,ID-1565,2026-12-11
+ID-1593,286596317,E41593,Mia Friedman,Technology,Active,,,,ID-1565,2026-12-11
+ID-1594,122100084,E41594,Hannah Malka,Technology,Active,,,,ID-1565,2026-12-11
+ID-1595,310675467,E41595,Adi Kaplan,Technology,Active,,,,ID-1565,2026-12-11
+ID-1596,332803170,E41596,Michal Marsh,Technology,Active,,,,ID-1565,2026-12-11
+ID-1597,351465992,E41597,Zoe Mizrahi,Technology,On leave,,,,ID-1565,2026-12-11
+ID-1598,340104769,E41598,Noah Avraham,Technology,Active,,,,ID-1565,2026-12-11
+ID-1599,341864247,E41599,Diego Tanaka,Technology,Active,,Finance,2026-08-01,ID-1565,2026-12-11
+ID-1600,233370071,E41600,Shira Carmi,Technology,Active,,,,ID-1565,2026-12-11
+ID-1601,298546623,E41601,Ido Ellis,Technology,Active,,,,ID-1565,2026-12-11
+ID-1602,382871085,E41602,Amit Kowalski,Technology,Active,,,,ID-1565,2026-12-11
+ID-1603,263819435,E41603,Nadav Moreau,Technology,Active,,,,ID-1565,2026-12-11
+ID-1604,238010847,E41604,Nadia Peretz,Technology,Active,,,,ID-1008,2026-12-11
+ID-1605,177003217,E41605,Lucas Marsh,Technology,Active,,,,ID-1604,2026-12-11
+ID-1606,198306185,E41606,Lior Friedman,Technology,Active,,,,ID-1604,2026-12-11
+ID-1607,110709680,E41607,Tomer Rao,Technology,Active,,,,ID-1604,2026-12-11
+ID-1608,354016743,E41608,Mia Hadad,Technology,Active,,,,ID-1605,2026-12-11
+ID-1609,395161342,E41609,Dana Rao,Technology,Active,,,,ID-1607,2026-12-11
+ID-1610,179296264,E41610,Rachel Rossi,Technology,Active,,,,ID-1605,2026-12-11
+ID-1611,340497825,E41611,Rachel Nasser,Technology,Active,,,,ID-1605,2026-12-11
+ID-1612,241278449,E41612,Ananya Turner,Technology,Terminated,2026-07-12,,,ID-1606,2026-12-11
+ID-1613,336947312,E41613,Mateo Iyer,Technology,Active,,,,ID-1606,2026-12-11
+ID-1614,154504773,E41614,Ido Petrov,Technology,Active,,,,ID-1606,2026-12-11
+ID-1615,235552221,E41615,Dana Costa,Technology,Active,,,,ID-1607,2026-12-11
+ID-1616,267470748,E41616,Rami Navon,Technology,Active,,,,ID-1606,2026-12-11
+ID-1617,388003204,E41617,Lucas Turner,Technology,Active,,,,ID-1607,2026-12-11
+ID-1618,285624359,E41618,Assaf Foster,Technology,Active,,,,ID-1607,2026-12-11
+ID-1619,246639520,E41619,Rami Ellis,Technology,Active,,,,ID-1607,2026-12-11
+ID-1620,255548232,E41620,Itai Silva,Technology,Active,,,,ID-1607,2026-12-11
+ID-1621,161043393,E41621,Samuel Berg,Technology,Active,,,,ID-1606,2026-12-11
+ID-1622,174731901,E41622,Tomas Costa,Technology,Active,,,,ID-1607,2026-12-11
+ID-1623,293953584,E41623,Ethan Rao,Technology,Terminated,2026-08-15,,,ID-1606,2026-12-11
+ID-1624,168519700,E41624,Olivia Brenner,Technology,Active,,,,ID-1605,2026-12-11
+ID-1625,317496461,E41625,Avi Fleming,Technology,Active,,,,ID-1605,2026-12-11
+ID-1626,283887487,E41626,Elena Hayes,Technology,Active,,,,ID-1607,2026-12-11
+ID-1627,142661560,E41627,Ananya Reed,Technology,Active,,,,ID-1606,2026-12-11
+ID-1628,357370824,E41628,Sofia Berg,Technology,Active,,,,ID-1606,2026-12-11
+ID-1629,207884461,E41629,Yael Berg,Technology,Active,,,,ID-1607,2026-12-11
+ID-1630,275365633,E41630,Jacob Lindqvist,Technology,Active,,,,ID-1605,2026-12-11
+ID-1631,175980671,E41631,Tamar Cohen,Technology,Active,,,,ID-1605,2026-12-11
+ID-1632,363658642,E41632,Liam Dahan,Technology,Active,,,,ID-1607,2026-12-11
+ID-1633,295856157,E41633,Adam Sasson,Technology,Active,,,,ID-1607,2026-12-11
+ID-1634,395732522,E41634,Uri Sasson,Technology,Active,,,,ID-1606,2026-12-11
+ID-1635,157283938,E41635,Shira Navon,Technology,Active,,Treasury,2026-10-28,ID-1605,2026-12-11
+ID-1636,128037645,E41636,Rachel Harel,Technology,Terminated,2026-11-27,,,ID-1606,2026-12-11
+ID-1637,160153771,E41637,Hila Malka,Technology,Active,,Payments Operations,2026-06-26,ID-1607,2026-12-11
+ID-1638,257513036,E41638,Nadia Porter,Technology,Active,,,,ID-1605,2026-12-11
+ID-1639,338385503,E41639,Hila Biton,Technology,Active,,,,ID-1607,2026-12-11
+ID-1640,212817217,E41640,Nadia Hadad,Technology,Active,,,,ID-1606,2026-12-11
+ID-1641,359528353,E41641,Lior Rossi,Technology,Active,,,,ID-1607,2026-12-11
+ID-1642,189628399,E41642,Keren Hadad,Technology,Active,,,,ID-1607,2026-12-11
+ID-1643,342869120,E41643,Yoav Barak,Technology,Active,,,,ID-1605,2026-12-11
+ID-1644,290448190,E41644,Omar Nasser,Technology,Active,,,,ID-1606,2026-12-11
+ID-1645,246349989,E41645,Zoe Rosen,Technology,Active,,Sales,2026-11-05,ID-1607,2026-12-11
+ID-1646,310481205,E41646,Tomas Azulay,Technology,Active,,,,ID-1607,2026-12-11
+ID-1647,212864342,E41647,Rachel Ohana,Technology,Active,,,,ID-1607,2026-12-11
+ID-1648,235106358,E41648,Rami Mizrahi,Technology,Active,,,,ID-1606,2026-12-11
+ID-1649,104111174,E41649,Omar Silva,Technology,Active,,,,ID-1607,2026-12-11
+ID-1650,243155298,E41650,Lior Ronen,Technology,Active,,,,ID-1607,2026-12-11
+ID-1651,129251427,E41651,Leo Marsh,Technology,Active,,,,ID-1606,2026-12-11
+ID-1652,101051043,E41652,Ananya Levi,Technology,Active,,,,ID-1605,2026-12-11
+ID-1653,194010807,E41653,Roni Hughes,Technology,Terminated,2026-09-21,,,ID-1606,2026-12-11
+ID-1654,103724753,E41654,Adam Sato,Technology,Active,,,,ID-1607,2026-12-11
+ID-1655,202474094,E41655,Daniel Rao,Technology,Active,,,,ID-1605,2026-12-11
+ID-1656,153419288,E41656,Daniel Ellis,Technology,Active,,,,ID-1607,2026-12-11
+ID-1657,258300375,E41657,Shira Nasser,Technology,Active,,People & Payroll,2026-10-10,ID-1606,2026-12-11
+ID-1658,307660118,E41658,Neta Shamir,Technology,Active,,,,ID-1607,2026-12-11
+ID-1659,264135005,E41659,Itai Ben-David,Technology,Active,,,,ID-1607,2026-12-11
+ID-1660,313091845,E41660,Leah Golan,Technology,Active,,,,ID-1605,2026-12-11
+ID-1661,177437415,E41661,Omer Novak,Technology,Terminated,2026-09-18,,,ID-1605,2026-12-11
+ID-1662,376639290,E41662,Hannah Levi,Technology,Active,,,,ID-1605,2026-12-11
+ID-1663,167238617,E41663,Nadia Moreau,Technology,Active,,,,ID-1607,2026-12-11
+ID-1664,171744055,E41664,Neta Moreau,Technology,Active,,,,ID-1605,2026-12-11
+ID-1665,141532002,E41665,Samuel Biton,Technology,Active,,,,ID-1606,2026-12-11
+ID-1666,167563972,E41666,Marco Grant,Technology,Active,,,,ID-1607,2026-12-11
+ID-1667,216015479,E41667,Avi Eshel,Technology,Active,,,,ID-1606,2026-12-11
+ID-1668,153643457,E41668,Hannah Turner,Technology,Active,,,,ID-1605,2026-12-11
+ID-1669,278594577,E41669,Elad Stern,Technology,Active,,,,ID-1605,2026-12-11
+ID-1670,388541088,E41670,Ines Carmi,Technology,Active,,,,ID-1607,2026-12-11
+ID-1671,163337983,E41671,Ben Fleming,Technology,Active,,,,ID-1605,2026-12-11
+ID-1672,125828731,E41672,Orly Ohana,Technology,Active,,,,ID-1607,2026-12-11
+ID-1673,183441559,E41673,Erez Rossi,Technology,Active,,,,ID-1607,2026-12-11
+ID-1674,213082670,E41674,Sofia Cohen,Technology,Active,,,,ID-1605,2026-12-11
+ID-1675,169510104,E41675,Samuel Bennett,Technology,Active,,,,ID-1607,2026-12-11
+ID-1676,366551133,E41676,Rachel Weiss,Technology,Active,,,,ID-1605,2026-12-11
+ID-1677,253632087,E41677,Ethan Biton,Technology,Active,,,,ID-1607,2026-12-11
+ID-1678,295821334,E41678,Chloe Hadad,Technology,Active,,,,ID-1606,2026-12-11
+ID-1679,243814910,E41679,Adam Biton,Technology,Active,,,,ID-1606,2026-12-11
+ID-1680,262461858,E41680,Mateo Stern,Technology,Active,,,,ID-1606,2026-12-11
+ID-1681,310112404,E41681,Priya Sutton,Technology,Active,,,,ID-1606,2026-12-11
+ID-1682,321815052,E41682,Layla Peretz,Technology,Active,,,,ID-1605,2026-12-11
+ID-1683,226950194,E41683,Liam Rossi,Technology,Active,,,,ID-1606,2026-12-11
+ID-1684,268324639,E41684,Ava Harel,Technology,Active,,,,ID-1606,2026-12-11
+ID-1685,114933450,E41685,Maya Sato,Technology,Active,,,,ID-1606,2026-12-11
+ID-1686,258381904,E41686,Inbar Eshel,Technology,Active,,,,ID-1607,2026-12-11
+ID-1687,173859240,E41687,Sofia Navon,Technology,Active,,,,ID-1605,2026-12-11
+ID-1688,252906375,E41688,Omar Rao,Data & Analytics,Active,,,,ID-1009,2026-12-11
+ID-1689,101838654,E41689,Ethan Shapiro,Data & Analytics,Active,,,,ID-1688,2026-12-11
+ID-1690,378910806,E41690,Adam Rosen,Data & Analytics,Active,,,,ID-1688,2026-12-11
+ID-1691,144713005,E41691,Ron Hayes,Data & Analytics,Active,,,,ID-1688,2026-12-11
+ID-1692,188212203,E41692,Ariel Eshel,Data & Analytics,Active,,,,ID-1688,2026-12-11
+ID-1693,181088725,E41693,Nadia Navon,Data & Analytics,Active,,,,ID-1688,2026-12-11
+ID-1694,120519152,E41694,Yoav Lindqvist,Data & Analytics,On leave,,,,ID-1688,2026-12-11
+ID-1695,232063313,E41695,Amit Berg,Data & Analytics,Terminated,2026-10-26,,,ID-1688,2026-12-11
+ID-1696,104749213,E41696,Pavel Sasson,Data & Analytics,On leave,,,,ID-1688,2026-12-11
+ID-1697,362296337,E41697,Liam Avraham,Data & Analytics,Active,,,,ID-1688,2026-12-11
+ID-1698,186104337,E41698,Owen Kowalski,Data & Analytics,Active,,,,ID-1688,2026-12-11
+ID-1699,311815179,E41699,Efrat Tal,Data & Analytics,Active,,,,ID-1688,2026-12-11
+ID-1700,305533143,E41700,Ben Cohen,Data & Analytics,Active,,,,ID-1688,2026-12-11
+ID-1701,164926560,E41701,Pavel Kaplan,Data & Analytics,Active,,,,ID-1688,2026-12-11
+ID-1702,392626149,E41702,Noa Silva,Data & Analytics,Active,,,,ID-1688,2026-12-11
+ID-1703,250011368,E41703,Adam Porter,Data & Analytics,Active,,,,ID-1688,2026-12-11
+ID-1704,354035099,E41704,Itai Bennett,Data & Analytics,Active,,,,ID-1688,2026-12-11
+ID-1705,189230857,E41705,Maya Tanaka,Data & Analytics,Active,,,,ID-1688,2026-12-11
+ID-1706,114334014,E41706,Inbar Foster,Data & Analytics,Active,,,,ID-1688,2026-12-11
+ID-1707,261193650,E41707,Ethan Haddad,Data & Analytics,Active,,,,ID-1688,2026-12-11
+ID-1708,395023856,E41708,Hugo Eshel,Data & Analytics,On leave,,,,ID-1688,2026-12-11
+ID-1709,327339297,E41709,Mateo Rosen,Data & Analytics,Active,,,,ID-1688,2026-12-11
+ID-1710,367822319,E41710,Ron Rossi,Data & Analytics,Active,,,,ID-1688,2026-12-11
+ID-1711,217243336,E41711,Ivan Rao,Data & Analytics,Active,,,,ID-1688,2026-12-11
+ID-1712,314488727,E41712,Owen Barak,Data & Analytics,Active,,,,,2026-12-11
+ID-1713,336727730,E41713,Ivan Iyer,Data & Analytics,Active,,,,ID-1688,2026-12-11
+ID-1714,393613658,E41714,Noah Ben-David,Data & Analytics,Active,,,,ID-1688,2026-12-11
+ID-1715,241927599,E41715,Mateo Brooks,Data & Analytics,Active,,,,ID-1688,2026-12-11
+ID-1716,164245458,E41716,Liam Carmi,Data & Analytics,Active,,,,ID-1009,2026-12-11
+ID-1717,282287473,E41717,Yuki Sato,Data & Analytics,Terminated,2026-10-16,,,ID-1716,2026-12-11
+ID-1718,161252168,E41718,Keren Morgan,Data & Analytics,Active,,,,ID-1716,2026-12-11
+ID-1719,205170848,E41719,Elad Lindqvist,Data & Analytics,Active,,,,ID-1716,2026-12-11
+ID-1720,370819179,E41720,Priya Petrov,Data & Analytics,On leave,,,,ID-1716,2026-12-11
+ID-1721,125987966,E41721,Shira Costa,Data & Analytics,Active,,,,ID-1716,2026-12-11
+ID-1722,175618263,E41722,Nadav Friedman,Data & Analytics,Active,,,,ID-1716,2026-12-11
+ID-1723,154344006,E41723,Ido Nasser,Data & Analytics,Active,,,,ID-1716,2026-12-11
+ID-1724,220986236,E41724,Ananya Stern,Data & Analytics,Active,,,,ID-1716,2026-12-11
+ID-1725,298742933,E41725,Sivan Ohana,Data & Analytics,Active,,,,ID-1716,2026-12-11
+ID-1726,189335904,E41726,Yuki Biton,Data & Analytics,Active,,,,ID-1716,2026-12-11
+ID-1727,155260276,E41727,Tamar Reed,Data & Analytics,Active,,,,ID-1716,2026-12-11
+ID-1728,319424446,E41728,Shira Malka,Data & Analytics,Terminated,2026-12-01,,,ID-1716,2026-12-11
+ID-1729,130459241,E41729,Talia Oren,Data & Analytics,Active,,,,ID-1716,2026-12-11
+ID-1730,184855617,E41730,Hugo Ohana,Data & Analytics,Active,,,,ID-1716,2026-12-11
+ID-1731,309181436,E41731,Sofia Grant,Data & Analytics,Active,,Technology,2026-11-05,ID-1716,2026-12-11
+ID-1732,231457805,E41732,Yael Rao,Risk & Compliance,Active,,,,ID-1010,2026-12-11
+ID-1733,169913589,E41733,Amira Kowalski,Risk & Compliance,Active,,,,ID-1732,2026-12-11
+ID-1734,208186189,E41734,Dana Oren,Risk & Compliance,Active,,,,ID-1732,2026-12-11
+ID-1735,181297284,E41735,Amira Shamir,Risk & Compliance,Active,,,,ID-1732,2026-12-11
+ID-1736,330853177,E41736,Yonatan Azulay,Risk & Compliance,Active,,,,ID-1732,2026-12-11
+ID-1737,320067804,E41737,Ines Oren,Risk & Compliance,Active,,,,ID-1732,2026-12-11
+ID-1738,137330098,E41738,Assaf Nasser,Risk & Compliance,Active,,,,ID-1732,2026-12-11
+ID-1739,306137324,E41739,Michal Tal,Risk & Compliance,Active,,,,ID-1732,2026-12-11
+ID-1740,267290955,E41740,Karim Duarte,Risk & Compliance,Active,,,,ID-1732,2026-12-11
+ID-1741,154512644,E41741,Ethan Lavi,Risk & Compliance,Active,,,,ID-1732,2026-12-11
+ID-1742,255648321,E41742,Emma Turner,Risk & Compliance,Active,,,,ID-1732,2026-12-11
+ID-1743,351005061,E41743,Emma Tal,Risk & Compliance,Active,,,,ID-1732,2026-12-11
+ID-1744,185298478,E41744,Guy Ohana,Risk & Compliance,Active,,,,ID-1732,2026-12-11
+ID-1745,273070953,E41745,Mei Lindqvist,Risk & Compliance,Active,,,,ID-1732,2026-12-11
+ID-1746,265714857,E41746,Ben Shamir,Risk & Compliance,Active,,,,ID-1732,2026-12-11
+ID-1747,106035637,E41747,Jacob Peretz,Risk & Compliance,Terminated,2026-07-10,,,ID-1732,2026-12-11
+ID-1748,134484682,E41748,Avi Katz,Risk & Compliance,Active,,,,ID-1732,2026-12-11
+ID-1749,294578992,E41749,Samuel Peretz,Risk & Compliance,Active,,,,ID-1732,2026-12-11
+ID-1750,202776399,E41750,Roni Haddad,Risk & Compliance,Active,,,,ID-1010,2026-12-11
+ID-1751,399658665,E41751,Dana Berg,Risk & Compliance,Active,,,,ID-1750,2026-12-11
+ID-1752,141378935,E41752,Diego Stern,Risk & Compliance,Active,,,,ID-1750,2026-12-11
+ID-1753,238470348,E41753,Diego Silva,Risk & Compliance,Active,,,,ID-1750,2026-12-11
+ID-1754,116364548,E41754,Matan Bennett,Risk & Compliance,Active,,,,ID-1750,2026-12-11
+ID-1755,135604080,E41755,Amira Brenner,Risk & Compliance,Active,,,,ID-1750,2026-12-11
+ID-1756,288111826,E41756,Avi Turner,Risk & Compliance,Active,,Finance,2026-09-23,ID-1750,2026-12-11
+ID-1757,154889562,E41757,Mei Bennett,Risk & Compliance,Active,,,,,2026-12-11
+ID-1758,234219962,E41758,Priya Porter,Risk & Compliance,Active,,,,ID-1750,2026-12-11
+ID-1759,160251039,E41759,Matan Ellis,Risk & Compliance,Active,,,,ID-1750,2026-12-11
+ID-1760,245910872,E41760,Yael Bennett,Risk & Compliance,Active,,,,ID-1010,2026-12-11
+ID-1761,240240796,E41761,David Tanaka,Risk & Compliance,Active,,,,ID-1760,2026-12-11
+ID-1762,142193390,E41762,Olivia Petrov,Risk & Compliance,Active,,,,ID-1760,2026-12-11
+ID-1763,377176060,E41763,Lucas Haddad,Risk & Compliance,Active,,,,ID-1760,2026-12-11
+ID-1764,190766345,E41764,Mei Sasson,Risk & Compliance,Active,,,,ID-1760,2026-12-11
+ID-1765,355816562,E41765,Matan Rosen,Risk & Compliance,Active,,,,ID-1760,2026-12-11
+ID-1766,126619923,E41766,Amit Avraham,Risk & Compliance,Active,,,,ID-1760,2026-12-11
+ID-1767,287857049,E41767,Noah Marsh,Risk & Compliance,Active,,,,ID-1760,2026-12-11
+ID-1768,146873740,E41768,Rami Eshel,Risk & Compliance,Active,,,,ID-1760,2026-12-11
+ID-1769,103204426,E41769,Sivan Azulay,Risk & Compliance,Active,,,,ID-1760,2026-12-11
+ID-1770,214488470,E41770,Adi Harel,Executive Office,Active,,,,ID-1001,2026-12-11
+ID-1771,252068614,E41771,Hila Adler,Executive Office,Active,,,,ID-1001,2026-12-11
+ID-1772,252966353,E41772,Adi Hadad,Executive Office,Active,,,,ID-1001,2026-12-11
+ID-1773,358186336,E41773,Chloe Friedman,Executive Office,Active,,,,ID-1001,2026-12-11
+ID-1774,142321207,E41774,Ron Rosen,Executive Office,Active,,,,ID-1001,2026-12-11
+ID-1775,120616156,E41775,Rami Amar,Executive Office,Terminated,2026-10-26,,,ID-1001,2026-12-11
+ID-1776,246402630,E41776,Ines Brenner,Executive Office,Active,,,,ID-1001,2026-12-11
+ID-1777,249960717,E41777,Hugo Shamir,Executive Office,Active,,,,ID-1001,2026-12-11

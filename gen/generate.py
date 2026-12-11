@@ -2,7 +2,7 @@
 Fictional company "Carmel Ridge Financial". All people, accounts and numbers are invented.
 Run: python3 gen/generate.py  -> writes site/data/*.csv and site/data/bundle.json
 """
-import csv, json, random, os, datetime as dt
+import csv, json, random, os, zlib, datetime as dt
 from collections import defaultdict
 
 R = random.Random(20261211)
@@ -140,7 +140,7 @@ def new_identity(dept, team, title, mgr, rolekey, etype='Employee'):
     rec=dict(identity_id=iid, employee_no=f"E{40000+seq[0]}", full_name=name,
              email=f"{f.lower()}.{l.lower().replace('-','')}@carmelridge.example", department=dept, team=team, job_title=title,
              location=R.choice(LOC), manager_id=mgr or '', employment_type=etype, hire_date=iso(hire), termination_date='', status='Active',
-             cost_center=f"CC-{abs(hash(team))%900+100}", _role=rolekey, _lead=False)
+             cost_center=f"CC-{zlib.crc32(team.encode())%900+100}", _role=rolekey, _lead=False)
     identities.append(rec); return rec
 
 ceo=new_identity('Executive Office','Executive Office','Chief Executive Officer',None,'exec'); ceo['_lead']=True
@@ -433,3 +433,167 @@ print('flags',Counter(f for i in items for f in i['flags'].split('|') if f))
 print('bands',Counter(i['risk_band'] for i in items))
 print('demo reviewer',demo_rev,byid[demo_rev]['full_name'],sum(1 for i in items if i['reviewer_id']==demo_rev))
 print('reviewers',len(revs), 'remed',Counter(r['status'] for r in remed))
+
+# =====================================================================================
+# Identity hygiene overlay (added in v2). Uses its own random stream so every table above
+# stays byte-identical. Writes: hr_feed, account_profile, account_national_ids,
+# login_events, hygiene_exceptions (+ data/hygiene_bundle.json).
+# =====================================================================================
+H = random.Random(20261211 + 77)
+def tz_check(d8):  # Israeli ID (Teudat Zehut) check digit
+    s = 0
+    for i, ch in enumerate(d8):
+        v = int(ch) * (1 if i % 2 == 0 else 2); s += v // 10 + v % 10
+    return str((10 - s % 10) % 10)
+def new_tz(used):
+    while True:
+        d8 = f"{H.randint(1, 3)}{H.randint(0, 9999999):07d}"; t = d8 + tz_check(d8)
+        if t not in used: used.add(t); return t
+def bad_tz(t):
+    c = int(t[-1]); return t[:-1] + str((c + H.randint(1, 8)) % 10)
+tz_used = set(); tz_of = {p['identity_id']: new_tz(tz_used) for p in identities}
+
+# --- HR feed (raw feed from the HR system; one row per person) ---
+hr = {}
+for p in identities:
+    hr[p['identity_id']] = dict(identity_id=p['identity_id'], national_id=tz_of[p['identity_id']], employee_no=p['employee_no'], full_name=p['full_name'],
+        department=p['department'], status=p['status'], termination_date=p['termination_date'], previous_department='', transfer_date='',
+        manager_id=p['manager_id'], feed_date='2026-12-11')
+DEPT_OF_APP = {'GL': 'Finance', 'ERP': 'Finance', 'PAY': 'Payments Operations', 'TRS': 'Treasury', 'HR': 'People & Payroll', 'CRM': 'Sales', 'DB': 'Technology', 'AD': 'Technology', 'ENTRA': 'Technology'}
+DEPTS = [d for d, _ in ORG if d != 'Executive Office']
+# movers: transferred in the last 6 months, still holding an extra grant made before the transfer
+cand = []
+for p in identities:
+    if p['status'] != 'Active' or p['_lead']: continue
+    held_x = [(e, g) for e, (via, g) in grants[p['identity_id']].items() if via in ('request', 'direct') and e not in BIRTH_SET and (NOW - g).days >= 120]
+    if held_x: cand.append((p, held_x))
+mover_ids = []
+for p, held_x in H.sample(cand, 30):
+    e, g = H.choice(held_x)
+    td = max(g + dt.timedelta(days=25), NOW - dt.timedelta(days=H.randint(20, 170)))
+    if td > NOW - dt.timedelta(days=10): td = NOW - dt.timedelta(days=H.randint(10, 40))
+    prev = DEPT_OF_APP.get(ENT[e][1], H.choice(DEPTS))
+    if prev == p['department']: prev = H.choice([d for d in DEPTS if d != p['department']])
+    hr[p['identity_id']].update(previous_department=prev, transfer_date=iso(td)); mover_ids.append(p['identity_id'])
+# managers missing in the HR feed
+for p in H.sample([x for x in identities if x['manager_id'] and x['status'] == 'Active' and not x['_lead']], 8): hr[p['identity_id']]['manager_id'] = ''
+hr_rows = list(hr.values())
+
+# --- account profile + national ids ---
+real_names = {p['identity_id']: p['full_name'] for p in identities}
+prof = {}; natids = []
+PRIV_ENTS = {e[0] for e in ENTS if e[3] == 1 or e[4] == 4}
+acc_priv = defaultdict(bool)
+for a in assign:
+    if a['entitlement_id'] in PRIV_ENTS: acc_priv[a['account_id']] = True
+for a in accounts:
+    iid = a['identity_id']; typ = a['account_type']; created = D(a['created_at'])
+    if iid:
+        p = byid[iid]; disp = p['full_name']; emp = p['employee_no']
+        pw = NOW - dt.timedelta(days=H.randint(5, 330)) if H.random() > 0.035 else NOW - dt.timedelta(days=H.randint(370, 900))
+        mfa = 1 if H.random() > 0.015 else 0
+    elif typ == 'Service':
+        disp = a['username']; emp = ''; pw = NOW - dt.timedelta(days=H.randint(60, 1400)); mfa = 0
+    else:
+        disp = a['username']; emp = ''; pw = NOW - dt.timedelta(days=H.randint(200, 1100)); mfa = 0
+    pw = max(pw, created)
+    prof[a['account_id']] = dict(account_id=a['account_id'], display_name=disp, employee_no=emp, password_last_set=iso(pw), mfa_enrolled=mfa, owner_id='', is_shared=0, interactive_logins_30d=0)
+    if iid: natids.append(dict(account_id=a['account_id'], national_id=tz_of[iid], source='HR match', linked_at=a['created_at']))
+user_accts = [a for a in accounts if a['identity_id'] and a['status'] == 'Enabled']
+# name mismatches and missing employee numbers on person accounts
+for a in H.sample(user_accts, 14):
+    pr = prof[a['account_id']]; n = pr['display_name']; pr['display_name'] = n[:-1] if H.random() < .5 else n.split(' ')[0] + ' ' + H.choice(LAST)
+for a in H.sample(user_accts, 11): prof[a['account_id']]['employee_no'] = ''
+# invalid ID checksum on the app side
+bad_rows = H.sample([r for r in natids if acc_by_id[r['account_id']]['status'] == 'Enabled'], 12)
+for r in bad_rows: r['national_id'] = bad_tz(r['national_id'])
+# one account linked to two national IDs
+ids_list = list(tz_of.values())
+multi = H.sample([a for a in user_accts if a['app_id'] in ('PAY', 'GL', 'ERP', 'TRS', 'CRM', 'DB')], 9)
+for a in multi:
+    other = H.choice([v for k, v in tz_of.items() if k != a['identity_id']])
+    natids.append(dict(account_id=a['account_id'], national_id=other, source=H.choice(['manual link', 'migration merge']), linked_at=iso(NOW - dt.timedelta(days=H.randint(30, 900)))))
+# orphan accounts: some carry a valid new ID, some reuse the ID of a real person that already has an account in the same app
+orph_acc = [a for a in accounts if not a['identity_id'] and a['account_type'] == 'User']
+have_app = defaultdict(list)
+for a in user_accts: have_app[a['app_id']].append(a)
+dup_n = 0
+for a in orph_acc:
+    prof[a['account_id']]['is_shared'] = 1 if any(a['username'].startswith(x) for x in ('qa.tester', 'test_', 'trainee', 'ext.audit')) else 0
+    if dup_n < 9 and have_app[a['app_id']] and H.random() < 0.45:
+        tgt = H.choice(have_app[a['app_id']]); natids.append(dict(account_id=a['account_id'], national_id=tz_of[tgt['identity_id']], source='manual link', linked_at=a['created_at'])); dup_n += 1
+    elif H.random() < 0.7: natids.append(dict(account_id=a['account_id'], national_id=new_tz(tz_used), source='app profile', linked_at=a['created_at']))
+# shared + service accounts: owners and interactive use
+svc_ids = [s[0] for s in svc_rows]
+for i, aid in enumerate(svc_ids):
+    prof[aid]['owner_id'] = APP_OWNER[acc_by_id[aid]['app_id']]
+    prof[aid]['is_shared'] = 0
+for aid in H.sample(svc_ids, 3): prof[aid]['owner_id'] = ''
+for aid in H.sample([s for s in svc_ids if prof[s]['owner_id']], 3): prof[aid]['interactive_logins_30d'] = H.randint(2, 19)
+for a in orph_acc:
+    pr = prof[a['account_id']]
+    if pr['is_shared']:
+        pr['interactive_logins_30d'] = H.randint(0, 40) if a['last_login_at'] and (NOW - D(a['last_login_at'])).days < 60 else 0
+        pr['owner_id'] = APP_OWNER[a['app_id']] if H.random() < .5 else ''
+# privileged users without MFA, and stale passwords on a few admins
+priv_users = [a for a in user_accts if acc_priv[a['account_id']]]
+for a in H.sample(priv_users, 14): prof[a['account_id']]['mfa_enrolled'] = 0
+for a in H.sample(priv_users, 10): prof[a['account_id']]['password_last_set'] = iso(max(D(a["created_at"]), NOW - dt.timedelta(days=H.randint(380, 700))))
+
+# --- login events ---
+CITY = ['IL'] ; FOREIGN = ['RO', 'VN', 'NG', 'BR', 'UA', 'US']
+events = []
+def add_event(aid, ts, country='IL', interactive=1):
+    events.append(dict(event_id=f"EV-{len(events)+1:06d}", account_id=aid, event_at=isots(ts), country=country, interactive=interactive))
+def biz_ts(day):
+    return dt.datetime(day.year, day.month, day.day, H.randint(7, 18), H.randint(0, 59), H.randint(0, 59))
+anom_accts = set(a['account_id'] for a in H.sample([a for a in priv_users if a['last_login_at'] and (NOW - D(a['last_login_at'])).days <= 20], 16))
+anom_foreign = set(sorted(anom_accts)[:6])
+svc_interactive = {aid for aid in svc_ids if prof[aid]['interactive_logins_30d']}
+for a in accounts:
+    aid = a['account_id']
+    if not a['last_login_at']: continue
+    ll = D(a['last_login_at']); created = D(a['created_at'])
+    inter = 0 if a['account_type'] == 'Service' and aid not in svc_interactive else 1
+    ts = biz_ts(ll)
+    if aid in anom_accts:
+        ts = dt.datetime(ll.year, ll.month, ll.day, H.choice([1, 2, 3, 23, 23, 4]), H.randint(0, 59), H.randint(0, 59))
+        if ts > NOW: ts = ts - dt.timedelta(days=1)
+    if ts > NOW: ts = NOW - dt.timedelta(minutes=H.randint(10, 300))
+    n_extra = H.choice([0, 0, 1, 1, 2, 3]) if a['account_type'] == 'User' else H.choice([1, 2, 3])
+    prior = []
+    for k in range(n_extra):
+        d = ll - dt.timedelta(days=H.randint(1, 9) * (k + 1))
+        if d >= created: prior.append(biz_ts(d))
+    for t in sorted(prior): add_event(aid, t, 'IL', inter)
+    add_event(aid, ts, H.choice(FOREIGN) if aid in anom_foreign else 'IL', inter)
+events.sort(key=lambda e: e['event_at'])
+for i, e in enumerate(events): e['event_id'] = f"EV-{i+1:06d}"
+
+# --- seeded exceptions (approved earlier by the access owner) ---
+exc = []
+def add_exc(code, aid, reason, days_left, who):
+    exp = NOW + dt.timedelta(days=days_left)
+    exc.append(dict(finding_key=f"{code}|{aid}|", code=code, account_id=aid, reason=reason, approved_by=who, approved_at=iso(NOW - dt.timedelta(days=H.randint(40, 200))), expires_at=iso(exp)))
+svc_owned_int = [a for a in svc_ids if prof[a]['interactive_logins_30d']]
+svc_noown = [a for a in svc_ids if not prof[a]['owner_id']]
+if svc_owned_int: add_exc('HYG-08', svc_owned_int[0], 'Vendor support logs in during the migration window; ticket CHG-4471', 41, APP_OWNER[acc_by_id[svc_owned_int[0]]['app_id']])
+if svc_noown: add_exc('HYG-08', svc_noown[0], 'Owner transfer in progress after team reorganisation', -12, APP_OWNER[acc_by_id[svc_noown[0]]['app_id']])
+nm = [a['account_id'] for a in priv_users if not prof[a['account_id']]['mfa_enrolled']]
+if len(nm) > 1:
+    add_exc('HYG-11', nm[0], 'Break-glass admin, hardware token pending delivery', 27, APP_OWNER["AD"])
+    add_exc('HYG-11', nm[1], 'Awaiting MFA rollout wave 3', -5, APP_OWNER['AD'])
+old_pw = [aid for aid in svc_ids if prof[aid]['owner_id'] and (NOW - D(prof[aid]['password_last_set'])).days >= 365]
+for aid in old_pw[:2]: add_exc('HYG-10', aid, 'Rotation blocked by legacy batch dependency; replacement scheduled Q1', 63, acc_by_id[aid] and APP_OWNER[acc_by_id[aid]['app_id']])
+
+wcsv('hr_feed.csv', hr_rows, ['identity_id', 'national_id', 'employee_no', 'full_name', 'department', 'status', 'termination_date', 'previous_department', 'transfer_date', 'manager_id', 'feed_date'])
+PRC = ['account_id', 'display_name', 'employee_no', 'password_last_set', 'mfa_enrolled', 'owner_id', 'is_shared', 'interactive_logins_30d']
+wcsv('account_profile.csv', list(prof.values()), PRC)
+NIC = ['account_id', 'national_id', 'source', 'linked_at']; wcsv('account_national_ids.csv', natids, NIC)
+EVC = ['event_id', 'account_id', 'event_at', 'country', 'interactive']; wcsv('login_events.csv', events, EVC)
+EXC = ['finding_key', 'code', 'account_id', 'reason', 'approved_by', 'approved_at', 'expires_at']; wcsv('hygiene_exceptions.csv', exc, EXC)
+hb = dict(hr_feed=tbl(hr_rows, ['identity_id', 'national_id', 'employee_no', 'full_name', 'department', 'status', 'termination_date', 'previous_department', 'transfer_date', 'manager_id', 'feed_date']),
+          account_profile=tbl(list(prof.values()), PRC), account_national_ids=tbl(natids, NIC), login_events=tbl(events, EVC), hygiene_exceptions=tbl(exc, EXC),
+          roles=tbl(role_rows, ['role_id', 'name', 'team']), role_entitlements=tbl([dict(role_id=ROLE_NAMES[k], entitlement_id=e) for k, v in ROLES.items() for e in v], ['role_id', 'entitlement_id']))
+json.dump(hb, open(os.path.join(OUT, 'hygiene_bundle.json'), 'w'), separators=(',', ':'))
+print('hygiene: hr', len(hr_rows), 'profiles', len(prof), 'natids', len(natids), 'events', len(events), 'exceptions', len(exc), 'movers', len(mover_ids), 'bad_ids', len(bad_rows), 'multi', len(multi), 'dups', dup_n, 'anom', len(anom_accts))

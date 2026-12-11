@@ -8,9 +8,11 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const fmt = n => Number(n).toLocaleString('en-US');
 const pct = (a, b) => b ? Math.round(1000 * a / b) / 10 : 0;
 const STORE = 'plumbline.v1';
+const HYG = window.PLUMB_HYG;
 const NOW_DAY = '2026-12-11';
 const NOW_TS = '2026-12-11 12:00:00';
 const ICON = {
+  play: '<path d="M8 5.5v13l11-6.5z"/>',
   overview: '<path d="M3 13h8V3H3zM13 21h8V11h-8zM13 3v6h8V3zM3 21h8v-6H3z"/>',
   setup: '<path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="3.5"/>',
   queue: '<path d="M4 6h16M4 12h10M4 18h6"/><path d="M17 15l3 3-3 3"/>',
@@ -20,6 +22,7 @@ const ICON = {
   remediation: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
   evidence: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14l2 2 4-4"/>',
   data: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  hygiene: '<circle cx="10" cy="8" r="4"/><path d="M3 21c1-4 3.5-6 7-6 1.4 0 2.6.3 3.7.9"/><path d="M15 18l2 2 4-4"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', fwd: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   back: '<path d="M19 12H5M11 6l-6 6 6 6"/>', dl: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', search: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/>',
   play: '<path d="M7 5l12 7-12 7z"/>', alert: '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.1"/>', clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
@@ -30,28 +33,29 @@ const ICON = {
 const ic = (k, cls = '') => `<svg viewBox="0 0 24 24" class="${cls}" aria-hidden="true">${ICON[k]}</svg>`;
 const VIEWS = [
   ['overview', 'Overview', 'Campaign'], ['setup', 'Campaign setup', 'Campaign'],
-  ['queue', 'Review queue', 'Review'], ['workbench', 'My reviews', 'Review'], ['sod', 'SoD analysis', 'Review'],
+  ['queue', 'Review queue', 'Review'], ['workbench', 'My reviews', 'Review'], ['sod', 'SoD analysis', 'Review'], ['hygiene', 'Identity hygiene', 'Review'],
   ['progress', 'Progress & SLA', 'Assurance'], ['remediation', 'Remediation', 'Assurance'], ['evidence', 'Evidence pack', 'Assurance'],
   ['data', 'Data & SQL', 'Platform']
 ];
-const FLAG = { privileged: 'Privileged', dormant: 'Dormant', orphan: 'Orphan', leaver: 'Leaver', sod: 'SoD', outlier: 'Peer outlier', service: 'Service acct' };
+const FLAG = { privileged: 'Privileged', dormant: 'Dormant', orphan: 'Orphan', leaver: 'Leaver', sod: 'SoD', outlier: 'Peer outlier', service: 'Service acct', hygiene: 'Hygiene' };
 const FLAG_WHY = {
   privileged: 'Admin-level or highest-risk permission.', dormant: 'Not used in the last 90 days.', orphan: 'Account has no matching person in HR.',
   leaver: 'Person has left, but the account is still enabled.', sod: 'Combined with another permission this person holds, it breaks a segregation-of-duties rule.',
-  outlier: 'Fewer than 8% of teammates have this permission.', service: 'Non-human service account, reviewed by the application owner.'
+  outlier: 'Fewer than 8% of teammates have this permission.', service: 'Non-human service account, reviewed by the application owner.',
+  hygiene: 'An identity hygiene control flagged this account or permission (dormant, duplicate ID, no MFA, leaver or mover...). Each open finding adds points to the risk score, up to 20.'
 };
 const REASONS = ['No longer needed for the role', 'Moved to another team', 'Unused for more than 90 days', 'Person has left', 'Account not recognised', 'Breaks segregation of duties'];
 
 /* ---------------- data ---------------- */
 let DB = null; // indexed data
-const S = { view: 'overview', reviewer: null, q: { flags: new Set(), band: '', app: '', status: 'open', text: '', page: 1, size: 40, sort: 'risk', dir: 'desc' }, wb: { tab: 'todo', sel: new Set() }, qsel: new Set(), setup: null, sod: { rule: null }, sql: {}, rem: { filter: 'active' } };
+const S = { view: 'overview', reviewer: null, q: { flags: new Set(), band: '', app: '', status: 'open', text: '', page: 1, size: 40, sort: 'risk', dir: 'desc' }, wb: { tab: 'todo', sel: new Set() }, qsel: new Set(), setup: null, sod: { rule: null }, sql: {}, rem: { filter: 'active' }, hy: { status: 'open', code: '', sev: '', app: '', rec: '', text: '', page: 1, size: 20, sort: 'sev', dir: 'desc', sel: new Set() } };
 let L = { dec: {}, rem: {}, sign: {}, mitig: {}, ruleOff: {}, camps: [], hist: [], exports: [] };
 function loadLocal() { try { const j = JSON.parse(localStorage.getItem(STORE) || 'null'); if (j) L = Object.assign(L, j); } catch (e) { } }
 function saveLocal() { try { localStorage.setItem(STORE, JSON.stringify(L)); } catch (e) { } DB.ver++; }
 const rows = t => t.rows.map(r => Object.fromEntries(t.cols.map((c, i) => [c, r[i]])));
 
 async function loadData() {
-  const b = await (await fetch('data/bundle.json?v=1')).json();
+  const [b, hb] = await Promise.all([fetch('data/bundle.json?v=1').then(r => r.json()), fetch('data/hygiene_bundle.json?v=1').then(r => r.json())]);
   const D = { meta: b.meta, ver: 1 };
   for (const k of ['identities', 'apps', 'entitlements', 'accounts', 'assignments', 'sod', 'campaigns', 'items', 'decisions', 'remediation']) D[k] = rows(b[k]);
   D.idn = Object.fromEntries(D.identities.map(x => [x.identity_id, x]));
@@ -69,6 +73,7 @@ async function loadData() {
   D.assignments.forEach(a => { const ac = D.acc[a.account_id]; if (!ac.identity_id || ac.status !== 'Enabled') return; (D.held[ac.identity_id] = D.held[ac.identity_id] || new Set()).add(a.entitlement_id); D.asgByIdEnt[ac.identity_id + '|' + a.entitlement_id] = a; });
   D.itemByAsg = Object.fromEntries(D.items.map(it => [it.assignment_id, it]));
   D.camp = D.campaigns.find(c => c.campaign_id === b.meta.campaign);
+  indexHygiene(D, hb);
   return D;
 }
 
@@ -156,7 +161,7 @@ function who(it) {
 }
 function access(it) { const e = DB.ent[it.entitlement_id]; return `<div class="acc" style="min-width:0"><div class="n">${esc(e.name)}</div><div class="t">${esc(DB.app[it.app_id].name)}</div></div>`; }
 function riskEl(it) { return `<span class="risk rb-${it.risk_band}" title="Risk score ${it.risk_score} · ${it.risk_band}">${it.risk_score}<i><b style="width:${it.risk_score}%"></b></i></span>`; }
-function flagsEl(it, max = 4) { const f = it.flagList.filter(x => x !== 'service' || !it.flagList.includes('orphan')); return f.slice(0, max).map(x => `<span class="chip ${x}" title="${esc(FLAG_WHY[x])}">${FLAG[x]}</span>`).join('') + (f.length > max ? `<span class="chip plain">+${f.length - max}</span>` : ''); }
+function flagsEl(it, max = 4) { const f = it.flagList.filter(x => x !== 'service' || !it.flagList.includes('orphan')); return f.slice(0, max).map(x => `<span class="chip ${x}" title="${esc(x === 'hygiene' && it.hygList ? it.hygList.map(h => h.code + ' ' + ctl(h.code).name).join(', ') + ' · +' + it.hygBump + ' risk points' : FLAG_WHY[x])}">${x === 'hygiene' && it.hygList ? 'Hygiene · ' + it.hygList.length : FLAG[x]}</span>`).join('') + (f.length > max ? `<span class="chip plain">+${f.length - max}</span>` : ''); }
 function stChip(it) {
   const d = dec(it.item_id); const s = d ? d.decision : 'open';
   if (s === 'open') return overdue(it) ? '<span class="chip overdue">Overdue</span>' : '<span class="chip st-open">Open</span>';
@@ -181,22 +186,46 @@ function download(name, text, type) { const b = new Blob([text], { type }); cons
 function toCSV(rows, cols) { const q = v => { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }; return [cols.join(','), ...rows.map(r => cols.map(c => q(r[c])).join(','))].join('\n') + '\n'; }
 
 
+
+/* ---------------- Demo video player ---------------- */
+const mmss = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+function openDemo() {
+  openModal(`<div class="mh"><h2>Watch the demo</h2><p>85 seconds, recorded from this app: overview, review queue, identity hygiene, evidence, a revoke, SoD analysis, remediation, the evidence pack and the control SQL. All data is synthetic.</p></div>
+  <div class="mb vidb"><video id="demoV" controls preload="metadata" playsinline poster="video/poster.jpg" aria-label="Plumbline demo video, 85 seconds"><source src="video/plumbline_demo.mp4" type="video/mp4"><track kind="captions" src="video/plumbline_demo.vtt" srclang="en" label="Step descriptions (English)">Your browser can't play this video. <a href="video/plumbline_demo.mp4">Download the MP4</a>.</video>
+  <details class="vtr"><summary>Transcript</summary><ol id="demoTr" aria-label="Transcript, press a line to jump to it"><li class="muted">Loading…</li></ol></details></div>
+  <div class="mf"><a class="btn" href="video/plumbline_demo.mp4" download>${ic('dl')}Download MP4</a><span style="flex:1"></span><button class="btn pri" data-mclose>Close</button></div>`, m => {
+    $('.mbox', m).classList.add('vid');
+    const v = $('#demoV', m);
+    // Cloudflare Pages answers Range requests with the whole file, so the browser can't seek the streamed video.
+    // Load it once into a blob URL, which is seekable, so the transcript and the scrubber can jump.
+    fetch('video/plumbline_demo.mp4').then(r => r.ok ? r.blob() : Promise.reject()).then(blob => {
+      if (!document.contains(v) || v.dataset.blob) return;
+      const t = v.currentTime, playing = !v.paused; v.dataset.blob = '1'; v.src = URL.createObjectURL(blob); v.load();
+      const go = () => { if (t > 0) v.currentTime = t; if (playing) v.play().catch(() => { }); };
+      v.addEventListener('loadedmetadata', go, { once: true });
+    }).catch(() => { });
+    fetch('video/transcript.json').then(r => r.json()).then(j => { const ol = $('#demoTr', m); if (!ol) return; ol.innerHTML = j.cues.map(c => `<li><button class="vseek" data-t="${c.start}"><span class="vt">${mmss(c.start)}</span><span><b>${esc(c.step)}</b> ${esc(c.text)}</span></button></li>`).join(''); $$('.vseek', ol).forEach(b => b.onclick = () => { v.currentTime = +b.dataset.t + 0.05; v.play().catch(() => { }); v.focus(); }); }).catch(() => { const ol = $('#demoTr', m); if (ol) ol.innerHTML = '<li>The transcript could not be loaded.</li>'; });
+    setTimeout(() => v.focus(), 80);
+  });
+}
+
 /* ---------------- About / welcome panel ---------------- */
 const WELCOME_KEY = 'plumbline.welcome.seen';
 const STEPS = [
   ['data', 'Collects access from every system', 'It pulls who has which permission from 9 systems: the directories (AD, Entra ID), ERP, finance, HR, CRM, payments, treasury and the database console.'],
   ['shield', 'Scores every access by risk', 'Admin rights, access nobody has used for months, accounts of people who left, and accounts with no owner all raise the risk score.'],
   ['sod', 'Flags dangerous combinations', 'It checks every person against segregation-of-duties rules and lists the people who break them.'],
+  ['hygiene', 'Checks account hygiene', '13 automated controls flag dormant and duplicate accounts, bad identity data, leavers, movers, shared accounts, missing MFA and odd admin sign-ins. Each finding says why it is risky and what to do.'],
   ['workbench', 'Gives managers a simple screen', 'Each manager sees their team\'s access with hints, and approves or revokes with one click, or several at once.'],
   ['evidence', 'Shows auditors what was reviewed and fixed', 'A dashboard tracks progress, overdue reviews and removals, and produces an audit evidence pack.']
 ];
 const SHOWS = [
   ['Data pipeline from several sources', 'HR, directories and applications are brought together into one view of who can do what.'],
-  ['Cleaning and data modeling', 'Identities, accounts, permissions and roles are modeled in linked tables, including orphaned, dormant and departed accounts.'],
-  ['Risk scoring', 'A transparent score ranks 885 review items so the riskiest access is reviewed first.'],
+  ['Cleaning and data modeling', 'Identities, accounts, permissions, roles, an HR feed and sign-in events are modeled in linked tables, including orphaned, dormant, duplicate and departed accounts.'],
+  ['Risk scoring', 'A transparent score ranks 885 review items so the riskiest access is reviewed first. Hygiene findings add to it.'],
   ['SQL analytics in the browser', 'DuckDB runs real SQL on the dataset in the visitor\'s browser, including decisions made in this session.'],
   ['A working product anyone can operate', 'Managers, admins and auditors each get screens they can use without technical knowledge.'],
-  ['IAM/IGA business understanding', 'Access certification, segregation of duties, joiner/leaver hygiene, remediation and audit evidence, as used in identity governance.']
+  ['IAM/IGA business understanding', 'Access certification, segregation of duties, joiner/mover/leaver hygiene, account usage controls, remediation and audit evidence, as used in identity governance.']
 ];
 function welcomeHtml(first) {
   return `<div class="wbk" data-wdismiss></div><div class="wbox" role="dialog" aria-modal="true" aria-labelledby="wTitle">
@@ -214,7 +243,7 @@ function welcomeHtml(first) {
     <div class="note plum wwho"><b>Built by Idan Azarya</b>, portfolio project for data engineering in infrastructure and identity &amp; access management (IAM/IGA).${first ? ' You can reopen this explanation any time from <b>About this demo</b>.' : ''}</div>
     <div class="wsynth"><span class="chip warn">All data is synthetic</span><span>Every person, account and number here is generated. Nothing comes from a real company.</span></div>
   </div>
-  <div class="wfoot"><button class="btn" data-wtour>Open my reviews ${ic('fwd')}</button><span style="flex:1"></span><button class="btn pri" data-wclose data-wstart>${first ? 'Start exploring' : 'Close'}</button></div>
+  <div class="wfoot"><button class="btn" data-wtour>Open my reviews ${ic('fwd')}</button><button class="btn" data-wdemo>${ic('play')}Watch demo</button><span style="flex:1"></span><button class="btn pri" data-wclose data-wstart>${first ? 'Start exploring' : 'Close'}</button></div>
   </div>`;
 }
 function openWelcome(first = false) {
@@ -224,6 +253,7 @@ function openWelcome(first = false) {
   w.innerHTML = welcomeHtml(first); w.classList.add('open'); w.setAttribute('aria-hidden', 'false'); document.body.classList.add('welcome-open');
   $$('[data-wclose],.wbk', w).forEach(b => b.onclick = closeWelcome);
   $('[data-wtour]', w).onclick = () => { closeWelcome(true); location.hash = '#/workbench'; };
+  $('[data-wdemo]', w).onclick = () => { closeWelcome(true); setTimeout(openDemo, 60); };
   setTimeout(() => { const b = $('[data-wstart]', w); b && b.focus(); }, 60);
 }
 function closeWelcome(keepFocus) {
@@ -238,7 +268,7 @@ let lastFocus = null;
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex="0"]';
 function labelDialog(root) { const pn = root.querySelector('[role=dialog]'); const h = pn && pn.querySelector('h2,h3'); if (h) { h.id = h.id || 'dlgTitle'; pn.setAttribute('aria-labelledby', h.id); } }
 function openDrawer(html, onBind) { lastFocus = document.activeElement; const d = $('#drawer'); d.innerHTML = `<div class="bk"></div><div class="pn" role="dialog" aria-modal="true">${html}</div>`; labelDialog(d); requestAnimationFrame(() => d.classList.add('open')); d.setAttribute('aria-hidden', 'false'); $('.bk', d).onclick = closeDrawer; $$('[data-close]', d).forEach(b => b.onclick = closeDrawer); onBind && onBind(d); const c = $('.dh .iconbtn', d); c && setTimeout(() => c.focus(), 60); }
-function closeDrawer() { const d = $('#drawer'); if (!d.classList.contains('open')) return; d.classList.remove('open'); d.setAttribute('aria-hidden', 'true'); if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true }); }
+function closeDrawer() { const d = $('#drawer'); if (!d.classList.contains('open')) return; d.classList.remove('open'); d.setAttribute('aria-hidden', 'true'); setTimeout(() => { if (!d.classList.contains('open')) d.innerHTML = ''; }, 300); if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true }); }
 function openModal(html, onBind) { lastFocus = document.activeElement; const m = $('#modal'); m.innerHTML = `<div class="mbox" role="dialog" aria-modal="true">${html}</div>`; m.querySelector('.mbox').setAttribute('role', 'dialog'); const h = m.querySelector('.mh h2'); if (h) { h.id = 'mdlTitle'; m.querySelector('.mbox').setAttribute('aria-labelledby', 'mdlTitle'); } m.classList.add('open'); m.setAttribute('aria-hidden', 'false'); m.onclick = e => { if (e.target === m) closeModal(); }; $$('[data-mclose]', m).forEach(b => b.onclick = closeModal); onBind && onBind(m); const f = m.querySelector('textarea,input:checked,input,.btn.pri,.btn.amb,.btn'); f && setTimeout(() => f.focus(), 30); }
 function closeModal() { const m = $('#modal'); if (!m.classList.contains('open')) return; m.classList.remove('open'); m.setAttribute('aria-hidden', 'true'); m.innerHTML = ''; if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true }); }
 function trap(e, root) { const f = [...root.querySelectorAll(FOCUSABLE)].filter(x => x.offsetParent !== null); if (!f.length) return; const first = f[0], last = f[f.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } else if (!root.contains(document.activeElement)) { e.preventDefault(); first.focus(); } }
@@ -342,6 +372,7 @@ function vOverview() {
       <a href="#/queue?flag=leaver"><span class="ic bad">${ic('user')}</span><span class="tx"><b>${leaversOpen} leaver accounts still enabled</b><span>People who left, with access not yet reviewed</span></span><span class="go">${ic('fwd')}</span></a>
       <a href="#/sod"><span class="ic amb">${ic('sod')}</span><span class="tx"><b>${critSod} critical SoD conflicts open</b><span>Payments, supplier and treasury rules</span></span><span class="go">${ic('fwd')}</span></a>
       <a href="#/progress"><span class="ic plum">${ic('clock')}</span><span class="tx"><b>${lag.length} reviewers overdue</b><span>${lag.slice(0, 3).map(r => esc(pname(r.id))).join(', ') || 'None'}</span></span><span class="go">${ic('fwd')}</span></a>
+      <a href="#/hygiene"><span class="ic amb">${ic('hygiene')}</span><span class="tx"><b>${hygCounts().sev.critical + hygCounts().sev.high} high-severity hygiene findings</b><span>Dormant, duplicate and unprotected accounts</span></span><span class="go">${ic('fwd')}</span></a>
       <a href="#/remediation"><span class="ic plum">${ic('remediation')}</span><span class="tx"><b>${st.remBr} removals past SLA</b><span>Revoked, but not yet removed in the target system</span></span><span class="go">${ic('fwd')}</span></a>
       <a href="#/queue?flag=orphan"><span class="ic bad">${ic('alert')}</span><span class="tx"><b>${DB.items.filter(i => i.flagList.includes('orphan') && !isDone(i.item_id)).length} orphan account items open</b><span>Accounts with no matching person in HR</span></span><span class="go">${ic('fwd')}</span></a>
     </div></div>
@@ -436,14 +467,16 @@ function itemDrawer(id) {
   openDrawer(`<div class="dh"><div><div class="small muted mono">${it.item_id} · ${it.campaign_id}</div><h2>${esc(e.name)}</h2><div class="s">${esc(DB.app[it.app_id].name)} · ${stChip(it)} ${riskEl(it)}</div></div><button class="iconbtn" data-close aria-label="Close">${ic('x')}</button></div>
   <div class="db">
     <div style="display:flex;gap:5px;flex-wrap:wrap">${flagsEl(it, 9)}</div>
-    ${it.flagList.length ? `<div class="dsec"><h4>Why it's ranked here</h4>${it.flagList.map(f => `<div class="small" style="margin:5px 0"><span class="chip ${f}">${FLAG[f]}</span> ${esc(FLAG_WHY[f])}</div>`).join('')}</div>` : ''}
-    ${sodTxt ? `<div class="dsec"><h4>Segregation of duties</h4>${sodTxt}</div>` : ''}
-    <div class="dsec"><h4>Identity</h4><div class="kv">${p ? `<span>Person</span><b>${esc(p.full_name)} <span class="muted mono small">${p.identity_id}</span></b><span>Role</span><b>${esc(p.job_title)}</b><span>Team</span><b>${esc(p.team)} · ${esc(p.department)}</b><span>HR status</span><b class="${p.status === 'Terminated' ? 'bad-t' : ''}">${p.status}${p.termination_date ? ' · left ' + fdate(p.termination_date, 1) : ''} · ${p.employment_type}</b><span>Manager</span><b>${esc(pname(p.manager_id))}</b>` : `<span>Person</span><b class="bad-t">${ac.account_type === 'Service' ? 'Service account (no person)' : 'No match in HR'}</b>`}</div></div>
-    <div class="dsec"><h4>Account &amp; permission</h4><div class="kv"><span>Account</span><b class="mono">${esc(ac.username)}</b><span>Account status</span><b>${ac.status} · ${ac.account_type}</b><span>Last sign-in</span><b>${ac.last_login_at ? fdate(ac.last_login_at, 1) : 'Never'}</b><span>Permission last used</span><b class="${lu === null || lu > 90 ? 'amb-t' : ''}">${a.last_used_at ? fdate(a.last_used_at, 1) + ` · ${lu} days ago` : 'Never used'}</b><span>Granted</span><b>${fdate(a.granted_at, 1)} · via ${a.granted_via}</b><span>Description</span><b style="font-weight:500">${esc(e.description)}</b></div></div>
-    ${p ? `<div class="dsec"><h4>Peer access</h4>${peerEl(it, true)}</div>` : ''}
-    <div class="dsec"><h4>Review</h4><div class="kv"><span>Reviewer</span><b>${esc(pname(rv))} <span class="muted small">· ${it.reviewer_type}${rv !== it.reviewer_id ? ', delegated' : ''}</span></b><span>Assigned</span><b>${fdt(it.assigned_at)}</b><span>Due</span><b>${fdt(it.due_at)}</b>${tk ? `<span>Removal</span><b>${tk.ticket_id} · ${tk.status}</b>` : ''}</div>${hist ? `<div style="margin-top:10px">${hist}</div>` : ''}</div>
+    ${it.flagList.length ? `<div class="dsec"><h3>Why it's ranked here</h3>${it.flagList.map(f => `<div class="small" style="margin:5px 0"><span class="chip ${f}">${FLAG[f]}</span> ${esc(FLAG_WHY[f])}</div>`).join('')}</div>` : ''}
+    ${it.hygList && it.hygList.length ? `<div class="dsec"><h3>Identity hygiene${tipBtn('Findings from the identity hygiene controls on this account or permission. Each open finding adds points to the risk score, up to 20 in total.', 'identity hygiene findings')}</h3>${it.hygList.map(h => `<button class="hitem" data-hyg="${esc(h.key)}"><span>${sevChip(h.sev)} <b>${h.code}</b> ${esc(ctl(h.code).name)}<span class="muted small" style="display:block;margin-top:2px">${esc(h.sum)}</span></span>${recChip(h.rec)}</button>`).join('')}<div class="small muted" style="margin-top:6px">Risk score +${it.hygBump} from hygiene findings (base ${it.base_score}).</div></div>` : ''}
+    ${sodTxt ? `<div class="dsec"><h3>Segregation of duties</h3>${sodTxt}</div>` : ''}
+    <div class="dsec"><h3>Identity</h3><div class="kv">${p ? `<span>Person</span><b>${esc(p.full_name)} <span class="muted mono small">${p.identity_id}</span></b><span>Role</span><b>${esc(p.job_title)}</b><span>Team</span><b>${esc(p.team)} · ${esc(p.department)}</b><span>HR status</span><b class="${p.status === 'Terminated' ? 'bad-t' : ''}">${p.status}${p.termination_date ? ' · left ' + fdate(p.termination_date, 1) : ''} · ${p.employment_type}</b><span>Manager</span><b>${esc(pname(p.manager_id))}</b>` : `<span>Person</span><b class="bad-t">${ac.account_type === 'Service' ? 'Service account (no person)' : 'No match in HR'}</b>`}</div></div>
+    <div class="dsec"><h3>Account &amp; permission</h3><div class="kv"><span>Account</span><b class="mono">${esc(ac.username)}</b><span>Account status</span><b>${ac.status} · ${ac.account_type}</b><span>Last sign-in</span><b>${ac.last_login_at ? fdate(ac.last_login_at, 1) : 'Never'}</b><span>Permission last used</span><b class="${lu === null || lu > 90 ? 'amb-t' : ''}">${a.last_used_at ? fdate(a.last_used_at, 1) + ` · ${lu} days ago` : 'Never used'}</b><span>Granted</span><b>${fdate(a.granted_at, 1)} · via ${a.granted_via}</b><span>Description</span><b style="font-weight:500">${esc(e.description)}</b></div></div>
+    ${p ? `<div class="dsec"><h3>Peer access</h3>${peerEl(it, true)}</div>` : ''}
+    <div class="dsec"><h3>Review</h3><div class="kv"><span>Reviewer</span><b>${esc(pname(rv))} <span class="muted small">· ${it.reviewer_type}${rv !== it.reviewer_id ? ', delegated' : ''}</span></b><span>Assigned</span><b>${fdt(it.assigned_at)}</b><span>Due</span><b>${fdt(it.due_at)}</b>${tk ? `<span>Removal</span><b>${tk.ticket_id} · ${tk.status}</b>` : ''}</div>${hist ? `<div style="margin-top:10px">${hist}</div>` : ''}</div>
   </div>
   <div class="df">${isDone(id) ? `<button class="btn" id="dUndo">${ic('refresh')}Reopen item</button><span style="flex:1"></span><button class="btn" data-close>Close</button>` : `<button class="btn" data-close>${ic('back')}Back</button><span style="flex:1"></span><button class="dbtn dl" id="dDel">Delegate</button><button class="dbtn rv" id="dRev">${ic('x')}Revoke</button><button class="btn pri" id="dApp">${ic('check')}Approve</button>`}</div>`, dr => {
+    $$('[data-hyg]', dr).forEach(b => b.onclick = () => { closeDrawer(); setTimeout(() => hygDrawer(b.dataset.hyg), 30); });
     $('#dApp', dr) && ($('#dApp', dr).onclick = () => { decide([id], 'approve', { onBehalf: true }); closeDrawer(); render(); toast(`Approved · ${esc(e.name)}`, () => { undo(id); render(); }); });
     $('#dRev', dr) && ($('#dRev', dr).onclick = () => askRevoke([id], () => { closeDrawer(); render(); }));
     $('#dDel', dr) && ($('#dDel', dr).onclick = () => askDelegate([id], () => { closeDrawer(); render(); }));
@@ -481,7 +514,7 @@ function vQueue() {
   ${S.qsel.size ? bulkBar(S.qsel.size, 'q') : ''}
   <div class="card"><div class="fbar">
     <div class="tabs">${[['open', 'Open'], ['overdue', 'Overdue'], ['done', 'Decided'], ['all', 'All']].map(([k, l]) => `<button data-qs="${k}" class="${q.status === k ? 'on' : ''}">${l}</button>`).join('')}</div>
-    ${['privileged', 'dormant', 'orphan', 'leaver', 'sod', 'outlier'].map(f => `<button class="fchip ${q.flags.has(f) ? 'on' : ''}" data-qf="${f}">${FLAG[f]} <span class="c">${fc(f)}</span></button>`).join('')}
+    ${['privileged', 'dormant', 'orphan', 'leaver', 'sod', 'outlier', 'hygiene'].map(f => `<button class="fchip ${q.flags.has(f) ? 'on' : ''}" data-qf="${f}">${FLAG[f]} <span class="c">${fc(f)}</span></button>`).join('')}
     <select class="sel-in" id="qBand"><option value="">All risk</option>${['critical', 'high', 'medium', 'low'].map(b => `<option ${q.band === b ? 'selected' : ''} value="${b}">${b[0].toUpperCase() + b.slice(1)}</option>`).join('')}</select>
     <select class="sel-in" id="qApp"><option value="">All applications</option>${DB.apps.filter(a => +a.sox_in_scope).map(a => `<option ${q.app === a.app_id ? 'selected' : ''} value="${a.app_id}">${esc(a.name)}</option>`).join('')}</select>
     <div class="search">${ic('search')}<input class="txt-in" id="qText" placeholder="Search person, access, reviewer" value="${esc(q.text)}"></div>
@@ -768,7 +801,7 @@ function bindEvidence() {
 
 /* ---------------- DATA & SQL ---------------- */
 const DUCK_VER = '1.29.0';
-const TABLES = [['identities', 'identities.csv'], ['applications', 'applications.csv'], ['entitlements', 'entitlements.csv'], ['accounts', 'accounts.csv'], ['account_entitlements', 'account_entitlements.csv'], ['roles', 'roles.csv'], ['role_entitlements', 'role_entitlements.csv'], ['sod_rules', 'sod_rules.csv'], ['campaigns', 'campaigns.csv'], ['review_items', 'review_items.csv']];
+const TABLES = [['identities', 'identities.csv'], ['applications', 'applications.csv'], ['entitlements', 'entitlements.csv'], ['accounts', 'accounts.csv'], ['account_entitlements', 'account_entitlements.csv'], ['roles', 'roles.csv'], ['role_entitlements', 'role_entitlements.csv'], ['sod_rules', 'sod_rules.csv'], ['campaigns', 'campaigns.csv'], ['review_items', 'review_items.csv'], ['hr_feed', 'hr_feed.csv'], ['account_profile', 'account_profile.csv'], ['account_national_ids', 'account_national_ids.csv'], ['login_events', 'login_events.csv'], ['hygiene_exceptions', 'hygiene_exceptions.csv']];
 const PRESETS = [
   { id: 'leavers', t: 'Leavers with enabled access', s: 'HR says they left, the account says otherwise', tag: 'Lifecycle', q: `-- People marked as left in HR whose accounts are still enabled
 SELECT i.full_name, i.department, i.termination_date,
@@ -876,6 +909,15 @@ FROM remediation
 GROUP BY status
 ORDER BY tickets DESC;` }
 ];
+HYG.CONTROLS.forEach(c => PRESETS.push({ id: c.code.toLowerCase(), t: `${c.code} · ${c.name}`, s: c.short, tag: 'Hygiene', get q() { return c.sql(hy().days); } }));
+PRESETS.push({ id: 'hyg-all', t: 'Hygiene findings by control', s: 'Live count per control, from this session', tag: 'Hygiene', q: `-- Live table: every hygiene finding with its current status in this session
+SELECT code, severity, recommendation,
+       count(*) AS findings,
+       count(*) FILTER (WHERE status IN ('open', 'review')) AS still_open,
+       count(DISTINCT account_id) AS accounts
+FROM hygiene_findings
+GROUP BY code, severity, recommendation
+ORDER BY CASE severity WHEN 'critical' THEN 1 WHEN 'high' THEN 2 WHEN 'medium' THEN 3 ELSE 4 END, code;` });
 const SQ = { db: null, conn: null, state: 'idle', err: '', loadedVer: -1, counts: {}, ms: 0 };
 async function duckInit() {
   if (SQ.state === 'ready' || SQ.state === 'loading') return SQ.ready;
@@ -892,7 +934,7 @@ async function duckInit() {
       await Promise.all(TABLES.map(async ([t, f]) => { const txt = await (await fetch('data/' + f)).text(); await db.registerFileText(f, txt); }));
       for (const [t, f] of TABLES) await conn.query(`CREATE OR REPLACE TABLE ${t} AS SELECT * FROM read_csv('${f}', header = true, auto_detect = true)`);
       await syncLive();
-      for (const [t] of [...TABLES, ['decisions'], ['remediation']]) { const r = await conn.query(`SELECT count(*)::INTEGER AS n FROM ${t}`); SQ.counts[t] = r.toArray()[0].n; }
+      for (const [t] of [...TABLES, ['decisions'], ['remediation'], ['hygiene_findings']]) { const r = await conn.query(`SELECT count(*)::INTEGER AS n FROM ${t}`); SQ.counts[t] = r.toArray()[0].n; }
       SQ.state = 'ready'; SQ.loadMs = Math.round(performance.now() - t0); updDb();
     } catch (e) { SQ.state = 'err'; SQ.err = String(e && e.message || e); updDb(); console.warn('DuckDB init failed:', SQ.err); }
   })();
@@ -907,14 +949,17 @@ async function syncLive() {
   await SQ.db.registerFileText('decisions_live.csv', dcsv); await SQ.db.registerFileText('remediation_live.csv', rcsv);
   await SQ.conn.query(`CREATE OR REPLACE TABLE decisions AS SELECT * FROM read_csv('decisions_live.csv', header = true, columns = {'item_id':'VARCHAR','decision':'VARCHAR','decided_by':'VARCHAR','decided_at':'TIMESTAMP','comment':'VARCHAR','delegate_to':'VARCHAR','source':'VARCHAR'})`);
   await SQ.conn.query(`CREATE OR REPLACE TABLE remediation AS SELECT * FROM read_csv('remediation_live.csv', header = true, columns = {'ticket_id':'VARCHAR','item_id':'VARCHAR','status':'VARCHAR','opened_at':'TIMESTAMP','sla_due':'TIMESTAMP','closed_at':'TIMESTAMP'})`);
-  SQ.counts.decisions = drows.length; SQ.counts.remediation = tickets().length; SQ.loadedVer = DB.ver;
+  refreshHyg(); const hrows = findings().map(f => ({ finding_key: f.key, code: f.code, severity: f.sev, account_id: f.account_id, identity_id: f.identity_id, app_id: f.app_id, subject: f.subject, recommendation: f.rec, status: f.st }));
+  await SQ.db.registerFileText('hygiene_findings_live.csv', toCSV(hrows, ['finding_key', 'code', 'severity', 'account_id', 'identity_id', 'app_id', 'subject', 'recommendation', 'status']));
+  await SQ.conn.query(`CREATE OR REPLACE TABLE hygiene_findings AS SELECT * FROM read_csv('hygiene_findings_live.csv', header = true, all_varchar = true)`);
+  SQ.counts.hygiene_findings = hrows.length; SQ.counts.decisions = drows.length; SQ.counts.remediation = tickets().length; SQ.loadedVer = DB.ver;
 }
 function updDb() {
   const el = $('#dbStat'); if (!el) return;
   el.className = 'dbstat ' + ({ ready: 'ready', loading: 'loading', err: 'err' }[SQ.state] || '');
-  el.innerHTML = `<i></i>${SQ.state === 'ready' ? `DuckDB-WASM ${DUCK_VER} · 12 tables · loaded in ${(SQ.loadMs / 1000).toFixed(1)}s` : SQ.state === 'loading' ? 'Loading DuckDB-WASM and the dataset…' : SQ.state === 'err' ? 'DuckDB could not load: ' + esc(SQ.err) : 'Idle'}`;
+  el.innerHTML = `<i></i>${SQ.state === 'ready' ? `DuckDB-WASM ${DUCK_VER} · ${TABLES.length + 3} tables · loaded in ${(SQ.loadMs / 1000).toFixed(1)}s` : SQ.state === 'loading' ? 'Loading DuckDB-WASM and the dataset…' : SQ.state === 'err' ? 'DuckDB could not load: ' + esc(SQ.err) : 'Idle'}`;
   const run = $('#sqlRun'); if (run) run.disabled = SQ.state !== 'ready';
-  const tl = $('#tList'); if (tl && SQ.state === 'ready') tl.innerHTML = [...TABLES.map(t => t[0]), 'decisions', 'remediation'].map(t => `<button data-tbl="${t}">${t}<span>${fmt(SQ.counts[t] ?? '')}</span></button>`).join(''), bindTables();
+  const tl = $('#tList'); if (tl && SQ.state === 'ready') tl.innerHTML = [...TABLES.map(t => t[0]), 'decisions', 'remediation', 'hygiene_findings'].map(t => `<button data-tbl="${t}">${t}<span>${fmt(SQ.counts[t] ?? '')}</span></button>`).join(''), bindTables();
   if (SQ.state === 'err') { const r = $('#sqlRes'); if (r) r.innerHTML = `<div class="sqlerr">${esc(SQ.err)}\n\nThe SQL engine is loaded from cdn.jsdelivr.net. Check the connection and retry.</div><div style="padding:12px 18px"><button class="btn" id="dbRetry">${ic('refresh')}Retry</button></div>`; const b = $('#dbRetry'); if (b) b.onclick = () => { SQ.state = 'idle'; duckInit().then(() => runSql()); }; }
 }
 function bindTables() { $$('[data-tbl]').forEach(b => b.onclick = () => { S.sql.preset = null; S.sql.text = `SELECT *\nFROM ${b.dataset.tbl}\nLIMIT 100;`; $('#sqlTa').value = S.sql.text; hl(); $$('.preset').forEach(p => p.classList.remove('on')); runSql(); }); }
@@ -965,16 +1010,21 @@ function erd() {
     review_items: [560, 270, ['item_id', 'campaign_id →', 'assignment_id →', 'identity_id →', 'reviewer_id →', 'risk_score', 'flags', 'due_at']],
     campaigns: [290, 300, ['campaign_id', 'name', 'status', 'due_at']],
     decisions: [430, 500, ['item_id →', 'decision', 'decided_by', 'decided_at']],
-    remediation: [700, 500, ['ticket_id', 'item_id →', 'status', 'sla_due']]
+    remediation: [700, 500, ['ticket_id', 'item_id →', 'status', 'sla_due']],
+    hr_feed: [20, 650, ['identity_id →', 'national_id', 'employee_no', 'status', 'transfer_date', 'previous_department', 'manager_id']],
+    account_profile: [250, 650, ['account_id →', 'display_name', 'employee_no', 'password_last_set', 'mfa_enrolled', 'owner_id', 'interactive_logins_30d']],
+    account_national_ids: [480, 650, ['account_id →', 'national_id', 'source', 'linked_at']],
+    login_events: [710, 650, ['event_id', 'account_id →', 'event_at', 'country', 'interactive']],
+    hygiene_findings: [940, 650, ['finding_key', 'code', 'account_id →', 'severity', 'recommendation', 'status']]
   };
   const W = 210, RH = 17, HH = 24; const box = n => { const [x, y, c] = T[n]; return { x, y, w: n === 'sod_rules' || n === 'role_entitlements' || n === 'roles' ? 180 : W, h: HH + c.length * RH + 8 }; };
-  const live = new Set(['decisions', 'remediation']);
-  const rel = [['accounts', 'identities'], ['account_entitlements', 'accounts'], ['account_entitlements', 'entitlements'], ['entitlements', 'applications'], ['sod_rules', 'entitlements'], ['role_entitlements', 'entitlements'], ['roles', 'role_entitlements'], ['review_items', 'account_entitlements'], ['review_items', 'campaigns'], ['decisions', 'review_items'], ['remediation', 'review_items']];
+  const live = new Set(['decisions', 'remediation', 'hygiene_findings']);
+  const rel = [['accounts', 'identities'], ['account_entitlements', 'accounts'], ['account_entitlements', 'entitlements'], ['entitlements', 'applications'], ['sod_rules', 'entitlements'], ['role_entitlements', 'entitlements'], ['roles', 'role_entitlements'], ['review_items', 'account_entitlements'], ['review_items', 'campaigns'], ['decisions', 'review_items'], ['remediation', 'review_items'], ['hr_feed', 'identities'], ['account_profile', 'accounts'], ['account_national_ids', 'accounts'], ['login_events', 'accounts'], ['hygiene_findings', 'accounts']];
   const ctr = n => { const b = box(n); return [b.x + b.w / 2, b.y + b.h / 2]; };
   const edge = (a, b) => { const A = box(a), B = box(b); const [ax, ay] = ctr(a), [bx, by] = ctr(b); let p1, p2;
     if (Math.abs(ax - bx) > Math.abs(ay - by) * 1.2) { p1 = ax < bx ? [A.x + A.w, ay] : [A.x, ay]; p2 = ax < bx ? [B.x, by] : [B.x + B.w, by]; const mx = (p1[0] + p2[0]) / 2; return `M${p1} C${mx},${p1[1]} ${mx},${p2[1]} ${p2}`; }
     p1 = ay < by ? [ax, A.y + A.h] : [ax, A.y]; p2 = ay < by ? [bx, B.y] : [bx, B.y + B.h]; const my = (p1[1] + p2[1]) / 2; return `M${p1} C${p1[0]},${my} ${p2[0]},${my} ${p2}`; };
-  return `<svg viewBox="0 0 1290 620" role="img" aria-label="Data model diagram">${rel.map(([a, b]) => `<path class="rel" d="${edge(a, b)}"/>`).join('')}
+  return `<svg viewBox="0 0 1290 830" role="img" aria-label="Data model diagram">${rel.map(([a, b]) => `<path class="rel" d="${edge(a, b)}"/>`).join('')}
   ${Object.entries(T).map(([n, [x, y, c]]) => { const b = box(n); return `<g class="tb ${live.has(n) ? 'live' : ''}"><rect class="b" x="${x}" y="${y}" width="${b.w}" height="${b.h}" rx="8"/><rect class="h" x="${x}" y="${y}" width="${b.w}" height="${HH}" rx="8"/><rect class="h" x="${x}" y="${y + HH - 8}" width="${b.w}" height="8"/><text class="t" x="${x + 10}" y="${y + 16}">${n}${live.has(n) ? '  · live' : ''}</text>${c.map((f, i) => `<text class="${i === 0 ? 'k' : f.includes('→') ? 'f' : ''}" x="${x + 10}" y="${y + HH + 15 + i * RH}">${i === 0 ? '◆ ' : ''}${f}</text>`).join('')}</g>`; }).join('')}</svg>`;
 }
 function bindData() {
@@ -988,11 +1038,361 @@ function bindData() {
   duckInit().then(() => { updDb(); if (SQ.state === 'ready' && S.view === 'data') runSql(); });
 }
 
+/* ---------------- IDENTITY HYGIENE ---------------- */
+const SEVN = { critical: 4, high: 3, medium: 2, low: 1 };
+const SEVL = { critical: 'Critical', high: 'High', medium: 'Medium', low: 'Low' };
+const BUMP = { critical: 14, high: 10, medium: 6, low: 3 };
+const RECL = { revoke: 'Revoke', investigate: 'Investigate', keep: 'Keep with justification' };
+const hy = () => L.hyg || (L.hyg = { days: 30, sent: {}, rev: {}, exc: {}, items: [] });
+const dn = s => { const [y, m, d] = s.slice(0, 10).split('-'); return Date.UTC(+y, +m - 1, +d) / 864e5; };
+const TODAY_N = dn(NOW_DAY);
+const age = s => TODAY_N - dn(s);
+const plusDays = (day, n) => new Date((dn(day) + n) * 864e5).toISOString().slice(0, 10);
+const ctl = code => HYG.CONTROLS.find(c => c.code === code);
+const isPrivEnt = e => +e.privileged === 1 || +e.risk_level === 4;
+const maskId = t => '•••••' + String(t).slice(-4);
+function tzOk(t) { t = String(t); if (!/^\d{9}$/.test(t)) return false; let s = 0; for (let i = 0; i < 9; i++) { const v = +t[i] * (i % 2 === 0 ? 1 : 2); s += Math.floor(v / 10) + v % 10; } return s % 10 === 0; }
+let HC = { days: null, list: [], by: {} };
+
+function indexHygiene(D, hb) {
+  const H = { hr: {}, prof: {}, nids: {}, ev: {}, excSeed: {} };
+  rows(hb.hr_feed).forEach(r => H.hr[r.identity_id] = r);
+  rows(hb.account_profile).forEach(r => { r.mfa_enrolled = +r.mfa_enrolled; r.is_shared = +r.is_shared; r.interactive_logins_30d = +r.interactive_logins_30d; H.prof[r.account_id] = r; });
+  rows(hb.account_national_ids).forEach(r => { r.national_id = String(r.national_id); (H.nids[r.account_id] = H.nids[r.account_id] || []).push(r); });
+  rows(hb.login_events).forEach(r => { r.interactive = +r.interactive; (H.ev[r.account_id] = H.ev[r.account_id] || []).push(r); });
+  rows(hb.hygiene_exceptions).forEach(r => H.excSeed[r.finding_key] = r);
+  D.roleRows = rows(hb.roles); D.roleEntRows = rows(hb.role_entitlements);
+  D.hyg = H;
+  D.asgByAcc = {}; D.assignments.forEach(a => { (D.asgByAcc[a.account_id] = D.asgByAcc[a.account_id] || []).push(a); });
+  D.baseItems = D.items.slice();
+  D.items.forEach(it => { it.baseFlags = it.flagList.slice(); it.base_score = it.risk_score; });
+  reindexItems(D);
+}
+function reindexItems(D) {
+  D.item = {}; D.itemByAsg = {}; D.itemsByAcct = {};
+  D.items.forEach(it => { D.item[it.item_id] = it; D.itemByAsg[it.assignment_id] = it; (D.itemsByAcct[it.account_id] = D.itemsByAcct[it.account_id] || []).push(it); });
+}
+function syncAdhoc() {
+  DB.items = DB.baseItems.concat(hy().items.map(r => Object.assign({}, r, { flagList: [], baseFlags: [], sodList: [], adhoc: true, base_score: r.risk_score })));
+  reindexItems(DB);
+}
+function privAcct(aid) { return (DB.asgByAcc[aid] || []).some(a => isPrivEnt(DB.ent[a.entitlement_id])); }
+
+/* --- the engine: same rules as the SQL in hygiene.js --- */
+function findings() {
+  const days = hy().days; if (HC.days === days) return HC.list;
+  const H = DB.hyg, out = [];
+  const add = (code, ac, o) => {
+    const c = ctl(code); const p = DB.idn[ac.identity_id];
+    out.push(Object.assign({ key: `${code}|${ac.account_id}|${o.subject || ''}`, code, sev: c.sev, sevN: SEVN[c.sev], scope: c.scope, account_id: ac.account_id, identity_id: ac.identity_id, app_id: ac.app_id, subject: '', asg: '', mag: 0, ev: [], rec: 'investigate' }, o));
+    return out[out.length - 1];
+  };
+  const enabled = DB.accounts.filter(a => a.status === 'Enabled');
+  enabled.forEach(ac => {
+    const aid = ac.account_id, pr = H.prof[aid], hr = H.hr[ac.identity_id], p = DB.idn[ac.identity_id], nids = H.nids[aid] || [];
+    // HYG-01 dormant
+    const ref = ac.last_login_at || ac.created_at, idle = age(ref);
+    if (idle >= days) {
+      const never = !ac.last_login_at;
+      const rec = p && p.status === 'On leave' ? 'keep' : never || idle >= 90 ? 'revoke' : 'investigate';
+      add('HYG-01', ac, { mag: idle, rec, sum: never ? `Never signed in since it was created ${idle} days ago` : `No sign-in for ${idle} days`, recWhy: rec === 'keep' ? 'Person is on leave: keep, with a note to re-check on return.' : rec === 'revoke' ? (never ? 'Never used since creation.' : `Idle ${idle} days, past the 90-day limit.`) : `Idle ${idle} days. Ask the owner whether it is still needed.`,
+        ev: [['Account', ac.username, 'mono'], ['Created', fdate(ac.created_at, 1)], ['Last sign-in', ac.last_login_at ? fdate(ac.last_login_at, 1) : 'Never'], ['Idle for', `${idle} days`], ['Threshold', `${days} days`], ...(p ? [['HR status', p.status]] : [])] });
+    }
+    // HYG-02 multiple national IDs
+    const dist = [...new Set(nids.map(n => n.national_id))];
+    if (dist.length >= 2) add('HYG-02', ac, { mag: dist.length, sum: `Linked to ${dist.length} national IDs`, recWhy: 'Find out whose account this really is, then unlink the wrong ID.', ev: [['Account', ac.username, 'mono'], ['National IDs', dist.join(', '), 'mono'], ['Linked via', nids.map(n => n.source).join(', ')], ['HR owner ID', hr ? hr.national_id : 'none', 'mono']] });
+    // HYG-04 invalid data
+    const bad = [...new Set(nids.filter(n => !tzOk(n.national_id)).map(n => n.national_id))];
+    if (bad.length) add('HYG-04', ac, { subject: 'checksum', sum: `National ID ${bad[0]} fails the check digit`, recWhy: ac.identity_id ? 'Correct the ID at the source system.' : 'Cannot be tied to a person.', rec: ac.identity_id ? 'investigate' : 'revoke', ev: [['Account', ac.username, 'mono'], ['National ID', bad[0], 'mono'], ['Problem', 'Check digit does not match (Teudat Zehut rule)']] });
+    if (ac.identity_id && pr && !pr.employee_no) add('HYG-04', ac, { subject: 'employee_no', sum: 'Employee number is missing on the account', recWhy: 'Fill it in from HR so joiner, mover and leaver jobs can find this account.', ev: [['Account', ac.username, 'mono'], ['Person', p ? p.full_name : '—'], ['Employee number in HR', hr ? hr.employee_no : '—', 'mono'], ['Employee number on account', 'empty']] });
+    if (hr && pr && pr.display_name.trim().toLowerCase() !== hr.full_name.trim().toLowerCase()) add('HYG-04', ac, { subject: 'name', sum: `Name "${pr.display_name}" does not match HR "${hr.full_name}"`, recWhy: 'Check that the account belongs to this person, then fix the name.', ev: [['Account', ac.username, 'mono'], ['Name in the app', pr.display_name], ['Name in HR', hr.full_name], ['Problem', 'The two names differ']] });
+    // HYG-05 orphan
+    if (ac.account_type === 'User' && !hr) add('HYG-05', ac, { mag: idle, rec: 'revoke', sum: 'No matching person in the HR feed', recWhy: 'Nobody is accountable. Revoke unless an owner steps forward.', ev: [['Account', ac.username, 'mono'], ['Created', fdate(ac.created_at, 1)], ['Last sign-in', ac.last_login_at ? fdate(ac.last_login_at, 1) : 'Never'], ['HR record', 'none']] });
+    // HYG-06 leaver
+    if (hr && hr.status === 'Terminated') { const d = age(hr.termination_date); add('HYG-06', ac, { mag: 400 - d, rec: 'revoke', sum: `Left ${fdate(hr.termination_date)} (${d} days ago), account still enabled`, recWhy: 'The person has left. Remove access now.', ev: [['Account', ac.username, 'mono'], ['HR status', 'Terminated'], ['Left on', fdate(hr.termination_date, 1)], ['Days since exit', String(d)], ['Last sign-in', ac.last_login_at ? fdate(ac.last_login_at, 1) : 'Never']] }); }
+    // HYG-08 service / shared
+    if (pr && (ac.account_type === 'Service' || pr.is_shared === 1) && (!pr.owner_id || pr.interactive_logins_30d > 0)) {
+      const prob = !pr.owner_id && pr.interactive_logins_30d > 0 ? 'No owner and interactive sign-ins' : !pr.owner_id ? 'No owner' : 'Interactive sign-ins';
+      add('HYG-08', ac, { mag: pr.interactive_logins_30d, sum: `${ac.account_type === 'Service' ? 'Service' : 'Shared'} account: ${prob.toLowerCase()}`, recWhy: 'Name an owner, stop interactive use, or replace with named accounts.', ev: [['Account', ac.username, 'mono'], ['Type', pr.is_shared ? 'Shared account' : 'Service account'], ['Owner', pr.owner_id ? pname(pr.owner_id) : 'none'], ['Interactive sign-ins (30 days)', String(pr.interactive_logins_30d)], ['Problem', prob]] });
+    }
+    // HYG-10 stale password
+    if (pr) { const pw = age(pr.password_last_set); if (pw >= 365) { const keep = (ac.account_type === 'Service' || pr.is_shared) && pr.owner_id; add('HYG-10', ac, { mag: pw, rec: keep ? 'keep' : 'investigate', sum: `Password last changed ${pw} days ago`, recWhy: keep ? 'Named owner and a rotation plan are enough to keep it, with a justification.' : 'Rotate the password and set up automatic expiry.', ev: [['Account', ac.username, 'mono'], ['Password changed', fdate(pr.password_last_set, 1)], ['Age', `${pw} days`], ['Limit', '365 days'], ['Account type', ac.account_type]] }); } }
+    const priv = privAcct(aid);
+    // HYG-11 MFA
+    if (pr && ac.account_type === 'User' && pr.mfa_enrolled === 0 && priv) { const pe = (DB.asgByAcc[aid] || []).filter(a => isPrivEnt(DB.ent[a.entitlement_id])); add('HYG-11', ac, { mag: pe.length, sum: `No MFA, holds ${pe.length} privileged permission${pe.length > 1 ? 's' : ''}`, recWhy: 'Enrol the person in MFA. Keep without MFA only with a dated exception.', ev: [['Account', ac.username, 'mono'], ['MFA enrolled', 'No'], ['Privileged permissions', pe.map(a => DB.ent[a.entitlement_id].name).join(', ')]] }); }
+    // HYG-12 anomalies
+    if (priv) {
+      const odd = (H.ev[aid] || []).filter(e => e.event_at >= '2026-11-11 12:00:00' && (+e.event_at.slice(11, 13) < 5 || +e.event_at.slice(11, 13) >= 22 || e.country !== 'IL'));
+      if (odd.length) { const latest = odd.map(e => e.event_at).sort().pop(); const ctry = [...new Set(odd.map(e => e.country))].sort(); add('HYG-12', ac, { mag: odd.length, sum: `${odd.length} night-time or foreign sign-in${odd.length > 1 ? 's' : ''} in 30 days (${ctry.join(', ')})`, recWhy: 'Ask the account holder to explain. Revoke if they cannot.', ev: [['Account', ac.username, 'mono'], ['Unusual sign-ins', String(odd.length)], ['Latest', fdt(latest)], ['Countries', ctry.join(', ')], ['Rule', 'Between 22:00 and 05:00, or outside Israel']] }); }
+    }
+    // HYG-13 no manager
+    if (hr && !hr.manager_id && p && p.job_title !== 'Chief Executive Officer') add('HYG-13', ac, { sum: `${p.full_name} has no manager in the HR feed`, recWhy: 'Ask HR to assign a manager so reviews have an owner.', ev: [['Account', ac.username, 'mono'], ['Person', p.full_name], ['Department', hr.department], ['Manager in HR', 'none']] });
+  });
+  // HYG-03 duplicate identity (same ID, same app)
+  const grp = {};
+  enabled.forEach(ac => { [...new Set((DB.hyg.nids[ac.account_id] || []).map(n => n.national_id))].forEach(id => { const k = ac.app_id + '|' + id; (grp[k] = grp[k] || []).push(ac); }); });
+  Object.entries(grp).forEach(([k, accs]) => { if (accs.length < 2) return; const id = k.split('|')[1]; accs.forEach(ac => add('HYG-03', ac, { subject: id, mag: accs.length, rec: ac.identity_id ? 'investigate' : 'revoke', sum: `ID ${maskId(id)} is on ${accs.length} enabled accounts in ${DB.app[ac.app_id].name}`, recWhy: ac.identity_id ? 'Both accounts are linked to HR. Find out which one is needed.' : 'This copy is not linked to the HR record. Revoke it.', ev: [['Account', ac.username, 'mono'], ['National ID', id, 'mono'], ['Application', DB.app[ac.app_id].name], ['Accounts with this ID', accs.map(x => x.username).join(', '), 'mono'], ['Linked to HR person', ac.identity_id ? pname(ac.identity_id) : 'no']] })); });
+  // entitlement-level controls
+  DB.assignments.forEach(a => {
+    const ac = DB.acc[a.account_id]; if (ac.status !== 'Enabled') return; const e = DB.ent[a.entitlement_id], hr = DB.hyg.hr[ac.identity_id];
+    if (hr && hr.transfer_date && age(hr.transfer_date) <= 365 && (a.granted_via === 'request' || a.granted_via === 'direct') && a.granted_at < hr.transfer_date && !roleEnts(DB.idn[ac.identity_id].team).has(a.entitlement_id)) {
+      const used = a.last_used_at ? age(a.last_used_at) : null; const rec = used !== null && used <= 30 ? 'investigate' : 'revoke';
+      add('HYG-07', ac, { subject: a.assignment_id, asg: a.assignment_id, mag: 365 - age(hr.transfer_date), rec, sum: `${e.name} kept after moving from ${hr.previous_department} to ${hr.department}`, recWhy: rec === 'revoke' ? 'Not part of the new role and not used recently. Remove it.' : 'Used in the last 30 days, so check with the manager before removing.', ev: [['Permission', e.name], ['Application', DB.app[ac.app_id].name], ['Moved on', fdate(hr.transfer_date, 1)], ['From', hr.previous_department], ['To', hr.department], ['Granted', `${fdate(a.granted_at, 1)} via ${a.granted_via}`], ['Last used', a.last_used_at ? fdate(a.last_used_at, 1) : 'Never']] });
+    }
+    if (a.granted_via !== 'birthright' && age(a.granted_at) >= 90 && (!a.last_used_at || age(a.last_used_at) >= 90)) {
+      const un = age(a.last_used_at || a.granted_at); const pv = isPrivEnt(e); const rec = a.granted_via === 'role' && !pv ? 'keep' : 'revoke';
+      add('HYG-09', ac, { subject: a.assignment_id, asg: a.assignment_id, mag: un, rec, sum: a.last_used_at ? `${e.name} unused for ${un} days` : `${e.name} never used (granted ${un} days ago)`, recWhy: rec === 'keep' ? 'Comes with the role. Keep, and note why the role needs it.' : pv ? 'Privileged and unused. Remove it.' : 'Requested but never needed. Remove it.', ev: [['Permission', e.name], ['Application', DB.app[ac.app_id].name], ['Privileged', pv ? 'Yes' : 'No'], ['Granted', `${fdate(a.granted_at, 1)} via ${a.granted_via}`], ['Last used', a.last_used_at ? fdate(a.last_used_at, 1) : 'Never'], ['Unused for', `${un} days`]] });
+    }
+  });
+  out.sort((x, y) => y.sevN - x.sevN || y.mag - x.mag || (x.key < y.key ? -1 : 1));
+  HC = { days, list: out, by: Object.fromEntries(out.map(f => [f.key, f])) };
+  return out;
+}
+const roleEntCache = {};
+function roleEnts(team) {
+  if (roleEntCache[team]) return roleEntCache[team];
+  const ids = new Set(DB.roleRows.filter(r => r.team === team).map(r => r.role_id)); const s = new Set();
+  DB.roleEntRows.forEach(x => { if (ids.has(x.role_id)) s.add(x.entitlement_id); }); return roleEntCache[team] = s;
+}
+function hStatus(f) {
+  const h = hy(); const seed = DB.hyg.excSeed[f.key];
+  const ex = h.exc[f.key] || (seed ? { until: seed.expires_at, reason: seed.reason, by: seed.approved_by, at: seed.approved_at, seed: true } : null);
+  f.exc = ex; f.expired = false;
+  if (ex) { if (ex.until > NOW_DAY) return 'exception'; f.expired = true; }
+  if (h.rev[f.key]) return 'revoked';
+  const its = (f.asg ? [DB.itemByAsg[f.asg]] : (DB.itemsByAcct[f.account_id] || [])).filter(Boolean);
+  if (its.length && its.every(i => statusOf(i) === 'revoke')) return 'revoked';
+  if (h.sent[f.key]) return 'review';
+  return 'open';
+}
+const hLive = f => f.st === 'open' || f.st === 'review';
+function refreshHyg() {
+  const fs = findings(); const byAcct = {}, byAsg = {};
+  fs.forEach(f => { f.st = hStatus(f); if (hLive(f)) { if (f.asg) (byAsg[f.asg] = byAsg[f.asg] || []).push(f); else (byAcct[f.account_id] = byAcct[f.account_id] || []).push(f); } });
+  DB.items.forEach(it => {
+    const hl = (byAcct[it.account_id] || []).concat(byAsg[it.assignment_id] || []);
+    const bump = Math.min(20, hl.reduce((s, f) => s + BUMP[f.sev], 0)); const sc = Math.min(99, it.base_score + bump);
+    it.hygList = hl; it.hygBump = sc - it.base_score; it.risk_score = sc;
+    it.risk_band = sc >= 62 ? 'critical' : sc >= 44 ? 'high' : sc >= 26 ? 'medium' : 'low';
+    it.flagList = hl.length ? it.baseFlags.concat('hygiene') : it.baseFlags.slice();
+  });
+}
+function hygCounts() {
+  const fs = findings(); const o = { open: 0, review: 0, closed: 0, sev: { critical: 0, high: 0, medium: 0, low: 0 }, accts: new Set(), total: fs.length, byCode: {} };
+  fs.forEach(f => { if (f.st === 'open') o.open++; else if (f.st === 'review') o.review++; else o.closed++; if (hLive(f)) { o.sev[f.sev]++; o.accts.add(f.account_id); const b = o.byCode[f.code] = o.byCode[f.code] || { open: 0, all: 0 }; b.open++; } (o.byCode[f.code] = o.byCode[f.code] || { open: 0, all: 0 }).all++; });
+  return o;
+}
+
+/* --- items touched by a finding; ad-hoc items are created when the campaign has none --- */
+function newAdhoc(asgId) {
+  const a = DB.asg[asgId], ac = DB.acc[a.account_id], e = DB.ent[a.entitlement_id], p = DB.idn[ac.identity_id], h = hy();
+  const toApp = !p || ac.account_type === 'Service' || !p.manager_id || p.status === 'Terminated';
+  const n = h.items.length + 1; const base = Math.min(99, +e.risk_level * 8 + (isPrivEnt(e) ? 14 : 0));
+  const r = { item_id: `RI-${90000 + n}`, campaign_id: DB.camp.campaign_id, assignment_id: asgId, account_id: ac.account_id, identity_id: ac.identity_id, entitlement_id: e.entitlement_id, app_id: ac.app_id, reviewer_id: toApp ? DB.app[ac.app_id].owner_id : p.manager_id, reviewer_type: toApp ? 'App owner' : 'Manager', risk_score: base, risk_band: 'low', flags: '', sod_rules: '', peer_count: 0, peer_total: 0, assigned_at: nowTs(), due_at: addDays(nowTs(), 10) };
+  h.items.push(r); return r.item_id;
+}
+function itemsFor(f, create, made) {
+  let its = (f.asg ? [DB.itemByAsg[f.asg]] : (DB.itemsByAcct[f.account_id] || [])).filter(Boolean);
+  if (!its.length && create) {
+    const asgs = f.asg ? [DB.asg[f.asg]] : (DB.asgByAcc[f.account_id] || []).slice().sort((x, y) => (+DB.ent[y.entitlement_id].risk_level - +DB.ent[x.entitlement_id].risk_level) || (isPrivEnt(DB.ent[y.entitlement_id]) - isPrivEnt(DB.ent[x.entitlement_id]))).slice(0, 3);
+    asgs.forEach(a => made.push(newAdhoc(a.assignment_id))); syncAdhoc(); its = (f.asg ? [DB.itemByAsg[f.asg]] : (DB.itemsByAcct[f.account_id] || [])).filter(Boolean);
+  }
+  return its;
+}
+function hygSend(fs) {
+  const h = hy(), made = [], prev = {}; let n = 0, its = 0;
+  fs.filter(f => f.st === 'open').forEach(f => { prev[f.key] = h.sent[f.key]; itemsFor(f, true, made); h.sent[f.key] = nowTs(); n++; its += itemsFor(f, false, made).length; });
+  saveLocal(); refreshHyg();
+  return { n, its, made, undo() { Object.keys(prev).forEach(k => { delete h.sent[k]; }); h.items = h.items.filter(r => !made.includes(r.item_id)); syncAdhoc(); saveLocal(); } };
+}
+function hygRevoke(fs, comment) {
+  const h = hy(), made = [], saved = [], keys = []; const ids = new Set();
+  fs.filter(f => hLive(f)).forEach(f => { itemsFor(f, true, made).forEach(i => { if (!isDone(i.item_id)) ids.add(i.item_id); }); keys.push(f.key); });
+  [...ids].forEach(id => saved.push([id, L.dec[id]]));
+  decide([...ids], 'revoke', { comment, onBehalf: true });
+  keys.forEach(k => { h.rev[k] = nowTs(); });
+  saveLocal(); refreshHyg();
+  return { n: keys.length, items: ids.size, undo() { saved.forEach(([id, v]) => { if (v) L.dec[id] = v; else undo(id); }); keys.forEach(k => delete h.rev[k]); h.items = h.items.filter(r => !made.includes(r.item_id)); syncAdhoc(); saveLocal(); } };
+}
+function hygExc(fs, days, reason) {
+  const h = hy(); const until = plusDays(NOW_DAY, days); const keys = [];
+  fs.filter(f => hLive(f)).forEach(f => { h.exc[f.key] = { until, reason, by: DB.admin, at: nowTs() }; keys.push(f.key); });
+  saveLocal(); refreshHyg();
+  return { n: keys.length, until, undo() { keys.forEach(k => delete h.exc[k]); saveLocal(); } };
+}
+function hygReopen(f) { const h = hy(); delete h.exc[f.key]; delete h.sent[f.key]; saveLocal(); refreshHyg(); }
+
+/* --- finding presentation --- */
+const sevChip = s => `<span class="chip sev-${s}">${SEVL[s]}</span>`;
+const recChip = r => `<span class="chip rec-${r}" title="${esc({ revoke: 'Remove the access.', investigate: 'Check with the owner before deciding.', keep: 'Keep only with a written reason.' }[r])}">${RECL[r]}</span>`;
+function hStChip(f) {
+  if (f.st === 'review') return '<span class="chip st-review" title="Sent to the review queue; a reviewer will decide">In review queue</span>';
+  if (f.st === 'revoked') return '<span class="chip st-revoke">Revoked</span>';
+  if (f.st === 'exception') return `<span class="chip st-exc" title="${esc(f.exc.reason)}">Exception to ${fdate(f.exc.until)}</span>`;
+  if (f.expired) return `<span class="chip overdue" title="The exception ended on ${fdate(f.exc.until, 1)}">Exception expired</span>`;
+  return '<span class="chip st-open">Open</span>';
+}
+function hWho(f) {
+  const p = DB.idn[f.identity_id]; const ac = DB.acc[f.account_id];
+  if (p) return `<div class="who2">${av(p.identity_id, 's')}<div style="min-width:0"><div class="n">${esc(p.full_name)}</div><div class="t mono">${esc(ac.username)}</div></div></div>`;
+  return `<div class="who2"><span class="av s o">${ac.account_type === 'Service' ? 'SV' : '?'}</span><div style="min-width:0"><div class="n mono">${esc(ac.username)}</div><div class="t">${ac.account_type === 'Service' ? 'Service account' : DB.hyg.prof[ac.account_id].is_shared ? 'Shared account' : 'No person in HR'}</div></div></div>`;
+}
+const hName = f => DB.idn[f.identity_id]?.full_name || DB.acc[f.account_id].username;
+function hygFiltered() {
+  const q = S.hy, t = q.text.trim().toLowerCase();
+  const rows = findings().filter(f => {
+    if (q.status === 'open' && f.st !== 'open') return false; if (q.status === 'review' && f.st !== 'review') return false; if (q.status === 'closed' && (f.st === 'open' || f.st === 'review')) return false;
+    if (q.code && f.code !== q.code) return false; if (q.sev && f.sev !== q.sev) return false; if (q.app && f.app_id !== q.app) return false; if (q.rec && f.rec !== q.rec) return false;
+    if (t && !(hName(f) + ' ' + DB.acc[f.account_id].username + ' ' + f.sum + ' ' + f.code + ' ' + ctl(f.code).name + ' ' + DB.app[f.app_id].name).toLowerCase().includes(t)) return false;
+    return true;
+  });
+  const key = { sev: f => f.sevN * 1000 + Math.min(999, f.mag), code: f => f.code, who: f => hName(f).toLowerCase(), app: f => DB.app[f.app_id].name, rec: f => f.rec, status: f => f.st }[q.sort] || (f => f.sevN);
+  return sortRows(rows, key, q.dir === 'asc' ? 1 : -1);
+}
+function hSortTh(label, k, cls = '') { const q = S.hy, on = q.sort === k; return `<span class="${cls}"><button class="sth ${on ? 'on' : ''}" data-hsort="${k}" aria-label="Sort by ${label}${on ? (q.dir === 'asc' ? ', ascending' : ', descending') : ''}">${label}<svg viewBox="0 0 12 12" aria-hidden="true">${on ? (q.dir === 'asc' ? '<path d="M6 2.5v7M3 5.5l3-3 3 3"/>' : '<path d="M6 9.5v-7M3 6.5l3 3 3-3"/>') : '<path d="M4 4.5L6 2.5l2 2M4 7.5l2 2 2-2"/>'}</svg></button></span>`; }
+function hRow(f) {
+  const sel = S.hy.sel.has(f.key); const live = hLive(f); const c = ctl(f.code); const e = f.asg ? DB.ent[DB.asg[f.asg].entitlement_id] : null;
+  const lbl = `${c.name}: ${hName(f)}`;
+  return `<div class="hrow ${sel ? 'sel' : ''} ${live ? '' : 'done'}" data-fk="${esc(f.key)}"><span><input type="checkbox" class="cb-box" data-hsel="${esc(f.key)}" ${sel ? 'checked' : ''} aria-label="Select ${esc(lbl)}"></span>
+  <span class="open">${sevChip(f.sev)}</span>
+  <span class="open hf" style="min-width:0" tabindex="0" role="button" aria-label="Open details: ${esc(lbl)}"><div class="n"><span class="mono dim">${f.code}</span> ${esc(c.name)}</div><div class="t">${esc(f.sum)}</div></span>
+  <span class="open" style="min-width:0">${hWho(f)}</span>
+  <span class="open" style="min-width:0"><div class="acc"><div class="n">${esc(DB.app[f.app_id].name)}</div>${e ? `<div class="t">${esc(e.name)}</div>` : ''}</div></span>
+  <span class="open">${recChip(f.rec)}</span><span class="open">${hStChip(f)}</span>
+  <span class="acts">${live ? `${f.st === 'open' ? `<button class="dbtn" data-hq="${esc(f.key)}" title="Send to the review queue" aria-label="Send to review queue: ${esc(lbl)}">${ic('queue')}</button>` : ''}<button class="dbtn rv" data-hrv="${esc(f.key)}" title="Revoke access" aria-label="Revoke: ${esc(lbl)}">${ic('x')}</button><button class="dbtn" data-hex="${esc(f.key)}" title="Mark as exception with an expiry date" aria-label="Exception: ${esc(lbl)}">${ic('clock')}</button>` : (f.st === 'exception' || f.st === 'review') ? `<button class="dbtn" data-hre="${esc(f.key)}" title="Reopen finding" aria-label="Reopen: ${esc(lbl)}">${ic('refresh')}Reopen</button>` : ''}</span></div>`;
+}
+function hBulk(n) { return `<div class="bulk" id="hbulk"><span><b>${n}</b> selected</span><span class="sp"></span><button class="btn sm ghost" data-hbk="clear">Clear</button><button class="btn sm" data-hbk="exc" title="Accept the risk until a date, with a reason">${ic('clock')}Mark as exception</button><button class="btn sm" data-hbk="queue" title="Add to the campaign so a reviewer decides">${ic('queue')}Send to review queue</button><button class="btn sm amb" data-hbk="revoke" style="color:var(--bad)" title="Remove access and queue removal tickets">${ic('x')}Revoke ${n}</button></div>`; }
+function vHygiene() {
+  refreshHyg(); const q = S.hy; const cn = hygCounts(); const all = hygFiltered(); const size = q.size; const pages = Math.max(1, Math.ceil(all.length / size)); if (q.page > pages) q.page = pages;
+  const start = (q.page - 1) * size; const list = all.slice(start, start + size); const days = hy().days;
+  S.hy.sel = new Set([...q.sel].filter(k => all.some(f => f.key === k)));
+  const statusMatch = f => q.status === 'all' || (q.status === 'open' && f.st === 'open') || (q.status === 'review' && f.st === 'review') || (q.status === 'closed' && f.st !== 'open' && f.st !== 'review');
+  const cc = {}; findings().forEach(f => { if (statusMatch(f)) cc[f.code] = (cc[f.code] || 0) + 1; });
+  const toks = []; if (q.code) toks.push(['code', 'Control', q.code + ' · ' + ctl(q.code).name]); if (q.sev) toks.push(['sev', 'Severity', SEVL[q.sev]]); if (q.app) toks.push(['app', 'Application', DB.app[q.app].name]); if (q.rec) toks.push(['rec', 'Recommendation', RECL[q.rec]]); if (q.text) toks.push(['text', 'Search', q.text]);
+  const live = cn.open + cn.review;
+  return `<div class="ph"><div><div class="kick">Identity hygiene</div><h1>Identity hygiene</h1><p>${HYG.CONTROLS.length} automated controls look for accounts and permissions that need a remove-or-keep decision: dormant and duplicate accounts, bad identity data, leavers and movers, shared accounts, missing MFA and unusual admin sign-ins.</p></div>
+  <div class="acts"><div class="seg" role="group" aria-label="Dormant after how many days"><span class="seglbl">Dormant after</span>${[30, 60, 90].map(d => `<button data-hd="${d}" class="${d === days ? 'on' : ''}" aria-pressed="${d === days}">${d} days</button>`).join('')}</div><button class="btn" data-hsql="HYG-01">${ic('data')}Control SQL</button></div></div>
+  ${S.hy.sel.size ? hBulk(S.hy.sel.size) : ''}
+  <div class="kpis">
+    <div class="kpi hero"><div class="l">Open findings</div><div class="v">${fmt(live)}<small>of ${fmt(cn.total)}</small></div><div class="d">${cn.review} in the review queue</div></div>
+    <div class="kpi ${cn.sev.critical ? 'bad' : ''}"><div class="l">Critical</div><div class="v">${fmt(cn.sev.critical)}</div><div class="d">Leavers with access</div></div>
+    <div class="kpi ${cn.sev.high ? 'warn' : ''}"><div class="l">High</div><div class="v">${fmt(cn.sev.high)}</div><div class="d">Duplicates, movers, no MFA</div></div>
+    <div class="kpi"><div class="l">Medium</div><div class="v">${fmt(cn.sev.medium)}</div><div class="d">Dormant, stale, bad data</div></div>
+    <div class="kpi"><div class="l">Low</div><div class="v">${fmt(cn.sev.low)}</div><div class="d">Unused, no manager</div></div>
+    <div class="kpi"><div class="l">Accounts affected</div><div class="v">${fmt(cn.accts.size)}<small>${pct(cn.accts.size, DB.accounts.filter(a => a.status === 'Enabled').length)}%</small></div><div class="d">of enabled accounts</div></div>
+  </div>
+  <div class="card"><div class="ch"><h2>Findings</h2><span class="sub">${fmt(all.length)} shown · highest severity first</span></div>
+  <div class="fbar"><div class="tabs">${[['open', 'Open', cn.open], ['review', 'In review', cn.review], ['closed', 'Closed', cn.closed], ['all', 'All', cn.total]].map(([k, l, n]) => `<button data-hs="${k}" class="${q.status === k ? 'on' : ''}">${l} <span class="c">${fmt(n)}</span></button>`).join('')}</div>
+    <select class="sel-in" id="hSev" aria-label="Filter by severity"><option value="">All severities</option>${Object.keys(SEVN).map(s => `<option ${q.sev === s ? 'selected' : ''} value="${s}">${SEVL[s]}</option>`).join('')}</select>
+    <select class="sel-in" id="hRec" aria-label="Filter by recommendation"><option value="">All recommendations</option>${Object.entries(RECL).map(([k, v]) => `<option ${q.rec === k ? 'selected' : ''} value="${k}">${v}</option>`).join('')}</select>
+    <select class="sel-in" id="hApp" aria-label="Filter by application"><option value="">All applications</option>${DB.apps.map(a => `<option ${q.app === a.app_id ? 'selected' : ''} value="${a.app_id}">${esc(a.name)}</option>`).join('')}</select>
+    <div class="search">${ic('search')}<input class="txt-in" id="hText" aria-label="Search findings" placeholder="Search person, account, control" value="${esc(q.text)}"></div></div>
+  <div class="fbar cbar" role="group" aria-label="Filter by control"><button class="fchip ${!q.code ? 'on' : ''}" data-hc="" aria-pressed="${!q.code}">All controls <span class="c">${fmt(Object.values(cc).reduce((a, b) => a + b, 0))}</span></button>${HYG.CONTROLS.map(c => `<button class="fchip ${q.code === c.code ? 'on' : ''}" data-hc="${c.code}" aria-pressed="${q.code === c.code}" title="${esc(c.name + ': ' + c.short)}"><span class="mono">${c.code.slice(4)}</span> ${esc(c.name)} <span class="c">${fmt(cc[c.code] || 0)}</span></button>`).join('')}</div>
+  ${toks.length ? `<div class="tokens" aria-label="Active filters"><span class="tl">Filters</span>${toks.map(([k, l, v]) => `<span class="token"><span class="tk">${l}</span> ${esc(v)}<button data-huntok="${k}" aria-label="Remove filter ${l} ${esc(v)}">${ic('x')}</button></span>`).join('')}</div>` : ''}
+  <div class="hhead"><span><input type="checkbox" class="cb-box" id="hAll" ${list.length && list.every(f => q.sel.has(f.key)) ? 'checked' : ''} aria-label="Select all shown"></span>${hSortTh('Severity', 'sev')}${hSortTh('Finding', 'code')}${hSortTh('Account', 'who')}${hSortTh('Application', 'app')}${hSortTh('Recommendation', 'rec')}${hSortTh('Status', 'status')}<span style="text-align:right">Actions</span></div>
+  <div id="hList">${list.map(hRow).join('') || `<div class="empty"><b>No findings match</b>Clear a filter, or switch the tab above.<div style="margin-top:12px"><button class="btn" id="hClear">Clear filters</button></div></div>`}</div>
+  <div class="pager"><span>${all.length ? `${fmt(start + 1)}–${fmt(start + list.length)}` : '0'} of ${fmt(all.length)} findings</span><span class="sp"></span>
+    <label class="pgsize">Rows <select class="sel-in" id="hSize" aria-label="Rows per page">${[20, 40, 100].map(n => `<option value="${n}" ${size === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+    <nav class="pgn" aria-label="Pagination"><button class="pgb" id="hPrev" ${q.page <= 1 ? 'disabled' : ''} aria-label="Previous page">${ic('back')}</button><span class="pgnum">Page ${q.page} of ${pages}</span><button class="pgb" id="hNext" ${q.page >= pages ? 'disabled' : ''} aria-label="Next page">${ic('fwd')}</button></nav></div></div>
+  <div class="card mt"><div class="ch"><h2>Control catalogue</h2><span class="sub">What each control checks, why it matters and how it recommends</span></div><div class="tblwrap"><table class="tbl hcat"><thead><tr><th>Control</th><th>Severity</th><th>What it checks</th><th>Why it is risky</th><th class="num">Open</th><th><span class="sr">SQL</span></th></tr></thead><tbody>${HYG.CONTROLS.map(c => `<tr><td><b class="mono">${c.code}</b><div>${esc(c.name)}</div></td><td>${sevChip(c.sev)}</td><td>${esc(c.short)}<div class="small muted" style="margin-top:3px"><b>Recommends:</b> ${esc(c.rec)}</div></td><td>${esc(c.why)}</td><td class="num">${fmt(cn.byCode[c.code]?.open || 0)}<div class="small dim">of ${fmt(cn.byCode[c.code]?.all || 0)}</div></td><td><button class="btn sm" data-hsql="${c.code}" aria-label="Show the SQL for ${c.code} ${esc(c.name)}">${ic('data')}SQL</button></td></tr>`).join('')}</tbody></table></div></div>${pageNav('hygiene')}`;
+}
+function hTimeline(f) {
+  const ac = DB.acc[f.account_id], p = DB.idn[f.identity_id], hr = DB.hyg.hr[f.identity_id], pr = DB.hyg.prof[f.account_id], ev = DB.hyg.ev[f.account_id] || [];
+  const t = []; const a = f.asg ? DB.asg[f.asg] : null;
+  t.push([NOW_DAY, 'Flagged by ' + f.code, ctl(f.code).name, 'now']);
+  if (p) t.push([p.hire_date, 'Hired', p.job_title + ' · ' + p.department, '']);
+  t.push([ac.created_at, 'Account created', `${DB.app[ac.app_id].name} · ${ac.username}`, '']);
+  if (hr && hr.transfer_date) t.push([hr.transfer_date, 'Moved teams (HR)', `${hr.previous_department} → ${hr.department}`, 'hr']);
+  if (hr && hr.termination_date) t.push([hr.termination_date, 'Left the company (HR)', 'Employment ended', 'bad']);
+  if (pr) t.push([pr.password_last_set, 'Password last changed', '', '']);
+  if (a) { t.push([a.granted_at, 'Permission granted', `${DB.ent[a.entitlement_id].name} via ${a.granted_via}`, '']); if (a.last_used_at) t.push([a.last_used_at, 'Permission last used', DB.ent[a.entitlement_id].name, '']); }
+  const recent = ev.slice(-4).reverse();
+  recent.forEach((e, i) => { const odd = +e.event_at.slice(11, 13) < 5 || +e.event_at.slice(11, 13) >= 22 || e.country !== 'IL'; t.push([e.event_at, i === 0 ? 'Last sign-in' : 'Sign-in', `${e.event_at.slice(11, 16)} · ${e.country}${odd ? ' · unusual' : ''}`, odd ? 'bad' : '']); });
+  if (!ev.length) t.push([ac.created_at + ' 23:59', 'Never signed in', 'No sign-in recorded', 'warn']);
+  if (f.exc) t.push([f.exc.at.slice(0, 10), 'Exception approved', f.exc.reason, '']);
+  t.sort((x, y) => (x[0] < y[0] ? 1 : x[0] > y[0] ? -1 : 0));
+  return `<ol class="tline">${t.map(([d, h, s, k]) => `<li class="${k}"><span class="td">${d.length > 10 ? fdt(d) : fdate(d, 1)}</span><b>${esc(h)}</b>${s ? `<span>${esc(s)}</span>` : ''}</li>`).join('')}</ol>`;
+}
+function hygDrawer(key) {
+  const f = HC.by[key]; if (!f) return; const c = ctl(f.code); const ac = DB.acc[f.account_id]; const p = DB.idn[f.identity_id]; const its = (f.asg ? [DB.itemByAsg[f.asg]] : (DB.itemsByAcct[f.account_id] || [])).filter(Boolean);
+  const live = hLive(f);
+  openDrawer(`<div class="dh"><div><div class="small muted mono">${f.code} · ${esc(ac.account_id)}</div><h2>${esc(c.name)}</h2><div class="s">${esc(DB.app[f.app_id].name)} · ${sevChip(f.sev)} ${hStChip(f)} ${recChip(f.rec)}</div></div><button class="iconbtn" data-close aria-label="Close">${ic('x')}</button></div>
+  <div class="db">
+    <div class="note amb"><b>${esc(f.sum)}</b></div>
+    <div class="dsec"><h3>Why this is risky${tipBtn('The plain-English reason this control exists.', 'why this is risky')}</h3><p class="small" style="line-height:1.55">${esc(c.why)}</p></div>
+    <div class="dsec"><h3>Evidence${tipBtn('The facts from HR, the account and the sign-in log that triggered this finding.', 'the evidence')}</h3><div class="kv">${f.ev.map(([k, v, cl]) => `<span>${esc(k)}</span><b class="${cl || ''}" style="font-weight:${cl === 'mono' ? 500 : 600}">${esc(v)}</b>`).join('')}</div></div>
+    <div class="dsec"><h3>Recommendation${tipBtn('What the control suggests. Revoke removes access, Investigate means check with the owner first, Keep with justification needs a written reason.', 'the recommendation')}</h3><div style="display:flex;gap:8px;align-items:flex-start">${recChip(f.rec)}<span class="small" style="line-height:1.5">${esc(f.recWhy)}</span></div></div>
+    <div class="dsec"><h3>Timeline${tipBtn('Key dates for this account and person, newest first: hiring, transfers, password change and the latest sign-ins.', 'the timeline')}</h3>${hTimeline(f)}</div>
+    <div class="dsec"><h3>Person &amp; account</h3><div class="kv">${p ? `<span>Person</span><b>${esc(p.full_name)} <span class="muted mono small">${p.identity_id}</span></b><span>Role</span><b>${esc(p.job_title)}</b><span>HR status</span><b class="${p.status === 'Terminated' ? 'bad-t' : ''}">${p.status}${p.termination_date ? ' · left ' + fdate(p.termination_date, 1) : ''}</b>` : `<span>Person</span><b class="bad-t">${ac.account_type === 'Service' ? 'Service account (no person)' : 'No match in HR'}</b>`}<span>Account</span><b class="mono">${esc(ac.username)}</b><span>Last sign-in</span><b>${ac.last_login_at ? fdate(ac.last_login_at, 1) : 'Never'}</b></div></div>
+    ${f.exc ? `<div class="dsec"><h3>Exception</h3><div class="note ${f.expired ? 'amb' : 'plum'}"><b>${f.expired ? 'Expired' : 'Until'} ${fdate(f.exc.until, 1)}</b><br>${esc(f.exc.reason)}<br><span class="muted">Approved by ${esc(pname(f.exc.by))}${f.exc.at ? ' · ' + fdate(f.exc.at, 1) : ''}</span></div></div>` : ''}
+    <div class="dsec"><h3>In the review campaign</h3>${its.length ? its.slice(0, 6).map(i => `<button class="hitem" data-hitem="${i.item_id}"><span><b>${esc(DB.ent[i.entitlement_id].name)}</b><span class="muted small"> · risk ${i.risk_score}${i.hygBump ? ` (+${i.hygBump} hygiene)` : ''}</span></span>${stChip(i)}</button>`).join('') + (its.length > 6 ? `<div class="small muted">+${its.length - 6} more items</div>` : '') : '<div class="small muted">No campaign item yet. Sending this finding to the review queue adds one for the riskiest permission of the account.</div>'}</div>
+  </div>
+  <div class="df">${live ? `<button class="btn" data-close>${ic('back')}Back</button><span style="flex:1"></span><button class="dbtn" id="hdEx">${ic('clock')}Exception</button>${f.st === 'open' ? `<button class="dbtn" id="hdQ">${ic('queue')}Send to review queue</button>` : ''}<button class="dbtn rv" id="hdRv">${ic('x')}Revoke</button>` : `${f.st !== 'revoked' ? `<button class="btn" id="hdRe">${ic('refresh')}Reopen finding</button>` : ''}<span style="flex:1"></span><button class="btn" data-close>Close</button>`}</div>`, dr => {
+    $('#hdRv', dr) && ($('#hdRv', dr).onclick = () => askHygRevoke([f], () => { closeDrawer(); render(); }));
+    $('#hdQ', dr) && ($('#hdQ', dr).onclick = () => { const r = hygSend([f]); closeDrawer(); render(); toast(`Sent to the review queue · ${r.its} item${r.its === 1 ? '' : 's'} flagged`, () => { r.undo(); render(); }); });
+    $('#hdEx', dr) && ($('#hdEx', dr).onclick = () => askHygExc([f], () => { closeDrawer(); render(); }));
+    $('#hdRe', dr) && ($('#hdRe', dr).onclick = () => { hygReopen(f); closeDrawer(); render(); toast('Finding reopened'); });
+    $$('[data-hitem]', dr).forEach(b => b.onclick = () => { closeDrawer(); setTimeout(() => itemDrawer(b.dataset.hitem), 30); });
+  });
+}
+const HREASONS = ['Account not needed any more', 'Person has left', 'Moved to another team', 'Unused for more than 90 days', 'Duplicate of another account', 'Cannot be tied to a person'];
+function askHygRevoke(fs, after) {
+  const live = fs.filter(hLive); const ids = new Set(); live.forEach(f => itemsFor(f, false, []).forEach(i => { if (!isDone(i.item_id)) ids.add(i.item_id); }));
+  const noItems = live.filter(f => !itemsFor(f, false, []).length).length;
+  openModal(`<div class="mh"><h2>Revoke ${live.length > 1 ? live.length + ' findings' : 'this finding'}</h2><p>Removal tickets are queued for ${ids.size} existing review item${ids.size === 1 ? '' : 's'}${noItems ? `, and ${noItems} account${noItems > 1 ? 's' : ''} without a campaign item get one added first` : ''}. Pick or write a reason for the audit trail.</p></div>
+  <div class="mb"><div class="reasons">${HREASONS.map(r => `<button class="fchip" data-r="${esc(r)}">${esc(r)}</button>`).join('')}</div><textarea class="ta" id="rvWhy" placeholder="Reason (required)"></textarea></div>
+  <div class="mf"><button class="btn" data-mclose>Cancel</button><button class="btn pri" id="rvGo" disabled>Revoke</button></div>`, m => {
+    const ta = $('#rvWhy', m), go = $('#rvGo', m); const upd = () => go.disabled = !ta.value.trim();
+    $$('[data-r]', m).forEach(b => b.onclick = () => { $$('[data-r]', m).forEach(x => x.classList.remove('on')); b.classList.add('on'); ta.value = b.dataset.r; upd(); });
+    ta.oninput = upd; ta.focus();
+    go.onclick = () => { const r = hygRevoke(live, 'Hygiene · ' + ta.value.trim()); S.hy.sel.clear(); closeModal(); after && after(); toast(`<b>${r.n}</b> finding${r.n === 1 ? '' : 's'} revoked · ${r.items} removal ticket${r.items === 1 ? '' : 's'} queued`, () => { r.undo(); render(); }); };
+  });
+}
+function askHygExc(fs, after) {
+  const live = fs.filter(hLive); let days = 90;
+  openModal(`<div class="mh"><h2>Mark ${live.length > 1 ? live.length + ' findings' : 'finding'} as exception</h2><p>The risk is accepted until the expiry date, then the finding reopens by itself. A reason is required for the auditor.</p></div>
+  <div class="mb"><div class="optgrid" style="grid-template-columns:repeat(4,minmax(0,1fr))" role="radiogroup" aria-label="Exception length">${[30, 60, 90, 180].map(d => `<label class="opt ${d === days ? 'on' : ''}"><input type="radio" name="xd" value="${d}" ${d === days ? 'checked' : ''}><div><b>${d} days</b><span id="xu${d}">until ${fdate(plusDays(NOW_DAY, d), 1)}</span></div></label>`).join('')}</div>
+  <textarea class="ta" id="exWhy" style="margin-top:10px" placeholder="Reason, for example the ticket or compensating control (required)"></textarea></div>
+  <div class="mf"><button class="btn" data-mclose>Cancel</button><button class="btn pri" id="exGo" disabled>Save exception</button></div>`, m => {
+    const ta = $('#exWhy', m), go = $('#exGo', m);
+    $$('.opt', m).forEach(o => o.onclick = () => { $$('.opt', m).forEach(x => x.classList.remove('on')); o.classList.add('on'); $('input', o).checked = true; days = +$('input', o).value; });
+    ta.oninput = () => go.disabled = !ta.value.trim(); ta.focus();
+    go.onclick = () => { const r = hygExc(live, days, ta.value.trim()); S.hy.sel.clear(); closeModal(); after && after(); toast(`<b>${r.n}</b> marked as exception until ${fdate(r.until, 1)}`, () => { r.undo(); render(); }); };
+  });
+}
+function bindHygiene() {
+  const m = $('#main'); const q = S.hy; const rr = () => { q.page = 1; render(); };
+  $$('[data-hs]', m).forEach(b => b.onclick = () => { q.status = b.dataset.hs; rr(); });
+  $$('[data-hc]', m).forEach(b => b.onclick = () => { q.code = b.dataset.hc; rr(); });
+  $('#hSev', m).onchange = e => { q.sev = e.target.value; rr(); }; $('#hRec', m).onchange = e => { q.rec = e.target.value; rr(); }; $('#hApp', m).onchange = e => { q.app = e.target.value; rr(); };
+  let tmr; $('#hText', m).oninput = e => { clearTimeout(tmr); tmr = setTimeout(() => { q.text = e.target.value; q.page = 1; render(); const i = $('#hText'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 220); };
+  $('#hClear', m) && ($('#hClear', m).onclick = () => { q.code = q.sev = q.app = q.rec = q.text = ''; rr(); });
+  $$('[data-huntok]', m).forEach(b => b.onclick = () => { q[b.dataset.huntok === 'code' ? 'code' : b.dataset.huntok] = ''; rr(); });
+  $$('[data-hsort]', m).forEach(b => b.onclick = () => { const k = b.dataset.hsort; if (q.sort === k) q.dir = q.dir === 'asc' ? 'desc' : 'asc'; else { q.sort = k; q.dir = k === 'sev' ? 'desc' : 'asc'; } rr(); });
+  $('#hSize', m).onchange = e => { q.size = +e.target.value; rr(); };
+  $('#hPrev', m).onclick = () => { if (q.page > 1) { q.page--; render(); } }; $('#hNext', m).onclick = () => { q.page++; render(); };
+  $('#hAll', m).onchange = e => { $$('[data-hsel]', m).forEach(c => e.target.checked ? q.sel.add(c.dataset.hsel) : q.sel.delete(c.dataset.hsel)); render(); };
+  $$('[data-hsel]', m).forEach(c => c.onchange = () => { c.checked ? q.sel.add(c.dataset.hsel) : q.sel.delete(c.dataset.hsel); render(); });
+  $$('.hrow .open', m).forEach(el => el.onclick = () => hygDrawer(el.closest('.hrow').dataset.fk));
+  const one = k => [HC.by[k]];
+  $$('[data-hq]', m).forEach(b => b.onclick = () => { const r = hygSend(one(b.dataset.hq)); render(); toast(`Sent to the review queue · ${r.its} item${r.its === 1 ? '' : 's'} flagged`, () => { r.undo(); render(); }); });
+  $$('[data-hrv]', m).forEach(b => b.onclick = () => askHygRevoke(one(b.dataset.hrv), render));
+  $$('[data-hex]', m).forEach(b => b.onclick = () => askHygExc(one(b.dataset.hex), render));
+  $$('[data-hre]', m).forEach(b => b.onclick = () => { hygReopen(HC.by[b.dataset.hre]); render(); toast('Finding reopened'); });
+  $$('[data-hd]', m).forEach(b => b.onclick = () => { hy().days = +b.dataset.hd; saveLocal(); q.page = 1; render(); });
+  $$('[data-hsql]', m).forEach(b => b.onclick = () => openControlSql(b.dataset.hsql));
+  $$('[data-hbk]', m).forEach(b => b.onclick = () => {
+    const fs = [...q.sel].map(k => HC.by[k]).filter(Boolean); const k = b.dataset.hbk;
+    if (k === 'clear') { q.sel.clear(); render(); } else if (k === 'queue') { const r = hygSend(fs); q.sel.clear(); render(); toast(`<b>${r.n}</b> sent to the review queue · ${r.its} item${r.its === 1 ? '' : 's'} flagged`, () => { r.undo(); render(); }); } else if (k === 'revoke') askHygRevoke(fs, render); else if (k === 'exc') askHygExc(fs, render);
+  });
+}
+function openControlSql(code) { const p = PRESETS.find(x => x.id === code.toLowerCase()); S.sql.preset = p.id; S.sql.text = p.q; if (S.view === 'data') render(); else location.hash = '#/data'; }
+
 /* ---------------- shell / router ---------------- */
-const VIEWFN = { overview: [vOverview], setup: [vSetup, bindSetup], queue: [vQueue, bindQueue], workbench: [vWorkbench, bindWorkbench], sod: [vSod, bindSod], progress: [vProgress, bindProgress], remediation: [vRemediation, bindRemediation], evidence: [vEvidence, bindEvidence], data: [vData, bindData] };
+const VIEWFN = { overview: [vOverview], setup: [vSetup, bindSetup], queue: [vQueue, bindQueue], workbench: [vWorkbench, bindWorkbench], sod: [vSod, bindSod], hygiene: [vHygiene, bindHygiene], progress: [vProgress, bindProgress], remediation: [vRemediation, bindRemediation], evidence: [vEvidence, bindEvidence], data: [vData, bindData] };
 function navHtml() {
   const st = stats(); const mine = myItems(S.reviewer).filter(i => !isDone(i.item_id)).length;
-  const cnt = { queue: [st.open, ''], workbench: [mine, mine ? 'hot' : ''], sod: [st.sodOpen, ''], remediation: [st.remBr, st.remBr ? 'hot' : ''] };
+  const cnt = { queue: [st.open, ''], workbench: [mine, mine ? 'hot' : ''], sod: [st.sodOpen, ''], hygiene: [(() => { const c = hygCounts(); return c.sev.critical + c.sev.high; })(), ''], remediation: [st.remBr, st.remBr ? 'hot' : ''] };
   let sec = ''; return VIEWS.map(([k, l, g]) => { const h = g !== sec ? `<div class="navsec">${g}</div>` : ''; sec = g; const c = cnt[k]; return `${h}<a class="navi ${S.view === k ? 'on' : ''}" href="#/${k}" data-nav="${k}" title="${l}" ${S.view === k ? 'aria-current="page"' : ''}>${ic(k)}<span>${l}</span>${c && c[0] ? `<span class="cnt ${c[1]}">${fmt(c[0])}</span>` : ''}</a>`; }).join('');
 }
 function decorate() {
@@ -1005,6 +1405,7 @@ function decorate() {
 }
 let lastView = null;
 function render() {
+  refreshHyg();
   const v = S.view; const same = v === lastView; const y = window.scrollY;
   $('#nav').innerHTML = navHtml();
   const V = VIEWS.find(x => x[0] === v);
@@ -1020,7 +1421,8 @@ function render() {
 }
 function route() {
   const h = location.hash.replace(/^#\/?/, ''); const [v, qs] = h.split('?'); const view = VIEWFN[v] ? v : 'overview';
-  if (qs) { const p = new URLSearchParams(qs); if (view === 'queue' && p.get('flag')) { S.q.flags = new Set([p.get('flag')]); S.q.status = 'open'; S.q.page = 1; } history.replaceState(null, '', '#/' + view); }
+  if (qs) { const p = new URLSearchParams(qs); if (view === 'hygiene' && p.get('code')) { S.hy.code = p.get('code'); S.hy.status = 'open'; S.hy.page = 1; }
+    if (view === 'queue' && p.get('flag')) { S.q.flags = new Set([p.get('flag')]); S.q.status = 'open'; S.q.page = 1; } history.replaceState(null, '', '#/' + view); }
   S.view = view; document.body.classList.remove('nav-open'); $('#navOpen').setAttribute('aria-expanded', 'false'); lastFocus = null; closeDrawer(); closeModal(); render(); $('#main').focus({ preventScroll: true });
 }
 let NAVC = false;
@@ -1062,6 +1464,7 @@ async function init() {
   $('#navOpen').onclick = () => { document.body.classList.add('nav-open'); $('#navOpen').setAttribute('aria-expanded', 'true'); setTimeout(() => { const a = $('#nav .navi.on') || $('#nav .navi'); a && a.focus(); }, 280); }; $('#navClose').onclick = closeNav; $('#scrim').onclick = closeNav; $('.skip').onclick = e => { e.preventDefault(); $('#main').focus(); };
   $('#aboutLink').onclick = () => { document.body.classList.remove('nav-open'); openWelcome(false); };
   $('#aboutTop').onclick = () => openWelcome(false);
+  $('#watchTop').onclick = openDemo;
   $('#navCollapse').onclick = () => { NAVC = !NAVC; try { localStorage.setItem('plumbline.navcollapsed', NAVC ? '1' : '0'); } catch (e) { } document.body.classList.toggle('nav-collapsed', NAVC); $('#navCollapse').setAttribute('aria-pressed', NAVC ? 'true' : 'false'); $('#navCollapse').setAttribute('aria-label', NAVC ? 'Expand navigation' : 'Collapse navigation'); $('#navCollapse span').textContent = NAVC ? 'Expand' : 'Collapse'; };
   try { NAVC = localStorage.getItem('plumbline.navcollapsed') === '1'; } catch (e) { }
   if (NAVC) { $('#navCollapse').setAttribute('aria-pressed', 'true'); $('#navCollapse').setAttribute('aria-label', 'Expand navigation'); $('#navCollapse span').textContent = 'Expand'; }
@@ -1073,11 +1476,12 @@ async function init() {
   DB.admin = DB.app.AD.owner_id; S.reviewer = DB.meta.demo_reviewer;
   DB.seedSigned = {}; const by = {}; DB.items.forEach(it => { const o = by[it.reviewer_id] = by[it.reviewer_id] || { n: 0, d: 0, last: '' }; o.n++; const d = DB.seedDec[it.item_id]; if (d && d.decision !== 'delegate') { o.d++; if (d.decided_at > o.last) o.last = d.decided_at; } });
   Object.entries(by).forEach(([r, o]) => { if (o.n === o.d) DB.seedSigned[r] = o.last; });
-  $('#resetDemo').onclick = () => openModal(`<div class="mh"><h2>Reset demo data?</h2><p>Clears every decision, sign-off, exception, ticket update and scheduled campaign made in this browser.</p></div><div class="mf"><button class="btn" data-mclose>Cancel</button><button class="btn pri" id="rsGo">Reset</button></div>`, m => { $('#rsGo', m).onclick = () => { localStorage.removeItem(STORE); L = { dec: {}, rem: {}, sign: {}, mitig: {}, ruleOff: {}, camps: [], hist: [], exports: [] }; DB.ver++; S.setup = null; S.sql = {}; closeModal(); render(); toast('Demo data reset'); }; });
+  $('#resetDemo').onclick = () => openModal(`<div class="mh"><h2>Reset demo data?</h2><p>Clears every decision, sign-off, exception, ticket update and scheduled campaign made in this browser.</p></div><div class="mf"><button class="btn" data-mclose>Cancel</button><button class="btn pri" id="rsGo">Reset</button></div>`, m => { $('#rsGo', m).onclick = () => { localStorage.removeItem(STORE); L = { dec: {}, rem: {}, sign: {}, mitig: {}, ruleOff: {}, camps: [], hist: [], exports: [] }; DB.ver++; syncAdhoc(); S.hy.sel.clear(); S.hy.code = S.hy.sev = S.hy.app = S.hy.rec = S.hy.text = ''; S.hy.status = 'open'; S.setup = null; S.sql = {}; closeModal(); render(); toast('Demo data reset'); }; });
+  syncAdhoc(); refreshHyg();
   window.addEventListener('hashchange', route); route();
   let seen = false; try { seen = localStorage.getItem(WELCOME_KEY) === '1'; } catch (e) { }
   if (!seen) openWelcome(true);
-  window.__plumbline = { S, L: () => L, stats, DB: () => DB, SQ };
+  window.__plumbline = { S, L: () => L, stats, DB: () => DB, SQ, hyg: { findings, counts: hygCounts, refresh: refreshHyg, send: hygSend, revoke: hygRevoke, exc: hygExc, ctl } };
 }
 init();
 
@@ -1091,6 +1495,12 @@ const TIPS = {
     'Revoked': 'Decisions that removed access. The percentage is revokes divided by all decisions made so far.',
     'Open SoD conflicts': 'People who still hold both permissions of a segregation-of-duties rule, where neither side has been revoked or accepted with a control.',
     'Removals pending': 'Removal tickets for revoked access that reconciliation has not yet confirmed as removed. The note counts tickets open longer than the 5-day removal SLA.',
+    'Open findings': 'Hygiene findings that still need a decision: open ones plus ones already sent to the review queue. The small number is every finding detected, including closed ones.',
+    'Critical': 'Open hygiene findings rated critical. Today that is leavers whose accounts are still enabled.',
+    'High': 'Open hygiene findings rated high, such as duplicate identities, residual access after a transfer, orphaned accounts and missing MFA on admin accounts.',
+    'Medium': 'Open hygiene findings rated medium: dormant accounts, stale passwords and invalid identity data.',
+    'Low': 'Open hygiene findings rated low: unused permissions and people with no manager in HR.',
+    'Accounts affected': 'Distinct enabled accounts with at least one open hygiene finding, and their share of all enabled accounts.',
     'Active rules': 'Segregation-of-duties rules currently switched on, out of all rules defined. Switched-off rules are left out of the conflict counts.',
     'Open conflicts': 'Person-and-rule pairs where someone holds both conflicting permissions and nothing has been done yet. One person can appear in several conflicts.',
     'Critical open': 'Open conflicts on rules rated critical, mostly in payments and treasury, where fraud risk is highest.',
@@ -1109,6 +1519,7 @@ const TIPS = {
     '4 · Verified by reconciliation': 'Removals confirmed by comparing the target system with the review decisions. Only these tickets are closed.',
   },
   sec: {
+    'Identity hygiene': 'Automated controls that flag accounts and permissions needing a remove-or-keep decision. Pick a finding to see the evidence, then send it to the review queue, revoke it, or accept it as an exception with an expiry date.',
     'Overview': 'A summary of the active campaign: how far it has progressed, what is overdue, and which risks need attention first.',
     'Campaign setup': 'A four-step wizard for planning a new campaign. The scope preview is recalculated from the identity data whenever you change the scope.',
     'Review queue': 'Every item in the campaign, sorted by risk score by default. Use the column headers to sort, the filters to narrow the list, and the checkboxes to decide several items at once.',
@@ -1120,6 +1531,8 @@ const TIPS = {
     'Data & SQL': 'The data model behind the console and a SQL console that runs DuckDB in your browser, including live tables of decisions made in this session.',
   },
   card: {
+    'Findings': 'Every finding from the 13 hygiene controls. Sort by any column, filter by control, severity or application, and select rows for bulk actions. Open findings also raise the risk score of the matching review items.',
+    'Control catalogue': 'What each control checks, why it matters and how it picks its recommendation. The SQL button opens the exact query in the Data & SQL screen.',
     'Burn-down': 'Open review items at the end of each day, compared with the straight ideal pace line to the due date. The dashed forecast extends the recent pace to show whether the campaign will finish on time.',
     'Needs attention': 'The biggest open risks, each linking to the screen where it can be handled. Counts are open items or tickets matching that risk.',
     'Risk mix': 'For each risk band, the filled part of the bar is the share of items already decided. Bands come from the risk score: critical 62+, high 44+, medium 26+, low below 26.',
@@ -1150,6 +1563,7 @@ const TIPS = {
     workbench: 'Items assigned to this reviewer, grouped by the person who holds the access. Peer hints show how many teammates have the same permission.',
     violators: 'People who break the selected rule, with when they last used each permission. Revoking one side resolves the conflict.',
     sqlres: 'Rows returned by the SQL query. Up to 500 rows are shown; the CSV download includes all rows.',
+    dormant: 'How long an account may go without a sign-in before control HYG-01 flags it. Changing it recalculates the dormant findings; every other control is unaffected.',
     sqled: 'Write SQL here and run it with Ctrl+Enter. Queries run in your browser with DuckDB over the campaign data and this session\'s decisions.',
   },
 };

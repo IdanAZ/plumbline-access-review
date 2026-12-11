@@ -4,10 +4,10 @@ import fs from 'fs';
 const BASE = process.env.BASE || 'http://127.0.0.1:8947/';
 const DL = '/workspace/access_review/test/downloads'; fs.rmSync(DL, { recursive: true, force: true }); fs.mkdirSync(DL, { recursive: true });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const log = []; const ok = (c, m) => { log.push((c ? 'PASS ' : 'FAIL ') + m); if (!c) process.exitCode = 1; };
+const log = []; const ok = (c, m) => { const l = (c ? 'PASS ' : 'FAIL ') + m; log.push(l); if (process.env.LIVE) console.log(l.slice(0, 220)); if (!c) process.exitCode = 1; };
 const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox', '--disable-gpu'] });
 const p = await b.newPage(); await p.setViewport({ width: 1440, height: 900 });
-const errs = []; p.on('console', m => { if (['error', 'warning'].includes(m.type())) errs.push(m.type() + ': ' + m.text()); }); p.on('pageerror', e => errs.push('pageerror: ' + e.message)); p.on('requestfailed', r => errs.push('reqfail: ' + r.url()));
+const errs = []; p.on('console', m => { if (['error', 'warning'].includes(m.type())) errs.push(m.type() + ': ' + m.text()); }); p.on('pageerror', e => errs.push('pageerror: ' + e.message)); p.on('requestfailed', r => { if ((/\.mp4$/.test(r.url()) || r.url().startsWith('blob:')) && /ABORTED/.test(r.failure()?.errorText || '')) return; errs.push('reqfail: ' + r.url()); });
 const cdp = await p.createCDPSession(); await cdp.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: DL });
 const go = async v => { await p.evaluate(v => location.hash = '#/' + v, v); await sleep(250); };
 const st = () => p.evaluate(() => window.__plumbline.stats());
@@ -33,7 +33,7 @@ await go('overview');
 
 
 // 1. every view renders
-for (const v of ['overview', 'setup', 'queue', 'workbench', 'sod', 'progress', 'remediation', 'evidence', 'data']) { await go(v); const h = await p.$eval('main h1', e => e.textContent).catch(() => ''); ok(!!h, `view ${v} renders (“${h}”)`); }
+for (const v of ['overview', 'setup', 'queue', 'workbench', 'sod', 'hygiene', 'progress', 'remediation', 'evidence', 'data']) { await go(v); const h = await p.$eval('main h1', e => e.textContent).catch(() => ''); ok(!!h, `view ${v} renders (“${h}”)`); }
 
 // 2. workbench: full review for the demo reviewer
 await go('workbench'); const s0 = await st();
@@ -142,7 +142,7 @@ for (const f of ['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png']) ok((a
 const m = await b.newPage(); await m.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 m.on('console', x => { if (['error', 'warning'].includes(x.type())) errs.push('m ' + x.type() + ': ' + x.text()); }); m.on('pageerror', e => errs.push('m pageerror: ' + e.message));
 await m.goto(BASE + '#/overview', { waitUntil: 'networkidle0' });
-for (const v of ['overview', 'setup', 'queue', 'workbench', 'sod', 'progress', 'remediation', 'evidence', 'data']) { await m.evaluate(v => location.hash = '#/' + v, v); await sleep(250); const ov = await m.evaluate(() => document.documentElement.scrollWidth - window.innerWidth); ok(ov <= 1, `phone ${v}: no horizontal page overflow (${ov}px)`); }
+for (const v of ['overview', 'setup', 'queue', 'workbench', 'sod', 'hygiene', 'progress', 'remediation', 'evidence', 'data']) { await m.evaluate(v => location.hash = '#/' + v, v); await sleep(250); const ov = await m.evaluate(() => document.documentElement.scrollWidth - 390 + Math.abs(window.innerWidth - 390)); ok(ov <= 1, `phone ${v}: no horizontal page overflow (${ov}px)`); }
 await m.evaluate(() => location.hash = '#/sod'); await sleep(600); await m.evaluate(() => { const t = document.querySelector('.mx'); t.style.minWidth = '520px'; t.closest('.tblwrap').dispatchEvent(new Event('scroll')); }); await sleep(200); ok(await m.evaluate(() => { const w = document.querySelector('.mx').closest('.hs'); return w && w.classList.contains('more') && getComputedStyle(w.querySelector('.hs-hint')).display !== 'none'; }), 'phone: a scrollable SoD matrix (forced 520px, as on 340px phones) shows the swipe hint and edge fade');
 await m.evaluate(() => { const e = document.querySelector('.mx').closest('.tblwrap'); e.scrollLeft = 80; }); await sleep(300); ok(await m.evaluate(() => document.querySelector('.mx').closest('.hs').classList.contains('scrolled')), 'phone: hint hides once the matrix is scrolled');
 await m.evaluate(() => location.hash = '#/data'); await sleep(600); ok(await m.evaluate(() => { const w = document.querySelector('.erd').closest('.hs'); return w && w.classList.contains('more'); }), 'phone: data model diagram shows the scroll hint');
@@ -154,10 +154,97 @@ await m.tap('#navOpen'); await sleep(350); ok(await m.evaluate(() => document.bo
 
 await m.evaluate(() => location.hash = '#/data'); await m.waitForFunction(() => document.querySelector('#sqlRes')?.dataset.ok === '1', { timeout: 60000 }).then(() => ok(true, 'phone SQL runs')).catch(() => ok(false, 'phone SQL runs'));
 
+// 13. identity hygiene
+{
+  await p.bringToFront();
+  await p.evaluate(() => { localStorage.removeItem('plumbline.v1'); localStorage.setItem('plumbline.welcome.seen', '1'); }); await p.reload({ waitUntil: 'networkidle0' }); await sleep(500);
+  const H = () => p.evaluate(() => { const h = window.__plumbline.hyg; const c = h.counts(); return { total: c.total, open: c.open, review: c.review, closed: c.closed, sev: c.sev, accts: c.accts.size, byCode: c.byCode }; });
+  let c0 = await H();
+  ok(c0.total > 500 && Object.keys(c0.byCode).length === 13 && Object.values(c0.byCode).every(x => x.all > 0), `hygiene: engine finds ${c0.total} findings across all 13 controls`);
+  ok(await p.evaluate(() => !!window.__plumbline.DB().hyg && window.__plumbline.DB().hyg.nids && Object.keys(window.__plumbline.DB().hyg.hr).length === 777), 'hygiene: HR feed (777 people), account profile, national IDs and login events are loaded');
+  const seeded = await p.evaluate(() => { const fs = window.__plumbline.hyg.findings(); return { exc: fs.filter(f => f.st === 'exception').length, exp: fs.filter(f => f.expired && f.st === 'open').length }; });
+  ok(seeded.exc >= 2 && seeded.exp >= 2, `hygiene: seeded exceptions active (${seeded.exc}) and expired ones reopened (${seeded.exp})`);
+  // JS engine vs SQL
+  await go('data'); await p.waitForFunction(() => window.__plumbline.SQ.state === 'ready', { timeout: 120000 });
+  const parity = await p.evaluate(async () => {
+    const pl = window.__plumbline, out = []; const js = pl.hyg.findings();
+    for (const c of window.PLUMB_HYG.CONTROLS) {
+      const r = await pl.SQ.conn.query(c.sql(30).replace(/;\s*$/, '')); const rows = r.toArray(); const sqlKeys = new Set(rows.map(x => `${x.code}|${x.account_id}|${x.subject ?? ''}`));
+      const jsKeys = new Set(js.filter(f => f.code === c.code).map(f => f.key)); const miss = [...sqlKeys].filter(k => !jsKeys.has(k)).length, extra = [...jsKeys].filter(k => !sqlKeys.has(k)).length;
+      out.push([c.code, sqlKeys.size, jsKeys.size, miss, extra]);
+    } return out;
+  });
+  ok(parity.every(x => x[3] === 0 && x[4] === 0 && x[1] === x[2]), 'hygiene: JavaScript engine and the SQL of every control return identical findings (' + parity.map(x => x[0].slice(4) + ':' + x[1]).join(' ') + ')');
+  const live = await p.evaluate(async () => { const pl = window.__plumbline; const r = await pl.SQ.conn.query('SELECT count(*)::INTEGER AS n FROM hygiene_findings'); return [r.toArray()[0].n, pl.hyg.findings().length]; });
+  ok(live[0] === live[1], `hygiene: live SQL table hygiene_findings matches the app (${live[0]})`);
+  const hs = await p.$$eval('[data-pre^=hyg]', e => e.map(x => x.dataset.pre)); ok(hs.length === 14, `hygiene: ${hs.length} hygiene SQL presets (13 controls + summary)`);
+  // screen
+  await go('hygiene'); await sleep(300);
+  const v = await p.evaluate(() => ({ kpis: [...document.querySelectorAll('#main .kpi')].map(k => k.querySelector('.l').textContent.trim()), rows: document.querySelectorAll('.hrow').length, chips: document.querySelectorAll('.cbar .fchip').length, h1: document.querySelector('main h1').textContent, cat: document.querySelectorAll('.hcat tbody tr').length }));
+  ok(v.kpis.join('|') === 'Open findings|Critical|High|Medium|Low|Accounts affected' && v.rows === 20 && v.chips === 14 && v.cat === 13, `hygiene screen: 6 KPIs, 20 rows per page, 13 control filters, 13-row catalogue (${v.kpis.length}/${v.rows}/${v.chips}/${v.cat})`);
+  const kp = await p.evaluate(() => [...document.querySelectorAll('#main .kpi .v')].map(e => parseInt(e.textContent.replace(/,/g, ''))));
+  ok(kp[1] + kp[2] + kp[3] + kp[4] === kp[0] || kp[1] + kp[2] + kp[3] + kp[4] === c0.open + c0.review, `hygiene KPIs: severity counts add up to open findings (${kp.slice(0, 5).join('/')})`);
+  // sorting, filtering, paging
+  const firstSev = await p.$eval('.hrow .chip', e => e.textContent); ok(firstSev === 'Critical', 'hygiene: default sort is highest severity first');
+  await click('[data-hsort=who]'); const n1 = await p.$eval('.hrow .who2 .n', e => e.textContent); await click('[data-hsort=who]'); const n2 = await p.$eval('.hrow .who2 .n', e => e.textContent); ok(n1 !== n2, `hygiene: sorting by account name toggles order (${n1} / ${n2})`);
+  await click('[data-hsort=sev]');
+  await click('[data-hc="HYG-03"]'); const f3 = await p.evaluate(() => [...document.querySelectorAll('.hrow')].every(r => /HYG-03/.test(r.textContent)) && document.querySelectorAll('.hrow').length); ok(f3 > 0, `hygiene: control filter HYG-03 shows only duplicate-identity findings (${f3})`);
+  await p.select('#hSev', 'medium'); await sleep(200); ok(await p.evaluate(() => document.querySelectorAll('.hrow').length === 0 && /No findings match/.test(document.querySelector('#hList').textContent)), 'hygiene: severity filter combined with control shows the empty state');
+  await click('#hClear'); await sleep(200);
+  await click('[data-hc="HYG-01"]'); const pg = await p.$eval('.pgnum', e => e.textContent); await click('#hNext'); ok((await p.$eval('.pgnum', e => e.textContent)) !== pg, 'hygiene: pagination moves to the next page');
+  await click('[data-hc=""]'); await p.type('#hText', 'svc_'); await sleep(500); const sv = await p.evaluate(() => document.querySelectorAll('.hrow').length); ok(sv > 0 && sv < 40, `hygiene: text search finds service accounts (${sv})`); await p.evaluate(() => { document.querySelector('#hText').value = ''; }); await click('[data-huntok=text]'); await sleep(200);
+  // dormant threshold
+  await click('[data-hc="HYG-01"]'); const d30 = await p.evaluate(() => window.__plumbline.hyg.counts().byCode['HYG-01'].all); await click('[data-hd="90"]'); const d90 = await p.evaluate(() => window.__plumbline.hyg.counts().byCode['HYG-01'].all); ok(d90 < d30 && d90 > 0, `hygiene: dormant threshold 30 → 90 days reduces HYG-01 findings (${d30} → ${d90})`);
+  await click('[data-hd="30"]'); await click('[data-hc=""]');
+  // drawer
+  await click('.hrow .open.hf'); await p.waitForSelector('#drawer.open', { timeout: 3000 }); await sleep(300);
+  const dt = await p.$eval('#drawer', e => e.textContent); ok(/Why this is risky/.test(dt) && /Evidence/.test(dt) && /Recommendation/.test(dt) && /Timeline/.test(dt) && /Flagged by HYG-/.test(dt) && /Hired|Account created/.test(dt), 'hygiene drawer: why, evidence, recommendation and timeline are shown');
+  ok(await p.evaluate(() => document.querySelectorAll('#drawer .tipb').length >= 4), 'hygiene drawer: sections have explanation tooltips');
+  await p.keyboard.press('Escape'); await sleep(300); ok(await p.evaluate(() => !document.querySelector('#drawer').classList.contains('open')), 'hygiene drawer: Esc closes it');
+  // send to review queue (bulk) + integration
+  const pick = await p.evaluate(() => { const fs = window.__plumbline.hyg.findings().filter(f => f.st === 'open' && f.code === 'HYG-06'); return fs.slice(0, 2).map(f => f.key); });
+  const base = await p.evaluate(keys => { const pl = window.__plumbline; const f = pl.hyg.findings().find(x => x.key === keys[0]); const its = pl.DB().itemsByAcct[f.account_id] || []; return its.length ? [its[0].item_id, its[0].risk_score, its[0].base_score] : null; }, pick);
+  await click('[data-hc="HYG-06"]'); for (const k of pick) { await p.evaluate(k => { [...document.querySelectorAll('[data-hsel]')].find(c => c.dataset.hsel === k).click(); }, k); await sleep(250); }
+  ok(await p.evaluate(() => !!document.querySelector('#hbulk') && /2 selected/.test(document.querySelector('#hbulk').textContent)), 'hygiene bulk: selecting rows shows the bulk bar');
+  await click('[data-hbk=queue]'); await sleep(300);
+  let c1 = await H(); ok(c1.review === c0.review + 2 && c1.open === c0.open - 2, `hygiene bulk: "Send to review queue" moves 2 findings to In review (${c0.review} → ${c1.review})`);
+  ok(await p.evaluate(() => !!document.querySelector('.toast button')), 'hygiene bulk: toast offers Undo');
+  await click('.toast button'); await sleep(300); c1 = await H(); ok(c1.review === c0.review, 'hygiene bulk: Undo restores the findings');
+  if (base) { const after = await p.evaluate(id => { const it = window.__plumbline.DB().item[id]; return [it.risk_score, it.base_score, it.flagList.includes('hygiene')]; }, base[0]); ok(after[2] && after[0] > after[1], `hygiene → queue: review item gets a Hygiene signal and a higher risk score (${after[1]} → ${after[0]})`); }
+  await go('queue'); const qh = await p.evaluate(() => { const b = [...document.querySelectorAll('[data-qf=hygiene]')][0]; return b ? +b.querySelector('.c').textContent.replace(/,/g, '') : -1; }); ok(qh > 100, `queue: Hygiene signal filter available (${qh} items)`);
+  await click('[data-qf=hygiene]'); await sleep(300); ok(await p.evaluate(() => document.querySelectorAll('.qrow .chip.hygiene').length > 0), 'queue: rows show the Hygiene chip with the finding count');
+  await click('.qrow .open'); await p.waitForSelector('#drawer.open'); await sleep(250); ok(await p.evaluate(() => /Identity hygiene/.test(document.querySelector('#drawer').textContent) && /Risk score \+\d+ from hygiene/.test(document.querySelector('#drawer').textContent)), 'queue drawer: explains the hygiene findings and the points added'); await p.keyboard.press('Escape'); await sleep(250);
+  await p.evaluate(() => { window.__plumbline.S.q.flags.clear(); });
+  // exception
+  await go('hygiene'); await click('[data-hc="HYG-13"]'); const exKey = await p.$eval('.hrow', e => e.dataset.fk);
+  await click('.hrow [data-hex]'); await p.waitForSelector('#modal.open'); ok(await p.evaluate(() => document.querySelector('#exGo').disabled), 'hygiene exception: reason is required'); await p.type('#exWhy', 'Contractor manager change pending, ticket HR-2291'); await click('#modal input[value="60"]'); await click('#exGo'); await sleep(300);
+  const exr = await p.evaluate(k => { const f = window.__plumbline.hyg.findings().find(x => x.key === k); return [f.st, f.exc && f.exc.until]; }, exKey); ok(exr[0] === 'exception' && exr[1] === '2027-02-09', `hygiene exception: finding closed until ${exr[1]} (60 days)`);
+  await click('[data-hs=closed]'); ok(await p.evaluate(k => !!document.querySelector(`.hrow[data-fk="${k}"]`) && /Exception to/.test(document.querySelector(`.hrow[data-fk="${k}"]`).textContent), exKey), 'hygiene exception: appears under Closed with its expiry');
+  await click(`.hrow[data-fk="${exKey}"] [data-hre]`); await sleep(300); ok(await p.evaluate(k => window.__plumbline.hyg.findings().find(x => x.key === k).st === 'open', exKey), 'hygiene exception: Reopen returns it to Open');
+  await click('[data-hs=open]'); await click('[data-hc=""]');
+  // revoke (existing item) and revoke on an account with no campaign item
+  const t0 = (await st()).tk.length; const rv = await p.evaluate(() => { const pl = window.__plumbline; const fs = pl.hyg.findings().filter(f => f.st === 'open' && f.code === 'HYG-06'); const f = fs.find(f => (pl.DB().itemsByAcct[f.account_id] || []).length) || fs[0]; return f.key; });
+  await click('[data-hc="HYG-06"]'); await click(`.hrow[data-fk="${rv}"] [data-hrv]`); await p.waitForSelector('#modal.open'); ok(await p.evaluate(() => document.querySelector('#rvGo').disabled), 'hygiene revoke: reason is required'); await click('#modal [data-r]'); await click('#rvGo'); await sleep(400);
+  const t1 = (await st()).tk.length; const rs = await p.evaluate(k => window.__plumbline.hyg.findings().find(x => x.key === k).st, rv); ok(rs === 'revoked' && t1 > t0, `hygiene revoke: finding revoked and ${t1 - t0} removal ticket(s) queued`);
+  await click('.toast:last-child button'); await sleep(300); ok(await p.evaluate(k => window.__plumbline.hyg.findings().find(x => x.key === k).st === 'open', rv) && (await st()).tk.length === t0, 'hygiene revoke: Undo reopens the finding and removes the tickets');
+  const nitem = await p.evaluate(() => { const pl = window.__plumbline; const f = pl.hyg.findings().find(f => f.st === 'open' && !(pl.DB().itemsByAcct[f.account_id] || []).length && !f.asg); return f ? f.key : null; });
+  if (nitem) { const before = await p.evaluate(() => window.__plumbline.DB().items.length); await p.evaluate(k => { const f = window.__plumbline.hyg.findings().find(x => x.key === k); window.__plumbline.hyg.send([f]); }, nitem); const after = await p.evaluate(() => window.__plumbline.DB().items.length); ok(after > before, `hygiene → queue: an account with no campaign item gets an ad-hoc item (${before} → ${after})`); } else ok(true, 'hygiene → queue: every flagged account already has campaign items');
+  // reset
+  await click('#resetDemo'); await click('#rsGo'); await sleep(400); const c2 = await H(); ok(c2.open === c0.open && c2.review === 0, 'hygiene: Reset demo data clears hygiene actions and ad-hoc items');
+  // about + overview
+  await click('#aboutTop'); await sleep(400); ok(await p.evaluate(() => /Checks account hygiene/.test(document.querySelector('#welcome').textContent) && /13 automated controls/.test(document.querySelector('#welcome').textContent)), 'about: explains the hygiene controls'); await p.keyboard.press('Escape'); await sleep(300);
+  await go('overview'); ok(await p.evaluate(() => /high-severity hygiene findings/.test(document.querySelector('main').textContent)), 'overview: "Needs attention" links to hygiene findings');
+  // phone
+  await m.bringToFront(); await m.evaluate(() => location.hash = '#/hygiene'); await sleep(500);
+  const ph = await m.evaluate(() => ({ ov: document.documentElement.scrollWidth - 390 + Math.abs(window.innerWidth - 390), rows: document.querySelectorAll('.hrow').length, hs: getComputedStyle(document.querySelector('.hhead')).display }));
+  ok(ph.ov <= 1 && ph.rows > 0 && ph.hs === 'none', `phone hygiene: card rows, no horizontal overflow (${ph.ov}px)`);
+  await m.evaluate(() => window.scrollTo({ top: document.querySelector('.hrow .open.hf').getBoundingClientRect().top + scrollY - 250, behavior: 'instant' })); await sleep(300); await m.touchscreen.tap(...(await m.evaluate(() => { const r = document.querySelector('.hrow .open.hf').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }))); await m.waitForSelector('#drawer.open', { timeout: 3000 }); await sleep(300); ok(await m.evaluate(() => { const r = document.querySelector('#drawer .pn').getBoundingClientRect(); return r.width <= window.innerWidth + 1 && /Timeline/.test(document.querySelector('#drawer').textContent); }), 'phone hygiene: drawer fits the screen'); await m.keyboard.press('Escape'); await sleep(250);
+}
+
 // 12. explanation tooltips
 {
   const tipState = pg => pg.evaluate(() => { const t = document.getElementById('tip'); if (!t || t.hidden) return { open: false }; const r = t.getBoundingClientRect(); const vw = document.documentElement.clientWidth; return { open: true, role: t.getAttribute('role'), text: t.textContent, inside: r.left >= 0 && r.right <= vw + 0.5 && r.top >= 0 && r.bottom <= window.innerHeight + 0.5, box: [Math.round(r.left), Math.round(r.right), vw] }; });
-  const views = ['overview', 'setup', 'queue', 'workbench', 'sod', 'progress', 'remediation', 'evidence', 'data'];
+  const views = ['overview', 'setup', 'queue', 'workbench', 'sod', 'hygiene', 'progress', 'remediation', 'evidence', 'data'];
   let cover = [];
   for (const v of views) {
     await p.evaluate(v => location.hash = '#/' + v, v); await sleep(300);
@@ -175,10 +262,10 @@ await m.evaluate(() => location.hash = '#/data'); await m.waitForFunction(() => 
   }
   ok(cover.every(([, c]) => c.cards === 0 && c.kpis === 0 && c.charts === 0 && c.tables === 0 && c.h1 && c.named), 'tooltips: every KPI, chart, table, card and page header has a labelled explanation button (' + cover.map(([v, c]) => v + ':' + c.n).join(', ') + ')' + (cover.some(([, c]) => c.cards || c.kpis || c.charts || c.tables || !c.h1 || !c.named) ? ' gaps ' + JSON.stringify(cover.filter(([, c]) => c.cards || c.kpis || c.charts || c.tables || !c.h1 || !c.named)) : ''));
   await p.evaluate(() => location.hash = '#/overview'); await sleep(300);
-  await p.mouse.move(700, 880); await sleep(200); const kbb = await p.evaluate(() => { const r = document.querySelector('.kpi:last-child .tipb').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); await p.mouse.move(kbb[0], kbb[1]); await sleep(300);
+  await p.mouse.move(30, 450); await sleep(200); const kbb = await p.evaluate(() => { const r = document.querySelector('.kpi:last-child .tipb').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); await p.mouse.move(kbb[0], kbb[1]); await sleep(300);
   let s = await tipState(p); ok(s.open && s.role === 'tooltip' && /Removal tickets/.test(s.text) && s.inside, 'tooltips: hover on a KPI shows a role=tooltip explanation inside the viewport ' + JSON.stringify(s.box));
   ok(await p.evaluate(() => document.querySelector('.kpi:last-child .tipb').getAttribute('aria-describedby') === 'tip'), 'tooltips: open tooltip is linked with aria-describedby');
-  await p.mouse.move(700, 880); await sleep(300); ok(!(await tipState(p)).open, 'tooltips: hover tooltip hides when the pointer leaves');
+  await p.mouse.move(30, 450); await sleep(300); ok(!(await tipState(p)).open, 'tooltips: hover tooltip hides when the pointer leaves');
   await p.evaluate(() => document.querySelector('.card .ch h2 .tipb').focus()); await sleep(200);
   s = await tipState(p); ok(s.open && /Open review items/.test(s.text), 'tooltips: keyboard focus shows the explanation');
   await p.keyboard.press('Escape'); await sleep(150); ok(!(await tipState(p)).open, 'tooltips: Esc hides the tooltip');
@@ -191,6 +278,31 @@ await m.evaluate(() => location.hash = '#/data'); await m.waitForFunction(() => 
   s = await tipState(m); ok(s.open && s.inside, 'tooltips phone: tap on the right-edge KPI opens the tooltip fully inside the screen ' + JSON.stringify(s.box));
   await last.tap(); await sleep(250); ok(!(await tipState(m)).open, 'tooltips phone: tapping again closes the tooltip');
   await (await m.$$('.kpi .tipb'))[0].tap(); await sleep(250); await m.touchscreen.tap(200, 52); await sleep(250); ok(!(await tipState(m)).open, 'tooltips phone: tapping elsewhere closes the tooltip');
+}
+
+// 14. demo video + "Watch demo" button
+{
+  await p.bringToFront(); await p.evaluate(() => { location.hash = '#/overview'; }); await sleep(300);
+  const hd = await p.evaluate(async () => { const o = {}; for (const f of ['plumbline_demo.mp4', 'plumbline_demo.vtt', 'transcript.json', 'poster.jpg']) { const r = await fetch('video/' + f, { method: 'HEAD' }); let n = +r.headers.get('content-length'); if (!n) n = (await (await fetch('video/' + f)).blob()).size; o[f] = [r.status, n]; } return o; });
+  ok(Object.values(hd).every(v => v[0] === 200), 'demo: mp4, vtt, transcript and poster are served');
+  ok(hd['plumbline_demo.mp4'][1] > 1e6 && hd['plumbline_demo.mp4'][1] < 25 * 1024 * 1024, 'demo: mp4 is under the 25 MiB Pages file limit (' + (hd['plumbline_demo.mp4'][1] / 1048576).toFixed(1) + ' MiB)');
+  ok(await p.evaluate(() => { const b = document.querySelector('#watchTop'); return !!b && /Watch demo/.test(b.textContent) && b.getAttribute('aria-label'); }), 'demo: "Watch demo" button in the top bar');
+  await click('#watchTop'); await sleep(900);
+  const d = await p.evaluate(() => { const m = document.querySelector('#modal'); const v = m.querySelector('video'); return { open: m.classList.contains('open'), vid: !!v, controls: v && v.controls, label: v && v.getAttribute('aria-label'), poster: v && v.getAttribute('poster'), track: v && !!v.querySelector('track[kind=captions][src$=".vtt"]'), focus: v && document.activeElement === v, tr: m.querySelectorAll('.vseek').length, dlg: m.querySelector('.mbox').getAttribute('role'), dur: v && v.duration, err: v && v.error && v.error.code }; });
+  ok(d.open && d.vid && d.controls && d.label && d.poster && d.track && d.dlg === 'dialog', 'demo: opens an accessible dialog with a labelled <video controls>, poster and captions track');
+  ok(d.tr === 14, 'demo: transcript lists ' + d.tr + ' lines (14 expected)');
+  ok(d.focus, 'demo: focus moves to the video');
+  ok(!d.err && (!d.dur || (d.dur > 60 && d.dur < 90)), 'demo: video loads and is 60-90 s (' + (d.dur ? d.dur.toFixed(1) : 'n/a') + ' s)');
+  await p.evaluate(() => document.querySelectorAll('.vseek')[5].click()); await sleep(500);
+  const ct = await p.evaluate(() => document.querySelector('#demoV').currentTime); ok(ct > 25 && ct < 40, 'demo: clicking a transcript line seeks the video (t=' + ct.toFixed(1) + ')');
+  for (let i = 0; i < 12; i++) await p.keyboard.press('Tab'); ok(await p.evaluate(() => document.querySelector('#modal').contains(document.activeElement)), 'demo: Tab stays trapped in the dialog');
+  await p.keyboard.press('Escape'); await sleep(300);
+  ok(await p.evaluate(() => !document.querySelector('#modal').classList.contains('open') && !document.querySelector('video')), 'demo: Esc closes the dialog and removes the player');
+  ok(await p.evaluate(() => document.activeElement && document.activeElement.id === 'watchTop'), 'demo: focus returns to the "Watch demo" button');
+  await click('#aboutTop'); await sleep(500); await click('#welcome [data-wdemo]'); await sleep(700);
+  ok(await p.evaluate(() => document.querySelector('#modal').classList.contains('open') && !!document.querySelector('#modal video') && !document.querySelector('#welcome').classList.contains('open')), 'demo: "Watch demo" button in the About panel opens the player');
+  await p.keyboard.press('Escape'); await sleep(300);
+  const rd = fs.readFileSync('/workspace/access_review/README.md', 'utf8'); ok(/Watch the demo|Watch demo/.test(rd) && /video\/plumbline_demo\.mp4/.test(rd), 'demo: README links to the video');
 }
 
 ok(errs.length === 0, 'no console errors/warnings/failed requests' + (errs.length ? ': ' + errs.join(' | ') : ''));

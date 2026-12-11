@@ -1,0 +1,7 @@
+finding_key,code,account_id,reason,approved_by,approved_at,expires_at
+HYG-08|AC-03738|,HYG-08,AC-03738,Vendor support logs in during the migration window; ticket CHG-4471,ID-1523,2026-10-13,2027-01-21
+HYG-08|AC-03741|,HYG-08,AC-03741,Owner transfer in progress after team reorganisation,ID-1555,2026-08-21,2026-11-29
+HYG-11|AC-00795|,HYG-11,AC-00795,"Break-glass admin, hardware token pending delivery",ID-1523,2026-10-06,2027-01-07
+HYG-11|AC-00910|,HYG-11,AC-00910,Awaiting MFA rollout wave 3,ID-1523,2026-10-31,2026-12-06
+HYG-10|AC-03738|,HYG-10,AC-03738,Rotation blocked by legacy batch dependency; replacement scheduled Q1,ID-1523,2026-07-02,2027-02-12
+HYG-10|AC-03742|,HYG-10,AC-03742,Rotation blocked by legacy batch dependency; replacement scheduled Q1,ID-1555,2026-10-30,2027-02-12

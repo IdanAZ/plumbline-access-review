@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00.000 --> 00:04.000
+Intro: Title card: Plumbline, Access Review and SoD Analytics, by Idan Azarya. Fictional bank, synthetic data.
+
+2
+00:04.800 --> 00:11.950
+Overview: Campaign overview: progress, SLA and top risks in one place
+
+3
+00:12.250 --> 00:16.280
+Review queue: Risk-ranked review queue: every permission scored, riskiest first
+
+4
+00:16.580 --> 00:20.370
+Review queue: Hygiene findings raise an item’s risk score
+
+5
+00:20.670 --> 00:25.000
+Identity hygiene: 13 automated controls flag accounts that need a keep-or-remove decision
+
+6
+00:25.300 --> 00:29.620
+Identity hygiene: Dormant user: no sign-in for 30+ days, with a clear recommendation
+
+7
+00:29.920 --> 00:32.700
+Identity hygiene: Duplicate ID: one national ID on two enabled accounts in the same application
+
+8
+00:33.000 --> 00:41.180
+Evidence: Every finding opens evidence, a plain-English risk and a timeline
+
+9
+00:41.480 --> 00:50.240
+Decision: Revoke with a reason: a removal ticket is queued automatically
+
+10
+00:50.540 --> 00:58.510
+Segregation of duties: SoD analysis: 11 rules, a conflict matrix and the people who break them
+
+11
+00:58.810 --> 01:06.710
+Remediation: Remediation tracking: queued → ticket open → removed → verified
+
+12
+01:07.010 --> 01:13.830
+Evidence pack: Evidence pack: control checks and a SHA-256 fingerprint for the auditor
+
+13
+01:14.130 --> 01:20.550
+SQL: Every control is plain SQL, running in the browser with DuckDB
+
+14
+01:20.850 --> 01:25.050
+End: End card: Plumbline, Access Review and SoD Analytics. Idan Azarya. Live demo at plumbline-access-review.pages.dev

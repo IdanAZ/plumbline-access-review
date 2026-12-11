@@ -1,0 +1,89 @@
+{
+ "duration": 85.05,
+ "cues": [
+  {
+   "start": 0,
+   "end": 4.0,
+   "step": "Intro",
+   "text": "Title card: Plumbline, Access Review and SoD Analytics, by Idan Azarya. Fictional bank, synthetic data."
+  },
+  {
+   "start": 4.8,
+   "end": 11.95,
+   "step": "Overview",
+   "text": "Campaign overview: progress, SLA and top risks in one place"
+  },
+  {
+   "start": 12.25,
+   "end": 16.28,
+   "step": "Review queue",
+   "text": "Risk-ranked review queue: every permission scored, riskiest first"
+  },
+  {
+   "start": 16.58,
+   "end": 20.37,
+   "step": "Review queue",
+   "text": "Hygiene findings raise an item’s risk score"
+  },
+  {
+   "start": 20.67,
+   "end": 25.0,
+   "step": "Identity hygiene",
+   "text": "13 automated controls flag accounts that need a keep-or-remove decision"
+  },
+  {
+   "start": 25.3,
+   "end": 29.62,
+   "step": "Identity hygiene",
+   "text": "Dormant user: no sign-in for 30+ days, with a clear recommendation"
+  },
+  {
+   "start": 29.92,
+   "end": 32.7,
+   "step": "Identity hygiene",
+   "text": "Duplicate ID: one national ID on two enabled accounts in the same application"
+  },
+  {
+   "start": 33,
+   "end": 41.18,
+   "step": "Evidence",
+   "text": "Every finding opens evidence, a plain-English risk and a timeline"
+  },
+  {
+   "start": 41.48,
+   "end": 50.24,
+   "step": "Decision",
+   "text": "Revoke with a reason: a removal ticket is queued automatically"
+  },
+  {
+   "start": 50.54,
+   "end": 58.51,
+   "step": "Segregation of duties",
+   "text": "SoD analysis: 11 rules, a conflict matrix and the people who break them"
+  },
+  {
+   "start": 58.81,
+   "end": 66.71,
+   "step": "Remediation",
+   "text": "Remediation tracking: queued → ticket open → removed → verified"
+  },
+  {
+   "start": 67.01,
+   "end": 73.83,
+   "step": "Evidence pack",
+   "text": "Evidence pack: control checks and a SHA-256 fingerprint for the auditor"
+  },
+  {
+   "start": 74.13,
+   "end": 80.55,
+   "step": "SQL",
+   "text": "Every control is plain SQL, running in the browser with DuckDB"
+  },
+  {
+   "start": 80.85,
+   "end": 85.05,
+   "step": "End",
+   "text": "End card: Plumbline, Access Review and SoD Analytics. Idan Azarya. Live demo at plumbline-access-review.pages.dev"
+  }
+ ]
+}

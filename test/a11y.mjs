@@ -7,7 +7,7 @@ for (const [w, h, mob] of [[1440, 900, 0], [390, 844, 1]]) {
   const p = await b.newPage(); await p.setViewport({ width: w, height: h, isMobile: !!mob, hasTouch: !!mob });
   await p.goto(BASE, { waitUntil: 'networkidle0' }); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('plumbline.welcome.seen', '1'); }); await p.reload({ waitUntil: 'networkidle0' });
   await p.addScriptTag({ path: '/workspace/access_review/test/axe/node_modules/axe-core/axe.min.js' });
-  for (const v of ['overview', 'setup', 'queue', 'workbench', 'sod', 'progress', 'remediation', 'evidence', 'data']) {
+  for (const v of ['overview', 'setup', 'queue', 'workbench', 'sod', 'hygiene', 'progress', 'remediation', 'evidence', 'data']) {
     await p.evaluate(v => location.hash = '#/' + v, v); await sleep(500);
     if (v === 'data') await p.waitForFunction(() => document.querySelector('#sqlRes')?.dataset.ok === '1', { timeout: 90000 });
     const r = await p.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'], resultTypes: ['violations'] })).violations.map(x => ({ id: x.id, impact: x.impact, n: x.nodes.length, ex: x.nodes.slice(0, 3).map(n => n.target.join(' ') + ' :: ' + (n.any[0]?.message || n.all[0]?.message || n.none[0]?.message || '').slice(0, 110)) })));
