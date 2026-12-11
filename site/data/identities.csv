@@ -1,0 +1,778 @@
+identity_id,employee_no,full_name,email,department,team,job_title,location,manager_id,employment_type,hire_date,termination_date,status,cost_center
+ID-1001,E41001,Ananya Navon,ananya.navon@carmelridge.example,Executive Office,Executive Office,Chief Executive Officer,Tel Aviv HQ,,Employee,2024-06-16,,Active,CC-835
+ID-1002,E41002,Assaf Rao,assaf.rao@carmelridge.example,Finance,General Ledger,Head of Finance,Tel Aviv HQ,ID-1001,Employee,2017-07-23,,Active,CC-395
+ID-1003,E41003,Nadav Rossi,nadav.rossi@carmelridge.example,Treasury,Treasury Front Office,Head of Treasury,Haifa,ID-1001,Employee,2022-02-28,,Active,CC-798
+ID-1004,E41004,Nadav Grant,nadav.grant@carmelridge.example,Payments Operations,Payment Processing,Head of Payments Operations,Haifa,ID-1001,Employee,2023-08-02,,Active,CC-660
+ID-1005,E41005,Grace Navon,grace.navon@carmelridge.example,People & Payroll,HR Operations,Head of People & Payroll,Tel Aviv HQ,ID-1001,Employee,2025-02-03,,Active,CC-713
+ID-1006,E41006,Ariel Walsh,ariel.walsh@carmelridge.example,Sales,Commercial Banking Sales,Head of Sales,Tel Aviv HQ,ID-1001,Employee,2020-03-30,,Active,CC-177
+ID-1007,E41007,Mia Ronen,mia.ronen@carmelridge.example,Customer Service,Contact Center,Head of Customer Service,Remote,ID-1001,Employee,2020-03-24,,Active,CC-465
+ID-1008,E41008,Itai Navon,itai.navon@carmelridge.example,Technology,Infrastructure,Head of Technology,Remote,ID-1001,Employee,2022-02-23,,Active,CC-378
+ID-1009,E41009,Ivan Barak,ivan.barak@carmelridge.example,Data & Analytics,Analytics,Head of Data & Analytics,Haifa,ID-1001,Employee,2020-03-04,,Active,CC-969
+ID-1010,E41010,Priya Hughes,priya.hughes@carmelridge.example,Risk & Compliance,Compliance,Head of Risk & Compliance,Haifa,ID-1001,Employee,2016-12-25,,Active,CC-160
+ID-1011,E41011,Ananya Brenner,ananya.brenner@carmelridge.example,Finance,General Ledger,General Ledger Manager,Tel Aviv HQ,ID-1002,Employee,2017-09-30,,Active,CC-395
+ID-1012,E41012,Michal Morgan,michal.morgan@carmelridge.example,Finance,General Ledger,GL Accountant,Tel Aviv HQ,ID-1011,Employee,2015-12-28,,Active,CC-395
+ID-1013,E41013,Yoav Costa,yoav.costa@carmelridge.example,Finance,General Ledger,GL Accountant,Tel Aviv HQ,ID-1011,Employee,2019-04-05,,Active,CC-395
+ID-1014,E41014,Grace Brenner,grace.brenner@carmelridge.example,Finance,General Ledger,GL Accountant,Tel Aviv HQ,ID-1011,Employee,2026-08-08,,Active,CC-395
+ID-1015,E41015,Tomas Nasser,tomas.nasser@carmelridge.example,Finance,General Ledger,GL Accountant,Haifa,ID-1011,Employee,2019-11-11,,Active,CC-395
+ID-1016,E41016,Liam Weiss,liam.weiss@carmelridge.example,Finance,General Ledger,GL Accountant,Tel Aviv HQ,ID-1011,Employee,2016-08-20,,Active,CC-395
+ID-1017,E41017,Michal Kaplan,michal.kaplan@carmelridge.example,Finance,General Ledger,GL Accountant,Tel Aviv HQ,ID-1011,Employee,2024-10-12,,Active,CC-395
+ID-1018,E41018,Leo Harel,leo.harel@carmelridge.example,Finance,General Ledger,GL Accountant,Tel Aviv HQ,ID-1011,Employee,2021-02-06,,Active,CC-395
+ID-1019,E41019,Roni Duarte,roni.duarte@carmelridge.example,Finance,General Ledger,GL Accountant,Tel Aviv HQ,ID-1011,Employee,2026-02-04,,Active,CC-395
+ID-1020,E41020,Ines Iyer,ines.iyer@carmelridge.example,Finance,General Ledger,GL Accountant,Be'er Sheva,ID-1011,Employee,2017-11-11,,Active,CC-395
+ID-1021,E41021,Nadav Ellis,nadav.ellis@carmelridge.example,Finance,General Ledger,GL Accountant,Tel Aviv HQ,ID-1011,Employee,2026-08-30,,Active,CC-395
+ID-1022,E41022,Ron Tal,ron.tal@carmelridge.example,Finance,General Ledger,GL Accountant,Tel Aviv HQ,ID-1011,Employee,2025-05-08,,Active,CC-395
+ID-1023,E41023,Grace Iyer,grace.iyer@carmelridge.example,Finance,General Ledger,GL Accountant,Remote,ID-1011,Employee,2018-09-23,,Active,CC-395
+ID-1024,E41024,Matan Katz,matan.katz@carmelridge.example,Finance,General Ledger,GL Accountant,Be'er Sheva,ID-1011,Employee,2026-01-05,,Active,CC-395
+ID-1025,E41025,Elad Fleming,elad.fleming@carmelridge.example,Finance,General Ledger,GL Accountant,Tel Aviv HQ,ID-1011,Employee,2025-01-25,,Active,CC-395
+ID-1026,E41026,Tomas Quinn,tomas.quinn@carmelridge.example,Finance,General Ledger,GL Accountant,Tel Aviv HQ,ID-1011,Employee,2015-11-02,,Active,CC-395
+ID-1027,E41027,Guy Dahan,guy.dahan@carmelridge.example,Finance,General Ledger,GL Accountant,Tel Aviv HQ,ID-1011,Employee,2022-05-27,,Active,CC-395
+ID-1028,E41028,Yael Ellis,yael.ellis@carmelridge.example,Finance,General Ledger,GL Accountant,Tel Aviv HQ,ID-1011,Employee,2020-11-05,,Active,CC-395
+ID-1029,E41029,Omer Shamir,omer.shamir@carmelridge.example,Finance,General Ledger,GL Accountant,Be'er Sheva,ID-1011,Employee,2015-12-19,,Active,CC-395
+ID-1030,E41030,Tomer Cohen,tomer.cohen@carmelridge.example,Finance,General Ledger,GL Accountant,Tel Aviv HQ,ID-1011,Employee,2018-11-16,,Active,CC-395
+ID-1031,E41031,Mateo Golan,mateo.golan@carmelridge.example,Finance,General Ledger,GL Accountant,Be'er Sheva,ID-1011,Employee,2023-10-12,2026-11-16,Terminated,CC-395
+ID-1032,E41032,Marco Rossi,marco.rossi@carmelridge.example,Finance,General Ledger,GL Accountant,Tel Aviv HQ,ID-1011,Employee,2015-08-06,,Active,CC-395
+ID-1033,E41033,Guy Brooks,guy.brooks@carmelridge.example,Finance,General Ledger,GL Accountant (Contractor),Tel Aviv HQ,ID-1011,Contractor,2015-09-21,,Active,CC-395
+ID-1034,E41034,Grace Kaplan,grace.kaplan@carmelridge.example,Finance,General Ledger,GL Accountant,Tel Aviv HQ,ID-1011,Employee,2020-05-04,,Active,CC-395
+ID-1035,E41035,Elena Iyer,elena.iyer@carmelridge.example,Finance,General Ledger,GL Accountant,Remote,ID-1011,Employee,2015-10-15,,Active,CC-395
+ID-1036,E41036,Keren Ellis,keren.ellis@carmelridge.example,Finance,General Ledger,GL Accountant,Remote,ID-1011,Employee,2023-10-09,,Active,CC-395
+ID-1037,E41037,Sivan Ben-David,sivan.bendavid@carmelridge.example,Finance,Financial Reporting,Financial Reporting Manager,Remote,ID-1002,Employee,2019-11-05,,Active,CC-907
+ID-1038,E41038,Elena Malka,elena.malka@carmelridge.example,Finance,Financial Reporting,Reporting Analyst,Tel Aviv HQ,ID-1037,Employee,2023-07-17,,Active,CC-907
+ID-1039,E41039,Leo Sutton,leo.sutton@carmelridge.example,Finance,Financial Reporting,Reporting Analyst,Tel Aviv HQ,ID-1037,Employee,2018-03-11,,Active,CC-907
+ID-1040,E41040,Assaf Brenner,assaf.brenner@carmelridge.example,Finance,Financial Reporting,Reporting Analyst,Tel Aviv HQ,ID-1037,Employee,2024-12-30,,Active,CC-907
+ID-1041,E41041,Karim Quinn,karim.quinn@carmelridge.example,Finance,Financial Reporting,Reporting Analyst,Remote,ID-1037,Employee,2024-12-10,,Active,CC-907
+ID-1042,E41042,Mia Sutton,mia.sutton@carmelridge.example,Finance,Financial Reporting,Reporting Analyst,Tel Aviv HQ,ID-1037,Employee,2025-10-19,,Active,CC-907
+ID-1043,E41043,Rami Segal,rami.segal@carmelridge.example,Finance,Financial Reporting,Reporting Analyst,Tel Aviv HQ,ID-1037,Employee,2022-07-08,,Active,CC-907
+ID-1044,E41044,Ava Katz,ava.katz@carmelridge.example,Finance,Financial Reporting,Reporting Analyst,Be'er Sheva,ID-1037,Employee,2026-09-12,,Active,CC-907
+ID-1045,E41045,Yael Kaplan,yael.kaplan@carmelridge.example,Finance,Financial Reporting,Reporting Analyst,Tel Aviv HQ,ID-1037,Employee,2015-12-28,,Active,CC-907
+ID-1046,E41046,Dana Hadad,dana.hadad@carmelridge.example,Finance,Financial Reporting,Reporting Analyst,Be'er Sheva,ID-1037,Employee,2023-10-06,,Active,CC-907
+ID-1047,E41047,Owen Lavi,owen.lavi@carmelridge.example,Finance,Financial Reporting,Reporting Analyst,Tel Aviv HQ,ID-1037,Employee,2017-09-12,,Active,CC-907
+ID-1048,E41048,Mateo Shamir,mateo.shamir@carmelridge.example,Finance,Financial Reporting,Reporting Analyst,Tel Aviv HQ,ID-1037,Employee,2024-06-15,,Active,CC-907
+ID-1049,E41049,Daniel Grant,daniel.grant@carmelridge.example,Finance,Financial Reporting,Reporting Analyst,Remote,ID-1037,Employee,2024-09-04,,Active,CC-907
+ID-1050,E41050,Guy Stern,guy.stern@carmelridge.example,Finance,Financial Reporting,Reporting Analyst,Tel Aviv HQ,ID-1037,Employee,2020-04-10,,Active,CC-907
+ID-1051,E41051,Mei Golan,mei.golan@carmelridge.example,Finance,Financial Reporting,Reporting Analyst,Haifa,ID-1037,Employee,2016-04-21,,Active,CC-907
+ID-1052,E41052,Ben Tal,ben.tal@carmelridge.example,Finance,Financial Reporting,Reporting Analyst,Haifa,ID-1037,Employee,2019-07-02,,Active,CC-907
+ID-1053,E41053,Sofia Oren,sofia.oren@carmelridge.example,Finance,Financial Reporting,Reporting Analyst,Tel Aviv HQ,ID-1037,Employee,2022-03-11,,Active,CC-907
+ID-1054,E41054,Ido Kaplan,ido.kaplan@carmelridge.example,Finance,Financial Reporting,Reporting Analyst,Haifa,ID-1037,Employee,2020-12-31,,Active,CC-907
+ID-1055,E41055,Shira Kaplan,shira.kaplan@carmelridge.example,Finance,Accounts Payable,Accounts Payable Manager,Remote,ID-1002,Employee,2026-03-10,,Active,CC-508
+ID-1056,E41056,Avi Biton,avi.biton@carmelridge.example,Finance,Accounts Payable,AP Specialist,Haifa,ID-1055,Employee,2018-11-30,,Active,CC-508
+ID-1057,E41057,Leah Lavi,leah.lavi@carmelridge.example,Finance,Accounts Payable,AP Specialist,Remote,ID-1055,Employee,2022-09-15,,Active,CC-508
+ID-1058,E41058,Erez Brooks,erez.brooks@carmelridge.example,Finance,Accounts Payable,AP Specialist,Tel Aviv HQ,ID-1055,Employee,2017-01-06,,Active,CC-508
+ID-1059,E41059,Gal Rosen,gal.rosen@carmelridge.example,Finance,Accounts Payable,AP Specialist,Tel Aviv HQ,ID-1055,Employee,2015-12-19,,Active,CC-508
+ID-1060,E41060,Eitan Malka,eitan.malka@carmelridge.example,Finance,Accounts Payable,AP Specialist,Tel Aviv HQ,ID-1055,Employee,2026-07-29,,Active,CC-508
+ID-1061,E41061,Daniel Haddad,daniel.haddad@carmelridge.example,Finance,Accounts Payable,AP Specialist,Tel Aviv HQ,ID-1055,Employee,2025-08-17,,Active,CC-508
+ID-1062,E41062,Avi Cohen,avi.cohen@carmelridge.example,Finance,Accounts Payable,AP Specialist,Be'er Sheva,ID-1055,Employee,2017-01-30,,Active,CC-508
+ID-1063,E41063,Leah Amar,leah.amar@carmelridge.example,Finance,Accounts Payable,AP Specialist,Tel Aviv HQ,ID-1055,Employee,2017-11-18,,Active,CC-508
+ID-1064,E41064,Yael Grant,yael.grant@carmelridge.example,Finance,Accounts Payable,AP Specialist,Tel Aviv HQ,ID-1055,Employee,2017-06-03,,Active,CC-508
+ID-1065,E41065,Noa Marsh,noa.marsh@carmelridge.example,Finance,Accounts Payable,AP Specialist,Be'er Sheva,ID-1055,Employee,2025-07-31,,Active,CC-508
+ID-1066,E41066,Hannah Brooks,hannah.brooks@carmelridge.example,Finance,Accounts Payable,AP Specialist,Tel Aviv HQ,ID-1055,Employee,2023-06-06,,Active,CC-508
+ID-1067,E41067,Guy Rosen,guy.rosen@carmelridge.example,Finance,Accounts Payable,AP Specialist,Tel Aviv HQ,ID-1055,Employee,2016-11-21,,Active,CC-508
+ID-1068,E41068,Uri Kowalski,uri.kowalski@carmelridge.example,Finance,Accounts Payable,AP Specialist,Tel Aviv HQ,ID-1055,Employee,2021-08-15,,Active,CC-508
+ID-1069,E41069,David Petrov,david.petrov@carmelridge.example,Finance,Accounts Payable,AP Specialist,Tel Aviv HQ,ID-1055,Employee,2025-01-01,,Active,CC-508
+ID-1070,E41070,Sofia Costa,sofia.costa@carmelridge.example,Finance,Accounts Payable,AP Specialist (Contractor),Haifa,ID-1055,Contractor,2024-12-08,,Active,CC-508
+ID-1071,E41071,Mia Amar,mia.amar@carmelridge.example,Finance,Accounts Payable,AP Specialist,Tel Aviv HQ,ID-1055,Employee,2019-05-24,,Active,CC-508
+ID-1072,E41072,Itai Rosen,itai.rosen@carmelridge.example,Finance,Accounts Payable,AP Specialist,Tel Aviv HQ,ID-1055,Employee,2025-11-15,,Active,CC-508
+ID-1073,E41073,Amit Eshel,amit.eshel@carmelridge.example,Finance,Accounts Payable,AP Specialist,Remote,ID-1055,Employee,2019-03-19,,Active,CC-508
+ID-1074,E41074,Nadav Hadad,nadav.hadad@carmelridge.example,Finance,Accounts Payable,AP Specialist,Tel Aviv HQ,ID-1055,Employee,2022-12-02,,Active,CC-508
+ID-1075,E41075,Itai Malka,itai.malka@carmelridge.example,Finance,Accounts Payable,AP Specialist,Tel Aviv HQ,ID-1055,Employee,2025-11-05,,Active,CC-508
+ID-1076,E41076,Shira Mizrahi,shira.mizrahi@carmelridge.example,Finance,Accounts Payable,AP Specialist,Tel Aviv HQ,ID-1055,Employee,2018-04-24,2026-11-30,Terminated,CC-508
+ID-1077,E41077,Yuki Rosen,yuki.rosen@carmelridge.example,Finance,Accounts Payable,AP Specialist,Tel Aviv HQ,ID-1055,Employee,2025-09-03,,Active,CC-508
+ID-1078,E41078,Lucas Peretz,lucas.peretz@carmelridge.example,Finance,Accounts Payable,AP Specialist,Tel Aviv HQ,ID-1055,Employee,2021-03-10,,Active,CC-508
+ID-1079,E41079,Keren Foster,keren.foster@carmelridge.example,Finance,Accounts Payable,AP Specialist,Tel Aviv HQ,ID-1055,Employee,2023-12-15,,Active,CC-508
+ID-1080,E41080,Inbar Avraham,inbar.avraham@carmelridge.example,Finance,Accounts Payable,AP Specialist,Be'er Sheva,ID-1055,Employee,2021-07-29,,Active,CC-508
+ID-1081,E41081,Elena Levi,elena.levi@carmelridge.example,Finance,Accounts Payable,AP Specialist,Be'er Sheva,ID-1055,Employee,2023-03-24,,Active,CC-508
+ID-1082,E41082,Elena Walsh,elena.walsh@carmelridge.example,Finance,Accounts Payable,AP Specialist,Tel Aviv HQ,ID-1055,Employee,2016-01-24,,Active,CC-508
+ID-1083,E41083,Erez Ellis,erez.ellis@carmelridge.example,Finance,Accounts Payable,AP Specialist,Haifa,ID-1055,Employee,2017-09-18,,Active,CC-508
+ID-1084,E41084,Yael Ronen,yael.ronen@carmelridge.example,Finance,Accounts Payable,AP Specialist,Haifa,ID-1055,Employee,2016-09-07,,Active,CC-508
+ID-1085,E41085,Keren Bennett,keren.bennett@carmelridge.example,Finance,Accounts Payable,AP Specialist,Haifa,ID-1055,Employee,2017-06-18,,Active,CC-508
+ID-1086,E41086,Ananya Hughes,ananya.hughes@carmelridge.example,Finance,Accounts Payable,AP Specialist,Tel Aviv HQ,ID-1055,Employee,2022-11-26,,Active,CC-508
+ID-1087,E41087,Ido Carmi,ido.carmi@carmelridge.example,Finance,Accounts Payable,AP Specialist,Tel Aviv HQ,ID-1055,Employee,2026-02-01,,Active,CC-508
+ID-1088,E41088,Jacob Golan,jacob.golan@carmelridge.example,Finance,Accounts Payable,AP Specialist,Tel Aviv HQ,ID-1055,Employee,2026-02-25,,Active,CC-508
+ID-1089,E41089,Ethan Brenner,ethan.brenner@carmelridge.example,Finance,Procurement,Procurement Manager,Tel Aviv HQ,ID-1002,Employee,2024-02-23,,Active,CC-143
+ID-1090,E41090,Lior Dahan,lior.dahan@carmelridge.example,Finance,Procurement,Buyer,Tel Aviv HQ,ID-1089,Employee,2026-03-22,,Active,CC-143
+ID-1091,E41091,Guy Rao,guy.rao@carmelridge.example,Finance,Procurement,Buyer,Haifa,ID-1089,Employee,2019-09-09,,Active,CC-143
+ID-1092,E41092,Ido Rosen,ido.rosen@carmelridge.example,Finance,Procurement,Buyer,Remote,ID-1089,Employee,2024-02-06,,Active,CC-143
+ID-1093,E41093,Ethan Foster,ethan.foster@carmelridge.example,Finance,Procurement,Buyer (Contractor),Tel Aviv HQ,ID-1089,Contractor,2016-03-08,,Active,CC-143
+ID-1094,E41094,Rami Rosen,rami.rosen@carmelridge.example,Finance,Procurement,Buyer,Tel Aviv HQ,ID-1089,Employee,2023-09-30,,Active,CC-143
+ID-1095,E41095,Yoav Moreau,yoav.moreau@carmelridge.example,Finance,Procurement,Buyer,Tel Aviv HQ,ID-1089,Employee,2019-05-06,,Active,CC-143
+ID-1096,E41096,Avi Peretz,avi.peretz@carmelridge.example,Finance,Procurement,Buyer,Tel Aviv HQ,ID-1089,Employee,2023-11-13,,Active,CC-143
+ID-1097,E41097,Diego Duarte,diego.duarte@carmelridge.example,Finance,Procurement,Buyer (Contractor),Remote,ID-1089,Contractor,2023-10-14,,Active,CC-143
+ID-1098,E41098,Efrat Hughes,efrat.hughes@carmelridge.example,Finance,Procurement,Buyer,Haifa,ID-1089,Employee,2018-03-04,,Active,CC-143
+ID-1099,E41099,Ivan Grant,ivan.grant@carmelridge.example,Finance,Procurement,Buyer,Haifa,ID-1089,Employee,2020-09-14,,Active,CC-143
+ID-1100,E41100,Daniel Harel,daniel.harel@carmelridge.example,Finance,Procurement,Buyer,Haifa,ID-1089,Employee,2015-06-16,,Active,CC-143
+ID-1101,E41101,Orly Levi,orly.levi@carmelridge.example,Finance,Procurement,Buyer,Tel Aviv HQ,ID-1089,Employee,2017-07-09,,Active,CC-143
+ID-1102,E41102,Noa Rossi,noa.rossi@carmelridge.example,Finance,Procurement,Buyer,Haifa,ID-1089,Employee,2019-01-19,,Active,CC-143
+ID-1103,E41103,Ananya Katz,ananya.katz@carmelridge.example,Finance,Procurement,Buyer,Tel Aviv HQ,ID-1089,Employee,2017-07-29,,Active,CC-143
+ID-1104,E41104,Itai Porter,itai.porter@carmelridge.example,Finance,Procurement,Buyer,Tel Aviv HQ,ID-1089,Employee,2020-05-07,,Active,CC-143
+ID-1105,E41105,Assaf Levi,assaf.levi@carmelridge.example,Finance,Procurement,Buyer,Remote,ID-1089,Employee,2015-12-04,,Active,CC-143
+ID-1106,E41106,Yoav Mizrahi,yoav.mizrahi@carmelridge.example,Finance,Procurement,Buyer,Haifa,ID-1089,Employee,2021-03-06,2026-07-17,Terminated,CC-143
+ID-1107,E41107,Samuel Turner,samuel.turner@carmelridge.example,Finance,Procurement,Buyer,Remote,ID-1089,Employee,2016-06-21,,Active,CC-143
+ID-1108,E41108,Efrat Navon,efrat.navon@carmelridge.example,Finance,Procurement,Buyer,Be'er Sheva,ID-1089,Employee,2026-07-25,,Active,CC-143
+ID-1109,E41109,Emma Barak,emma.barak@carmelridge.example,Treasury,Treasury Front Office,Treasury Front Office Manager,Be'er Sheva,ID-1003,Employee,2021-03-11,,Active,CC-798
+ID-1110,E41110,Chloe Kowalski,chloe.kowalski@carmelridge.example,Treasury,Treasury Front Office,Treasury Dealer,Tel Aviv HQ,ID-1109,Employee,2022-01-09,,Active,CC-798
+ID-1111,E41111,Hannah Cohen,hannah.cohen@carmelridge.example,Treasury,Treasury Front Office,Treasury Dealer,Haifa,ID-1109,Employee,2023-08-23,,Active,CC-798
+ID-1112,E41112,Adam Hughes,adam.hughes@carmelridge.example,Treasury,Treasury Front Office,Treasury Dealer,Be'er Sheva,ID-1109,Employee,2020-07-31,,Active,CC-798
+ID-1113,E41113,Keren Dahan,keren.dahan@carmelridge.example,Treasury,Treasury Front Office,Treasury Dealer,Be'er Sheva,ID-1109,Employee,2015-12-31,,Active,CC-798
+ID-1114,E41114,Jacob Silva,jacob.silva@carmelridge.example,Treasury,Treasury Front Office,Treasury Dealer,Tel Aviv HQ,ID-1109,Employee,2021-02-09,,Active,CC-798
+ID-1115,E41115,Mei Hayes,mei.hayes@carmelridge.example,Treasury,Treasury Front Office,Treasury Dealer,Tel Aviv HQ,ID-1109,Employee,2018-03-28,,Active,CC-798
+ID-1116,E41116,Hila Moreau,hila.moreau@carmelridge.example,Treasury,Treasury Front Office,Treasury Dealer,Tel Aviv HQ,ID-1109,Employee,2018-01-24,,Active,CC-798
+ID-1117,E41117,Nadav Bennett,nadav.bennett@carmelridge.example,Treasury,Treasury Front Office,Treasury Dealer,Be'er Sheva,ID-1109,Employee,2025-09-25,,Active,CC-798
+ID-1118,E41118,Eitan Turner,eitan.turner@carmelridge.example,Treasury,Treasury Front Office,Treasury Dealer,Tel Aviv HQ,ID-1109,Employee,2025-01-03,,Active,CC-798
+ID-1119,E41119,Hila Kaplan,hila.kaplan@carmelridge.example,Treasury,Treasury Front Office,Treasury Dealer,Tel Aviv HQ,ID-1109,Employee,2023-09-16,,Active,CC-798
+ID-1120,E41120,Owen Iyer,owen.iyer@carmelridge.example,Treasury,Treasury Front Office,Treasury Dealer,Tel Aviv HQ,ID-1109,Employee,2016-03-03,2026-08-18,Terminated,CC-798
+ID-1121,E41121,Uri Porter,uri.porter@carmelridge.example,Treasury,Treasury Front Office,Treasury Dealer,Tel Aviv HQ,ID-1109,Employee,2020-04-17,,Active,CC-798
+ID-1122,E41122,Jacob Grant,jacob.grant@carmelridge.example,Treasury,Treasury Front Office,Treasury Dealer,Tel Aviv HQ,ID-1109,Employee,2015-08-09,,Active,CC-798
+ID-1123,E41123,Tomas Walsh,tomas.walsh@carmelridge.example,Treasury,Treasury Back Office,Treasury Back Office Manager,Be'er Sheva,ID-1003,Employee,2022-02-04,,Active,CC-110
+ID-1124,E41124,Olivia Grant,olivia.grant@carmelridge.example,Treasury,Treasury Back Office,Treasury Operations Analyst,Tel Aviv HQ,ID-1123,Employee,2020-08-13,,Active,CC-110
+ID-1125,E41125,Daniel Hayes,daniel.hayes@carmelridge.example,Treasury,Treasury Back Office,Treasury Operations Analyst,Tel Aviv HQ,ID-1123,Employee,2023-03-27,,Active,CC-110
+ID-1126,E41126,Nadav Ronen,nadav.ronen@carmelridge.example,Treasury,Treasury Back Office,Treasury Operations Analyst,Be'er Sheva,ID-1123,Employee,2024-08-28,,Active,CC-110
+ID-1127,E41127,Roni Kaplan,roni.kaplan@carmelridge.example,Treasury,Treasury Back Office,Treasury Operations Analyst,Haifa,ID-1123,Employee,2016-10-19,,Active,CC-110
+ID-1128,E41128,David Costa,david.costa@carmelridge.example,Treasury,Treasury Back Office,Treasury Operations Analyst,Tel Aviv HQ,ID-1123,Employee,2021-09-03,,Active,CC-110
+ID-1129,E41129,Yuki Brenner,yuki.brenner@carmelridge.example,Treasury,Treasury Back Office,Treasury Operations Analyst,Remote,ID-1123,Employee,2025-08-06,,Active,CC-110
+ID-1130,E41130,Tomas Foster,tomas.foster@carmelridge.example,Treasury,Treasury Back Office,Treasury Operations Analyst,Remote,ID-1123,Employee,2021-07-16,,Active,CC-110
+ID-1131,E41131,Priya Ben-David,priya.bendavid@carmelridge.example,Treasury,Treasury Back Office,Treasury Operations Analyst,Remote,ID-1123,Employee,2025-12-06,,Active,CC-110
+ID-1132,E41132,Elad Sasson,elad.sasson@carmelridge.example,Treasury,Treasury Back Office,Treasury Operations Analyst,Be'er Sheva,ID-1123,Employee,2025-04-19,,Active,CC-110
+ID-1133,E41133,Neta Ellis,neta.ellis@carmelridge.example,Treasury,Treasury Back Office,Treasury Operations Analyst,Tel Aviv HQ,ID-1123,Employee,2024-03-10,,Active,CC-110
+ID-1134,E41134,Ariel Haddad,ariel.haddad@carmelridge.example,Treasury,Treasury Back Office,Treasury Operations Analyst,Be'er Sheva,ID-1123,Employee,2019-02-08,,Active,CC-110
+ID-1135,E41135,Elena Tanaka,elena.tanaka@carmelridge.example,Treasury,Treasury Back Office,Treasury Operations Analyst,Remote,ID-1123,Employee,2019-08-25,,Active,CC-110
+ID-1136,E41136,Elad Bennett,elad.bennett@carmelridge.example,Treasury,Treasury Back Office,Treasury Operations Analyst,Tel Aviv HQ,ID-1123,Employee,2021-05-17,,Active,CC-110
+ID-1137,E41137,Noa Harel,noa.harel@carmelridge.example,Payments Operations,Payment Processing,Payment Processing Manager,Remote,ID-1004,Employee,2019-07-19,,Active,CC-660
+ID-1138,E41138,Neta Adler,neta.adler@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Be'er Sheva,ID-1137,Employee,2022-02-17,,Active,CC-660
+ID-1139,E41139,Matan Golan,matan.golan@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Tel Aviv HQ,ID-1137,Employee,2020-02-21,,Active,CC-660
+ID-1140,E41140,Mateo Adler,mateo.adler@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Remote,ID-1137,Employee,2022-02-18,,Active,CC-660
+ID-1141,E41141,Shira Porter,shira.porter@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Tel Aviv HQ,ID-1137,Employee,2025-05-27,,Active,CC-660
+ID-1142,E41142,Michal Lavi,michal.lavi@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Remote,ID-1137,Employee,2025-02-15,,Active,CC-660
+ID-1143,E41143,Leo Tanaka,leo.tanaka@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Haifa,ID-1137,Employee,2026-08-05,,Active,CC-660
+ID-1144,E41144,Rami Tal,rami.tal@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Tel Aviv HQ,ID-1137,Employee,2024-04-14,,Active,CC-660
+ID-1145,E41145,Omer Mizrahi,omer.mizrahi@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Haifa,ID-1137,Employee,2024-01-09,,Active,CC-660
+ID-1146,E41146,Mia Lindqvist,mia.lindqvist@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Tel Aviv HQ,ID-1137,Employee,2026-09-06,,On leave,CC-660
+ID-1147,E41147,Sarah Duarte,sarah.duarte@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Tel Aviv HQ,ID-1137,Employee,2021-04-11,2026-08-09,Terminated,CC-660
+ID-1148,E41148,Grace Ronen,grace.ronen@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Tel Aviv HQ,ID-1137,Employee,2023-06-08,,Active,CC-660
+ID-1149,E41149,Dana Katz,dana.katz@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Haifa,ID-1137,Employee,2019-03-04,,Active,CC-660
+ID-1150,E41150,Elena Segal,elena.segal@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Tel Aviv HQ,ID-1137,Employee,2018-05-06,,Active,CC-660
+ID-1151,E41151,Keren Ronen,keren.ronen@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Be'er Sheva,ID-1137,Employee,2017-01-15,,Active,CC-660
+ID-1152,E41152,Noa Sasson,noa.sasson@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Remote,ID-1137,Employee,2023-06-29,,Active,CC-660
+ID-1153,E41153,Yoav Walsh,yoav.walsh@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Be'er Sheva,ID-1137,Employee,2022-10-06,,Active,CC-660
+ID-1154,E41154,Jacob Ohana,jacob.ohana@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Tel Aviv HQ,ID-1137,Employee,2017-10-06,,Active,CC-660
+ID-1155,E41155,Yoav Levi,yoav.levi@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Remote,ID-1137,Employee,2021-03-04,,Active,CC-660
+ID-1156,E41156,Neta Bennett,neta.bennett@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Tel Aviv HQ,ID-1137,Employee,2016-10-09,,Active,CC-660
+ID-1157,E41157,Orly Stern,orly.stern@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Tel Aviv HQ,ID-1137,Employee,2016-05-02,2026-07-19,Terminated,CC-660
+ID-1158,E41158,Roni Harel,roni.harel@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Tel Aviv HQ,ID-1137,Employee,2026-10-04,,Active,CC-660
+ID-1159,E41159,Maya Hadad,maya.hadad@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Tel Aviv HQ,ID-1137,Employee,2024-11-15,2026-10-06,Terminated,CC-660
+ID-1160,E41160,Sofia Avraham,sofia.avraham@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Remote,ID-1137,Employee,2017-08-18,,Active,CC-660
+ID-1161,E41161,Diego Brooks,diego.brooks@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Tel Aviv HQ,ID-1137,Employee,2024-07-10,2026-11-14,Terminated,CC-660
+ID-1162,E41162,Michal Brooks,michal.brooks@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Be'er Sheva,ID-1137,Employee,2023-04-07,,Active,CC-660
+ID-1163,E41163,Olivia Oren,olivia.oren@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Tel Aviv HQ,ID-1137,Employee,2016-10-04,,Active,CC-660
+ID-1164,E41164,Ben Duarte,ben.duarte@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Be'er Sheva,ID-1137,Employee,2016-02-05,,Active,CC-660
+ID-1165,E41165,Guy Moreau,guy.moreau@carmelridge.example,Payments Operations,Payment Processing,Payments Officer (Contractor),Tel Aviv HQ,ID-1137,Contractor,2026-01-30,,Active,CC-660
+ID-1166,E41166,Chloe Avraham,chloe.avraham@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Remote,ID-1137,Employee,2019-09-08,,Active,CC-660
+ID-1167,E41167,Ben Morgan,ben.morgan@carmelridge.example,Payments Operations,Payment Processing,Payments Officer (Contractor),Haifa,ID-1137,Contractor,2017-06-14,,Active,CC-660
+ID-1168,E41168,Mia Kaplan,mia.kaplan@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Tel Aviv HQ,ID-1137,Employee,2022-12-01,,Active,CC-660
+ID-1169,E41169,Nadia Malka,nadia.malka@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Remote,ID-1137,Employee,2020-08-15,,Active,CC-660
+ID-1170,E41170,Nadav Barak,nadav.barak@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Be'er Sheva,ID-1137,Employee,2023-08-19,,Active,CC-660
+ID-1171,E41171,Samuel Lavi,samuel.lavi@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Tel Aviv HQ,ID-1137,Employee,2022-05-21,,Active,CC-660
+ID-1172,E41172,Ben Walsh,ben.walsh@carmelridge.example,Payments Operations,Payment Processing,Payments Officer,Tel Aviv HQ,ID-1137,Employee,2024-06-13,,Active,CC-660
+ID-1173,E41173,Shira Rossi,shira.rossi@carmelridge.example,Payments Operations,Payment Approvals,Payment Approvals Manager,Remote,ID-1004,Employee,2016-08-09,,Active,CC-465
+ID-1174,E41174,Ido Cohen,ido.cohen@carmelridge.example,Payments Operations,Payment Approvals,Payments Approver,Tel Aviv HQ,ID-1173,Employee,2019-12-06,,Active,CC-465
+ID-1175,E41175,Omar Cohen,omar.cohen@carmelridge.example,Payments Operations,Payment Approvals,Payments Approver,Tel Aviv HQ,ID-1173,Employee,2016-12-06,,Active,CC-465
+ID-1176,E41176,Ben Ohana,ben.ohana@carmelridge.example,Payments Operations,Payment Approvals,Payments Approver,Remote,ID-1173,Employee,2017-08-28,,Active,CC-465
+ID-1177,E41177,Gal Shamir,gal.shamir@carmelridge.example,Payments Operations,Payment Approvals,Payments Approver,Tel Aviv HQ,ID-1173,Employee,2026-02-03,,Active,CC-465
+ID-1178,E41178,Ivan Shapiro,ivan.shapiro@carmelridge.example,Payments Operations,Payment Approvals,Payments Approver,Be'er Sheva,ID-1173,Employee,2026-05-06,,Active,CC-465
+ID-1179,E41179,Adam Moreau,adam.moreau@carmelridge.example,Payments Operations,Payment Approvals,Payments Approver,Tel Aviv HQ,ID-1173,Employee,2023-06-05,,Active,CC-465
+ID-1180,E41180,Dana Shamir,dana.shamir@carmelridge.example,Payments Operations,Payment Approvals,Payments Approver,Tel Aviv HQ,ID-1173,Employee,2018-12-03,,Active,CC-465
+ID-1181,E41181,Ethan Avraham,ethan.avraham@carmelridge.example,Payments Operations,Payment Approvals,Payments Approver,Tel Aviv HQ,ID-1173,Employee,2017-11-06,,Active,CC-465
+ID-1182,E41182,Matan Stern,matan.stern@carmelridge.example,Payments Operations,Payment Approvals,Payments Approver,Remote,ID-1173,Employee,2024-04-07,,Active,CC-465
+ID-1183,E41183,Efrat Novak,efrat.novak@carmelridge.example,Payments Operations,Payment Approvals,Payments Approver,Remote,ID-1173,Employee,2015-08-18,,Active,CC-465
+ID-1184,E41184,Marco Hughes,marco.hughes@carmelridge.example,Payments Operations,Payment Approvals,Payments Approver,Haifa,ID-1173,Employee,2023-03-22,,Active,CC-465
+ID-1185,E41185,Guy Ben-David,guy.bendavid@carmelridge.example,Payments Operations,Payment Approvals,Payments Approver (Contractor),Be'er Sheva,ID-1173,Contractor,2023-12-09,,Active,CC-465
+ID-1186,E41186,Ron Bennett,ron.bennett@carmelridge.example,Payments Operations,Payment Approvals,Payments Approver,Be'er Sheva,ID-1173,Employee,2024-06-18,,Active,CC-465
+ID-1187,E41187,Amit Carmi,amit.carmi@carmelridge.example,Payments Operations,Payment Approvals,Payments Approver (Contractor),Remote,ID-1173,Contractor,2019-05-08,,Active,CC-465
+ID-1188,E41188,Efrat Costa,efrat.costa@carmelridge.example,Payments Operations,Payment Approvals,Payments Approver,Be'er Sheva,ID-1173,Employee,2023-03-04,,Active,CC-465
+ID-1189,E41189,Leah Levi,leah.levi@carmelridge.example,People & Payroll,HR Operations,HR Operations Manager,Tel Aviv HQ,ID-1005,Employee,2025-01-08,,Active,CC-713
+ID-1190,E41190,Adi Silva,adi.silva@carmelridge.example,People & Payroll,HR Operations,HR Generalist,Haifa,ID-1189,Employee,2019-07-03,,Active,CC-713
+ID-1191,E41191,Hugo Weiss,hugo.weiss@carmelridge.example,People & Payroll,HR Operations,HR Generalist,Be'er Sheva,ID-1189,Employee,2020-08-19,,Active,CC-713
+ID-1192,E41192,Mei Ben-David,mei.bendavid@carmelridge.example,People & Payroll,HR Operations,HR Generalist,Tel Aviv HQ,ID-1189,Employee,2025-03-03,,Active,CC-713
+ID-1193,E41193,Adam Barak,adam.barak@carmelridge.example,People & Payroll,HR Operations,HR Generalist,Haifa,ID-1189,Employee,2025-06-10,,Active,CC-713
+ID-1194,E41194,Chloe Navon,chloe.navon@carmelridge.example,People & Payroll,HR Operations,HR Generalist,Be'er Sheva,ID-1189,Employee,2025-09-21,,Active,CC-713
+ID-1195,E41195,Mia Harel,mia.harel@carmelridge.example,People & Payroll,HR Operations,HR Generalist,Be'er Sheva,ID-1189,Employee,2018-07-28,,Active,CC-713
+ID-1196,E41196,Lior Silva,lior.silva@carmelridge.example,People & Payroll,HR Operations,HR Generalist,Tel Aviv HQ,ID-1189,Employee,2015-06-25,,Active,CC-713
+ID-1197,E41197,Amit Hayes,amit.hayes@carmelridge.example,People & Payroll,HR Operations,HR Generalist,Tel Aviv HQ,ID-1189,Employee,2017-11-01,,Active,CC-713
+ID-1198,E41198,Mateo Barak,mateo.barak@carmelridge.example,People & Payroll,HR Operations,HR Generalist,Be'er Sheva,ID-1189,Employee,2025-05-08,,Active,CC-713
+ID-1199,E41199,Leo Quinn,leo.quinn@carmelridge.example,People & Payroll,HR Operations,HR Generalist (Contractor),Tel Aviv HQ,ID-1189,Contractor,2015-06-30,,Active,CC-713
+ID-1200,E41200,Amit Tal,amit.tal@carmelridge.example,People & Payroll,HR Operations,HR Generalist,Tel Aviv HQ,ID-1189,Employee,2021-03-17,,Active,CC-713
+ID-1201,E41201,Sivan Morgan,sivan.morgan@carmelridge.example,People & Payroll,HR Operations,HR Generalist,Tel Aviv HQ,ID-1189,Employee,2025-10-04,,Active,CC-713
+ID-1202,E41202,Rachel Golan,rachel.golan@carmelridge.example,People & Payroll,HR Operations,HR Generalist,Remote,ID-1189,Employee,2020-03-01,,Active,CC-713
+ID-1203,E41203,Efrat Hayes,efrat.hayes@carmelridge.example,People & Payroll,HR Operations,HR Generalist,Tel Aviv HQ,ID-1189,Employee,2022-08-24,,Active,CC-713
+ID-1204,E41204,Eitan Duarte,eitan.duarte@carmelridge.example,People & Payroll,HR Operations,HR Generalist,Tel Aviv HQ,ID-1189,Employee,2025-03-21,,Active,CC-713
+ID-1205,E41205,Daniel Amar,daniel.amar@carmelridge.example,People & Payroll,HR Operations,HR Generalist,Haifa,ID-1189,Employee,2023-12-22,,Active,CC-713
+ID-1206,E41206,Ethan Berg,ethan.berg@carmelridge.example,People & Payroll,HR Operations,HR Generalist,Tel Aviv HQ,ID-1189,Employee,2020-08-01,,Active,CC-713
+ID-1207,E41207,Mei Duarte,mei.duarte@carmelridge.example,People & Payroll,Payroll,Payroll Manager,Tel Aviv HQ,ID-1005,Employee,2026-07-17,,Active,CC-262
+ID-1208,E41208,Liam Azulay,liam.azulay@carmelridge.example,People & Payroll,Payroll,Payroll Specialist,Remote,ID-1207,Employee,2026-08-12,,Active,CC-262
+ID-1209,E41209,Gal Sato,gal.sato@carmelridge.example,People & Payroll,Payroll,Payroll Specialist (Contractor),Tel Aviv HQ,ID-1207,Contractor,2024-02-19,,Active,CC-262
+ID-1210,E41210,Daniel Rosen,daniel.rosen@carmelridge.example,People & Payroll,Payroll,Payroll Specialist,Haifa,ID-1207,Employee,2019-03-24,,Active,CC-262
+ID-1211,E41211,Tomer Marsh,tomer.marsh@carmelridge.example,People & Payroll,Payroll,Payroll Specialist,Tel Aviv HQ,ID-1207,Employee,2023-02-25,,Active,CC-262
+ID-1212,E41212,Maya Rosen,maya.rosen@carmelridge.example,People & Payroll,Payroll,Payroll Specialist,Remote,ID-1207,Employee,2021-12-17,,Active,CC-262
+ID-1213,E41213,Hannah Ben-David,hannah.bendavid@carmelridge.example,People & Payroll,Payroll,Payroll Specialist,Remote,ID-1207,Employee,2025-10-07,,Active,CC-262
+ID-1214,E41214,Lior Berg,lior.berg@carmelridge.example,People & Payroll,Payroll,Payroll Specialist,Remote,ID-1207,Employee,2024-04-08,,Active,CC-262
+ID-1215,E41215,Eitan Ohana,eitan.ohana@carmelridge.example,People & Payroll,Payroll,Payroll Specialist,Tel Aviv HQ,ID-1207,Employee,2024-07-13,,Active,CC-262
+ID-1216,E41216,Matan Weiss,matan.weiss@carmelridge.example,People & Payroll,Payroll,Payroll Specialist,Tel Aviv HQ,ID-1207,Employee,2018-01-05,,Active,CC-262
+ID-1217,E41217,Tomas Dahan,tomas.dahan@carmelridge.example,People & Payroll,Payroll,Payroll Specialist,Haifa,ID-1207,Employee,2016-06-04,,Active,CC-262
+ID-1218,E41218,Inbar Brenner,inbar.brenner@carmelridge.example,People & Payroll,Payroll,Payroll Specialist,Be'er Sheva,ID-1207,Employee,2020-07-12,,Active,CC-262
+ID-1219,E41219,Sivan Ronen,sivan.ronen@carmelridge.example,People & Payroll,Compensation,Compensation Manager,Tel Aviv HQ,ID-1005,Employee,2017-05-26,,Active,CC-195
+ID-1220,E41220,Owen Fleming,owen.fleming@carmelridge.example,People & Payroll,Compensation,Compensation Analyst (Contractor),Remote,ID-1219,Contractor,2018-07-16,,Active,CC-195
+ID-1221,E41221,Amit Grant,amit.grant@carmelridge.example,People & Payroll,Compensation,Compensation Analyst (Contractor),Remote,ID-1219,Contractor,2024-03-07,,On leave,CC-195
+ID-1222,E41222,Mia Eshel,mia.eshel@carmelridge.example,People & Payroll,Compensation,Compensation Analyst,Tel Aviv HQ,ID-1219,Employee,2025-07-16,,Active,CC-195
+ID-1223,E41223,Dana Sato,dana.sato@carmelridge.example,People & Payroll,Compensation,Compensation Analyst,Tel Aviv HQ,ID-1219,Employee,2015-10-31,,Active,CC-195
+ID-1224,E41224,Ava Iyer,ava.iyer@carmelridge.example,People & Payroll,Compensation,Compensation Analyst,Tel Aviv HQ,ID-1219,Employee,2020-02-18,,Active,CC-195
+ID-1225,E41225,Noa Rao,noa.rao@carmelridge.example,People & Payroll,Compensation,Compensation Analyst (Contractor),Tel Aviv HQ,ID-1219,Contractor,2024-11-26,,Active,CC-195
+ID-1226,E41226,Roni Brenner,roni.brenner@carmelridge.example,People & Payroll,Compensation,Compensation Analyst,Remote,ID-1219,Employee,2020-10-20,,Active,CC-195
+ID-1227,E41227,Ron Fleming,ron.fleming@carmelridge.example,Sales,Commercial Banking Sales,Commercial Banking Sales Manager,Tel Aviv HQ,ID-1006,Employee,2016-10-24,,Active,CC-177
+ID-1228,E41228,Lucas Katz,lucas.katz@carmelridge.example,Sales,Commercial Banking Sales,Commercial Banking Sales Team Lead,Remote,ID-1227,Employee,2025-11-06,,Active,CC-177
+ID-1229,E41229,Yuki Tanaka,yuki.tanaka@carmelridge.example,Sales,Commercial Banking Sales,Commercial Banking Sales Team Lead,Haifa,ID-1227,Employee,2023-02-09,,Active,CC-177
+ID-1230,E41230,Karim Cohen,karim.cohen@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Haifa,ID-1229,Employee,2015-07-18,,Active,CC-177
+ID-1231,E41231,Hugo Grant,hugo.grant@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Remote,ID-1228,Employee,2020-04-12,,Active,CC-177
+ID-1232,E41232,Avi Bennett,avi.bennett@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Remote,ID-1228,Employee,2020-12-11,,Active,CC-177
+ID-1233,E41233,Sarah Shamir,sarah.shamir@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Be'er Sheva,ID-1229,Employee,2015-06-17,,Active,CC-177
+ID-1234,E41234,Ido Ben-David,ido.bendavid@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1229,Employee,2019-12-21,,Active,CC-177
+ID-1235,E41235,Diego Rao,diego.rao@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1229,Employee,2018-12-09,,Active,CC-177
+ID-1236,E41236,Lucas Carmi,lucas.carmi@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1228,Employee,2026-08-26,,Active,CC-177
+ID-1237,E41237,Uri Bennett,uri.bennett@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1228,Employee,2025-01-09,,Active,CC-177
+ID-1238,E41238,Ines Rossi,ines.rossi@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1229,Employee,2021-01-01,,Active,CC-177
+ID-1239,E41239,Hila Silva,hila.silva@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Haifa,ID-1228,Employee,2017-04-20,,Active,CC-177
+ID-1240,E41240,Erez Biton,erez.biton@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1228,Employee,2018-10-10,,Active,CC-177
+ID-1241,E41241,Itai Kowalski,itai.kowalski@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1229,Employee,2018-03-21,,Active,CC-177
+ID-1242,E41242,Tamar Sasson,tamar.sasson@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Haifa,ID-1228,Employee,2026-03-15,,Active,CC-177
+ID-1243,E41243,Karim Brooks,karim.brooks@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Be'er Sheva,ID-1228,Employee,2018-09-30,,Active,CC-177
+ID-1244,E41244,Rami Novak,rami.novak@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Remote,ID-1228,Employee,2019-11-12,,Active,CC-177
+ID-1245,E41245,Efrat Ben-David,efrat.bendavid@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1228,Employee,2017-01-01,,Active,CC-177
+ID-1246,E41246,Keren Berg,keren.berg@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1229,Employee,2025-10-20,,Active,CC-177
+ID-1247,E41247,Hila Turner,hila.turner@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Haifa,ID-1228,Employee,2020-08-02,,Active,CC-177
+ID-1248,E41248,Yuki Avraham,yuki.avraham@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1229,Employee,2017-10-16,,Active,CC-177
+ID-1249,E41249,Talia Biton,talia.biton@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1229,Employee,2026-05-28,,Active,CC-177
+ID-1250,E41250,Chloe Bennett,chloe.bennett@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Be'er Sheva,ID-1229,Employee,2020-11-27,,Active,CC-177
+ID-1251,E41251,Grace Morgan,grace.morgan@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Remote,ID-1228,Employee,2022-08-12,,Active,CC-177
+ID-1252,E41252,Assaf Amar,assaf.amar@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager (Contractor),Tel Aviv HQ,ID-1229,Contractor,2018-05-10,,Active,CC-177
+ID-1253,E41253,Ava Marsh,ava.marsh@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Haifa,ID-1229,Employee,2022-10-06,,Active,CC-177
+ID-1254,E41254,Noa Sato,noa.sato@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Remote,ID-1228,Employee,2017-03-30,,Active,CC-177
+ID-1255,E41255,Ivan Carmi,ivan.carmi@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Haifa,ID-1229,Employee,2016-10-16,,Active,CC-177
+ID-1256,E41256,Leo Brenner,leo.brenner@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Haifa,ID-1229,Employee,2015-10-05,,Active,CC-177
+ID-1257,E41257,Michal Moreau,michal.moreau@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Remote,ID-1228,Employee,2021-11-04,,Active,CC-177
+ID-1258,E41258,Uri Petrov,uri.petrov@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1228,Employee,2025-10-14,,Active,CC-177
+ID-1259,E41259,Efrat Rossi,efrat.rossi@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1228,Employee,2017-03-28,,Active,CC-177
+ID-1260,E41260,Noah Tal,noah.tal@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1229,Employee,2018-12-16,,Active,CC-177
+ID-1261,E41261,Ariel Bennett,ariel.bennett@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1228,Employee,2016-07-20,,Active,CC-177
+ID-1262,E41262,Eitan Eshel,eitan.eshel@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1228,Employee,2025-03-16,,Active,CC-177
+ID-1263,E41263,Sofia Porter,sofia.porter@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Haifa,ID-1228,Employee,2015-09-17,,Active,CC-177
+ID-1264,E41264,Mia Segal,mia.segal@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1229,Employee,2023-01-15,,Active,CC-177
+ID-1265,E41265,Ananya Haddad,ananya.haddad@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1228,Employee,2023-08-27,,Active,CC-177
+ID-1266,E41266,Mateo Shapiro,mateo.shapiro@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Be'er Sheva,ID-1229,Employee,2016-11-11,,Active,CC-177
+ID-1267,E41267,David Hughes,david.hughes@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Be'er Sheva,ID-1229,Employee,2024-11-22,,Active,CC-177
+ID-1268,E41268,Talia Iyer,talia.iyer@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Be'er Sheva,ID-1229,Employee,2026-01-07,,Active,CC-177
+ID-1269,E41269,Tomer Fleming,tomer.fleming@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Be'er Sheva,ID-1229,Employee,2022-06-01,,Active,CC-177
+ID-1270,E41270,Yael Navon,yael.navon@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Be'er Sheva,ID-1228,Employee,2022-02-10,,Active,CC-177
+ID-1271,E41271,Michal Friedman,michal.friedman@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Haifa,ID-1228,Employee,2020-11-02,,Active,CC-177
+ID-1272,E41272,Ethan Golan,ethan.golan@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1228,Employee,2021-11-16,,Active,CC-177
+ID-1273,E41273,Noa Morgan,noa.morgan@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1228,Employee,2022-09-07,,Active,CC-177
+ID-1274,E41274,Ariel Oren,ariel.oren@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Be'er Sheva,ID-1229,Employee,2026-08-17,,Active,CC-177
+ID-1275,E41275,Priya Harel,priya.harel@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1229,Employee,2022-11-13,,Active,CC-177
+ID-1276,E41276,Noah Adler,noah.adler@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1228,Employee,2026-07-24,,Active,CC-177
+ID-1277,E41277,Ananya Iyer,ananya.iyer@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Haifa,ID-1229,Employee,2016-04-05,,Active,CC-177
+ID-1278,E41278,Ava Ellis,ava.ellis@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Remote,ID-1229,Employee,2020-03-08,,Active,CC-177
+ID-1279,E41279,Grace Biton,grace.biton@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Haifa,ID-1229,Employee,2023-11-19,,Active,CC-177
+ID-1280,E41280,Leo Navon,leo.navon@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1229,Employee,2020-05-23,,Active,CC-177
+ID-1281,E41281,Talia Brenner,talia.brenner@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager (Contractor),Tel Aviv HQ,ID-1228,Contractor,2022-03-22,,Active,CC-177
+ID-1282,E41282,Ariel Rosen,ariel.rosen@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Haifa,ID-1229,Employee,2019-06-11,,Active,CC-177
+ID-1283,E41283,David Oren,david.oren@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Be'er Sheva,ID-1228,Employee,2023-01-10,,Active,CC-177
+ID-1284,E41284,Sofia Quinn,sofia.quinn@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager (Contractor),Tel Aviv HQ,ID-1229,Contractor,2021-01-04,,Active,CC-177
+ID-1285,E41285,Erez Golan,erez.golan@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1229,Employee,2024-02-11,,Active,CC-177
+ID-1286,E41286,Amit Levi,amit.levi@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager (Contractor),Be'er Sheva,ID-1228,Contractor,2016-07-28,,Active,CC-177
+ID-1287,E41287,Rachel Brooks,rachel.brooks@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1229,Employee,2020-06-23,,Active,CC-177
+ID-1288,E41288,Owen Segal,owen.segal@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1228,Employee,2015-08-03,,Active,CC-177
+ID-1289,E41289,Yuki Harel,yuki.harel@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1228,Employee,2023-08-26,,Active,CC-177
+ID-1290,E41290,Itai Novak,itai.novak@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1229,Employee,2023-12-12,,Active,CC-177
+ID-1291,E41291,Elena Lavi,elena.lavi@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Be'er Sheva,ID-1228,Employee,2017-08-19,,Active,CC-177
+ID-1292,E41292,Noa Barak,noa.barak@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Haifa,ID-1229,Employee,2020-12-12,,Active,CC-177
+ID-1293,E41293,Dana Reed,dana.reed@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Be'er Sheva,ID-1228,Employee,2021-12-06,,Active,CC-177
+ID-1294,E41294,Amira Segal,amira.segal@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Be'er Sheva,ID-1229,Employee,2020-11-17,,Active,CC-177
+ID-1295,E41295,Rami Berg,rami.berg@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Tel Aviv HQ,ID-1228,Employee,2019-09-04,,Active,CC-177
+ID-1296,E41296,Chloe Sutton,chloe.sutton@carmelridge.example,Sales,Commercial Banking Sales,Relationship Manager,Haifa,ID-1229,Employee,2023-08-18,,Active,CC-177
+ID-1297,E41297,Mei Harel,mei.harel@carmelridge.example,Sales,Client Onboarding,Client Onboarding Manager,Haifa,ID-1006,Employee,2020-03-12,,Active,CC-961
+ID-1298,E41298,Layla Fleming,layla.fleming@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Haifa,ID-1297,Employee,2015-10-15,,Active,CC-961
+ID-1299,E41299,Olivia Shapiro,olivia.shapiro@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Tel Aviv HQ,ID-1297,Employee,2021-12-07,,Active,CC-961
+ID-1300,E41300,Priya Tanaka,priya.tanaka@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Tel Aviv HQ,ID-1297,Employee,2017-07-16,,Active,CC-961
+ID-1301,E41301,Noah Costa,noah.costa@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Tel Aviv HQ,ID-1297,Employee,2016-01-18,,Active,CC-961
+ID-1302,E41302,Ivan Kowalski,ivan.kowalski@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Tel Aviv HQ,ID-1297,Employee,2025-07-01,,Active,CC-961
+ID-1303,E41303,Owen Reed,owen.reed@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Tel Aviv HQ,ID-1297,Employee,2018-02-23,2026-10-16,Terminated,CC-961
+ID-1304,E41304,Samuel Hayes,samuel.hayes@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Remote,ID-1297,Employee,2024-05-19,,Active,CC-961
+ID-1305,E41305,Ananya Shamir,ananya.shamir@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Tel Aviv HQ,ID-1297,Employee,2025-01-07,,Active,CC-961
+ID-1306,E41306,Hila Iyer,hila.iyer@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Haifa,ID-1297,Employee,2025-02-05,,Active,CC-961
+ID-1307,E41307,Gal Morgan,gal.morgan@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Remote,ID-1297,Employee,2022-07-24,,Active,CC-961
+ID-1308,E41308,Ariel Hadad,ariel.hadad@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Be'er Sheva,ID-1297,Employee,2026-01-22,,Active,CC-961
+ID-1309,E41309,Ben Ben-David,ben.bendavid@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Tel Aviv HQ,ID-1297,Employee,2020-11-05,,Active,CC-961
+ID-1310,E41310,Talia Novak,talia.novak@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Tel Aviv HQ,ID-1297,Employee,2017-12-10,,Active,CC-961
+ID-1311,E41311,Owen Tal,owen.tal@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Be'er Sheva,ID-1297,Employee,2015-12-31,,Active,CC-961
+ID-1312,E41312,Yoav Oren,yoav.oren@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Tel Aviv HQ,ID-1297,Employee,2021-02-08,,Active,CC-961
+ID-1313,E41313,Leah Haddad,leah.haddad@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Be'er Sheva,ID-1297,Employee,2022-07-27,,Active,CC-961
+ID-1314,E41314,Sarah Segal,sarah.segal@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Tel Aviv HQ,ID-1297,Employee,2015-08-02,,Active,CC-961
+ID-1315,E41315,Sivan Shapiro,sivan.shapiro@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Tel Aviv HQ,ID-1297,Employee,2020-07-14,,Active,CC-961
+ID-1316,E41316,Neta Brooks,neta.brooks@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Remote,ID-1297,Employee,2020-05-16,,Active,CC-961
+ID-1317,E41317,Ivan Moreau,ivan.moreau@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist (Contractor),Tel Aviv HQ,ID-1297,Contractor,2021-02-22,,Active,CC-961
+ID-1318,E41318,Leah Marsh,leah.marsh@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist (Contractor),Haifa,ID-1297,Contractor,2017-02-11,,Active,CC-961
+ID-1319,E41319,Keren Sutton,keren.sutton@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Tel Aviv HQ,ID-1297,Employee,2015-07-10,,Active,CC-961
+ID-1320,E41320,Assaf Katz,assaf.katz@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Tel Aviv HQ,ID-1297,Employee,2024-06-07,,Active,CC-961
+ID-1321,E41321,Yonatan Turner,yonatan.turner@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Remote,ID-1297,Employee,2018-04-22,,Active,CC-961
+ID-1322,E41322,Marco Morgan,marco.morgan@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Haifa,ID-1297,Employee,2023-02-21,2026-10-11,Terminated,CC-961
+ID-1323,E41323,Rami Kowalski,rami.kowalski@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Haifa,ID-1297,Employee,2017-08-05,,Active,CC-961
+ID-1324,E41324,Neta Rossi,neta.rossi@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Haifa,ID-1297,Employee,2022-12-28,,Active,CC-961
+ID-1325,E41325,Noa Shapiro,noa.shapiro@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Tel Aviv HQ,ID-1297,Employee,2024-01-17,,Active,CC-961
+ID-1326,E41326,Lior Hadad,lior.hadad@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Tel Aviv HQ,ID-1297,Employee,2018-08-06,,Active,CC-961
+ID-1327,E41327,Hila Bennett,hila.bennett@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Tel Aviv HQ,ID-1297,Employee,2026-09-18,,Active,CC-961
+ID-1328,E41328,Chloe Tal,chloe.tal@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Tel Aviv HQ,ID-1297,Employee,2015-07-10,,Active,CC-961
+ID-1329,E41329,Omar Iyer,omar.iyer@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist (Contractor),Be'er Sheva,ID-1297,Contractor,2018-07-10,,Active,CC-961
+ID-1330,E41330,Olivia Dahan,olivia.dahan@carmelridge.example,Sales,Client Onboarding,Onboarding Specialist,Tel Aviv HQ,ID-1297,Employee,2021-08-09,,Active,CC-961
+ID-1331,E41331,Elad Kowalski,elad.kowalski@carmelridge.example,Customer Service,Contact Center,Contact Center Manager,Be'er Sheva,ID-1007,Employee,2017-02-06,,Active,CC-465
+ID-1332,E41332,Talia Kaplan,talia.kaplan@carmelridge.example,Customer Service,Contact Center,Contact Center Team Lead,Tel Aviv HQ,ID-1331,Employee,2024-06-03,,Active,CC-465
+ID-1333,E41333,Elena Ben-David,elena.bendavid@carmelridge.example,Customer Service,Contact Center,Contact Center Team Lead,Tel Aviv HQ,ID-1331,Employee,2025-02-16,,Active,CC-465
+ID-1334,E41334,Gal Rossi,gal.rossi@carmelridge.example,Customer Service,Contact Center,Contact Center Team Lead,Be'er Sheva,ID-1331,Employee,2025-09-10,,Active,CC-465
+ID-1335,E41335,Sivan Malka,sivan.malka@carmelridge.example,Customer Service,Contact Center,Contact Center Team Lead,Remote,ID-1331,Employee,2017-07-17,,Active,CC-465
+ID-1336,E41336,Ido Porter,ido.porter@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Remote,ID-1333,Employee,2023-02-10,,Active,CC-465
+ID-1337,E41337,Roni Biton,roni.biton@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Remote,ID-1334,Employee,2020-09-18,,On leave,CC-465
+ID-1338,E41338,Ben Nasser,ben.nasser@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Haifa,ID-1333,Employee,2016-07-19,,Active,CC-465
+ID-1339,E41339,Elad Brooks,elad.brooks@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Remote,ID-1333,Employee,2024-05-24,,Active,CC-465
+ID-1340,E41340,Guy Navon,guy.navon@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Haifa,ID-1332,Employee,2020-02-26,,Active,CC-465
+ID-1341,E41341,Gal Fleming,gal.fleming@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Haifa,ID-1334,Employee,2022-03-14,,Active,CC-465
+ID-1342,E41342,Rami Costa,rami.costa@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1335,Employee,2021-08-24,2026-10-19,Terminated,CC-465
+ID-1343,E41343,Sivan Haddad,sivan.haddad@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1334,Employee,2026-05-01,,Active,CC-465
+ID-1344,E41344,Amira Ellis,amira.ellis@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Be'er Sheva,ID-1332,Employee,2024-06-10,2026-08-15,Terminated,CC-465
+ID-1345,E41345,Tomas Moreau,tomas.moreau@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Be'er Sheva,ID-1332,Employee,2016-11-13,,Active,CC-465
+ID-1346,E41346,Mia Iyer,mia.iyer@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Haifa,ID-1332,Employee,2022-12-03,,Active,CC-465
+ID-1347,E41347,Nadav Ohana,nadav.ohana@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Be'er Sheva,ID-1332,Employee,2022-09-26,,Active,CC-465
+ID-1348,E41348,Samuel Carmi,samuel.carmi@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1335,Employee,2022-12-13,,Active,CC-465
+ID-1349,E41349,Elad Marsh,elad.marsh@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Haifa,ID-1335,Employee,2024-09-04,,Active,CC-465
+ID-1350,E41350,Emma Lindqvist,emma.lindqvist@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1335,Employee,2019-06-09,,Active,CC-465
+ID-1351,E41351,Samuel Brooks,samuel.brooks@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1334,Employee,2025-04-28,,Active,CC-465
+ID-1352,E41352,Keren Brenner,keren.brenner@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Haifa,ID-1335,Employee,2016-03-02,,Active,CC-465
+ID-1353,E41353,David Ben-David,david.bendavid@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Be'er Sheva,ID-1333,Employee,2015-09-22,,Active,CC-465
+ID-1354,E41354,Mateo Malka,mateo.malka@carmelridge.example,Customer Service,Contact Center,Contact Center Agent (Contractor),Tel Aviv HQ,ID-1333,Contractor,2025-03-12,,Active,CC-465
+ID-1355,E41355,Noa Friedman,noa.friedman@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1332,Employee,2015-06-18,,Active,CC-465
+ID-1356,E41356,Liam Walsh,liam.walsh@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1335,Employee,2017-11-05,,Active,CC-465
+ID-1357,E41357,Matan Eshel,matan.eshel@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1334,Employee,2015-11-08,,Active,CC-465
+ID-1358,E41358,Ava Rao,ava.rao@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1333,Employee,2018-02-22,,Active,CC-465
+ID-1359,E41359,Adi Tanaka,adi.tanaka@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Be'er Sheva,ID-1333,Employee,2020-12-02,,Active,CC-465
+ID-1360,E41360,Ananya Grant,ananya.grant@carmelridge.example,Customer Service,Contact Center,Contact Center Agent (Contractor),Tel Aviv HQ,ID-1335,Contractor,2019-10-16,,Active,CC-465
+ID-1361,E41361,Zoe Iyer,zoe.iyer@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1334,Employee,2026-05-04,,Active,CC-465
+ID-1362,E41362,Sivan Harel,sivan.harel@carmelridge.example,Customer Service,Contact Center,Contact Center Agent (Contractor),Be'er Sheva,ID-1332,Contractor,2016-05-14,,Active,CC-465
+ID-1363,E41363,Ariel Kowalski,ariel.kowalski@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Haifa,ID-1334,Employee,2020-10-16,,Active,CC-465
+ID-1364,E41364,Ben Lindqvist,ben.lindqvist@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1335,Employee,2023-01-24,,Active,CC-465
+ID-1365,E41365,Rachel Oren,rachel.oren@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1333,Employee,2023-08-20,,Active,CC-465
+ID-1366,E41366,Ido Hadad,ido.hadad@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Haifa,ID-1334,Employee,2017-03-11,,Active,CC-465
+ID-1367,E41367,Layla Ellis,layla.ellis@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1332,Employee,2026-09-16,,Active,CC-465
+ID-1368,E41368,Layla Ronen,layla.ronen@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1332,Employee,2019-06-30,,Active,CC-465
+ID-1369,E41369,Tomas Tal,tomas.tal@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Be'er Sheva,ID-1334,Employee,2019-09-25,,Active,CC-465
+ID-1370,E41370,Mei Lavi,mei.lavi@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1335,Employee,2019-02-28,,Active,CC-465
+ID-1371,E41371,Ethan Peretz,ethan.peretz@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Be'er Sheva,ID-1335,Employee,2024-12-28,,Active,CC-465
+ID-1372,E41372,Layla Hadad,layla.hadad@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Be'er Sheva,ID-1332,Employee,2025-03-26,,Active,CC-465
+ID-1373,E41373,Tamar Shapiro,tamar.shapiro@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1333,Employee,2022-11-27,2026-11-21,Terminated,CC-465
+ID-1374,E41374,Ron Moreau,ron.moreau@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Haifa,ID-1333,Employee,2021-01-16,,Active,CC-465
+ID-1375,E41375,Elad Costa,elad.costa@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1332,Employee,2025-02-27,,Active,CC-465
+ID-1376,E41376,Neta Golan,neta.golan@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1335,Employee,2021-06-29,,Active,CC-465
+ID-1377,E41377,Assaf Novak,assaf.novak@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Remote,ID-1333,Employee,2016-09-22,,Active,CC-465
+ID-1378,E41378,Mia Silva,mia.silva@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Remote,ID-1335,Employee,2015-09-09,,Active,CC-465
+ID-1379,E41379,Hugo Bennett,hugo.bennett@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Be'er Sheva,ID-1332,Employee,2020-04-02,,Active,CC-465
+ID-1380,E41380,Michal Hughes,michal.hughes@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1332,Employee,2019-02-19,2026-10-08,Terminated,CC-465
+ID-1381,E41381,Nadav Peretz,nadav.peretz@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1334,Employee,2020-02-28,,Active,CC-465
+ID-1382,E41382,Priya Brooks,priya.brooks@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Haifa,ID-1332,Employee,2025-07-02,,Active,CC-465
+ID-1383,E41383,Guy Oren,guy.oren@carmelridge.example,Customer Service,Contact Center,Contact Center Agent (Contractor),Tel Aviv HQ,ID-1333,Contractor,2019-07-01,,Active,CC-465
+ID-1384,E41384,Daniel Quinn,daniel.quinn@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Remote,ID-1332,Employee,2023-04-12,,Active,CC-465
+ID-1385,E41385,Gal Kaplan,gal.kaplan@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1333,Employee,2023-10-27,,Active,CC-465
+ID-1386,E41386,Yael Carmi,yael.carmi@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Haifa,ID-1334,Employee,2025-11-05,,Active,CC-465
+ID-1387,E41387,Yael Iyer,yael.iyer@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Be'er Sheva,ID-1334,Employee,2026-01-16,,Active,CC-465
+ID-1388,E41388,Emma Levi,emma.levi@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1334,Employee,2022-03-16,,Active,CC-465
+ID-1389,E41389,Amit Golan,amit.golan@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1334,Employee,2026-05-12,2026-10-16,Terminated,CC-465
+ID-1390,E41390,Noah Shapiro,noah.shapiro@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Be'er Sheva,ID-1332,Employee,2021-07-29,,Active,CC-465
+ID-1391,E41391,Elena Oren,elena.oren@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Remote,ID-1334,Employee,2026-09-13,,Active,CC-465
+ID-1392,E41392,Noa Weiss,noa.weiss@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1333,Employee,2022-07-13,,Active,CC-465
+ID-1393,E41393,Roni Grant,roni.grant@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Haifa,ID-1334,Employee,2017-01-14,,Active,CC-465
+ID-1394,E41394,Tamar Haddad,tamar.haddad@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Be'er Sheva,ID-1334,Employee,2017-10-13,,Active,CC-465
+ID-1395,E41395,Grace Dahan,grace.dahan@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1335,Employee,2021-08-05,,Active,CC-465
+ID-1396,E41396,Sarah Silva,sarah.silva@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1333,Employee,2021-02-04,,Active,CC-465
+ID-1397,E41397,Amira Novak,amira.novak@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1332,Employee,2023-05-13,,Active,CC-465
+ID-1398,E41398,Jacob Brenner,jacob.brenner@carmelridge.example,Customer Service,Contact Center,Contact Center Agent (Contractor),Tel Aviv HQ,ID-1332,Contractor,2021-03-28,,Active,CC-465
+ID-1399,E41399,David Rosen,david.rosen@carmelridge.example,Customer Service,Contact Center,Contact Center Agent (Contractor),Be'er Sheva,ID-1332,Contractor,2020-10-15,,Active,CC-465
+ID-1400,E41400,Pavel Petrov,pavel.petrov@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1334,Employee,2021-08-01,,Active,CC-465
+ID-1401,E41401,Leo Bennett,leo.bennett@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1333,Employee,2018-10-08,,Active,CC-465
+ID-1402,E41402,Avi Mizrahi,avi.mizrahi@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1335,Employee,2019-09-28,,Active,CC-465
+ID-1403,E41403,Daniel Biton,daniel.biton@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Remote,ID-1334,Employee,2024-01-19,,Active,CC-465
+ID-1404,E41404,Adam Berg,adam.berg@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1333,Employee,2020-06-04,,Active,CC-465
+ID-1405,E41405,Tomas Kaplan,tomas.kaplan@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1333,Employee,2025-07-05,,Active,CC-465
+ID-1406,E41406,Hila Sato,hila.sato@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Haifa,ID-1333,Employee,2019-09-10,,Active,CC-465
+ID-1407,E41407,Diego Malka,diego.malka@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Haifa,ID-1333,Employee,2018-01-06,,Active,CC-465
+ID-1408,E41408,Zoe Oren,zoe.oren@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1334,Employee,2022-01-30,,Active,CC-465
+ID-1409,E41409,Lucas Petrov,lucas.petrov@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Haifa,ID-1333,Employee,2026-03-18,,Active,CC-465
+ID-1410,E41410,Yoav Marsh,yoav.marsh@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1335,Employee,2017-07-15,,Active,CC-465
+ID-1411,E41411,Dana Lavi,dana.lavi@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Remote,ID-1333,Employee,2019-06-21,,Active,CC-465
+ID-1412,E41412,Karim Ben-David,karim.bendavid@carmelridge.example,Customer Service,Contact Center,Contact Center Agent (Contractor),Tel Aviv HQ,ID-1334,Contractor,2019-09-27,,Active,CC-465
+ID-1413,E41413,Inbar Moreau,inbar.moreau@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Haifa,ID-1332,Employee,2022-03-19,,Active,CC-465
+ID-1414,E41414,Jacob Reed,jacob.reed@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1333,Employee,2018-09-01,,Active,CC-465
+ID-1415,E41415,Michal Costa,michal.costa@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Remote,ID-1333,Employee,2020-08-04,,Active,CC-465
+ID-1416,E41416,Pavel Rosen,pavel.rosen@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1335,Employee,2023-12-25,,Active,CC-465
+ID-1417,E41417,Ananya Golan,ananya.golan@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Haifa,ID-1335,Employee,2017-02-24,,Active,CC-465
+ID-1418,E41418,Layla Rao,layla.rao@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Remote,ID-1335,Employee,2018-10-13,,Active,CC-465
+ID-1419,E41419,Leah Iyer,leah.iyer@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1332,Employee,2021-03-16,,Active,CC-465
+ID-1420,E41420,Matan Brenner,matan.brenner@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Be'er Sheva,ID-1333,Employee,2022-01-17,,Active,CC-465
+ID-1421,E41421,Yonatan Peretz,yonatan.peretz@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Haifa,ID-1334,Employee,2026-10-12,,Active,CC-465
+ID-1422,E41422,Ava Friedman,ava.friedman@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Remote,ID-1335,Employee,2025-06-03,,Active,CC-465
+ID-1423,E41423,Pavel Iyer,pavel.iyer@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Be'er Sheva,ID-1332,Employee,2016-12-18,,Active,CC-465
+ID-1424,E41424,Mei Levi,mei.levi@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Remote,ID-1332,Employee,2015-12-11,,Active,CC-465
+ID-1425,E41425,Tomer Peretz,tomer.peretz@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Remote,ID-1334,Employee,2019-11-25,,Active,CC-465
+ID-1426,E41426,Owen Golan,owen.golan@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Remote,ID-1335,Employee,2020-12-01,,Active,CC-465
+ID-1427,E41427,Amit Mizrahi,amit.mizrahi@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1335,Employee,2019-09-07,,Active,CC-465
+ID-1428,E41428,Grace Turner,grace.turner@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Haifa,ID-1332,Employee,2018-09-24,,Active,CC-465
+ID-1429,E41429,Rachel Rosen,rachel.rosen@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1333,Employee,2022-12-23,,Active,CC-465
+ID-1430,E41430,Ariel Rossi,ariel.rossi@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1335,Employee,2026-08-31,,Active,CC-465
+ID-1431,E41431,Samuel Ronen,samuel.ronen@carmelridge.example,Customer Service,Contact Center,Contact Center Agent (Contractor),Haifa,ID-1335,Contractor,2026-06-16,,Active,CC-465
+ID-1432,E41432,Mei Brooks,mei.brooks@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1334,Employee,2021-08-01,,Active,CC-465
+ID-1433,E41433,Amira Adler,amira.adler@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Be'er Sheva,ID-1332,Employee,2025-05-05,,Active,CC-465
+ID-1434,E41434,Gal Sutton,gal.sutton@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1332,Employee,2018-03-04,,Active,CC-465
+ID-1435,E41435,Inbar Adler,inbar.adler@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Remote,ID-1334,Employee,2025-07-16,,Active,CC-465
+ID-1436,E41436,Amira Shapiro,amira.shapiro@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1333,Employee,2019-11-10,,Active,CC-465
+ID-1437,E41437,Hannah Harel,hannah.harel@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Remote,ID-1335,Employee,2019-01-20,,Active,CC-465
+ID-1438,E41438,Sarah Weiss,sarah.weiss@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1334,Employee,2018-09-10,,Active,CC-465
+ID-1439,E41439,Daniel Oren,daniel.oren@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Be'er Sheva,ID-1334,Employee,2020-10-19,2026-10-10,Terminated,CC-465
+ID-1440,E41440,Nadav Silva,nadav.silva@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1335,Employee,2018-03-10,,Active,CC-465
+ID-1441,E41441,Grace Walsh,grace.walsh@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1333,Employee,2016-07-26,,Active,CC-465
+ID-1442,E41442,Keren Shamir,keren.shamir@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1335,Employee,2026-02-18,,Active,CC-465
+ID-1443,E41443,Olivia Golan,olivia.golan@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1334,Employee,2015-06-19,,Active,CC-465
+ID-1444,E41444,Sivan Hughes,sivan.hughes@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Remote,ID-1334,Employee,2022-04-17,,Active,CC-465
+ID-1445,E41445,Michal Kowalski,michal.kowalski@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Be'er Sheva,ID-1334,Employee,2019-11-18,2026-08-23,Terminated,CC-465
+ID-1446,E41446,Keren Quinn,keren.quinn@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1332,Employee,2020-02-13,2026-11-09,Terminated,CC-465
+ID-1447,E41447,Lior Reed,lior.reed@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Haifa,ID-1333,Employee,2019-07-27,,Active,CC-465
+ID-1448,E41448,Sofia Malka,sofia.malka@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Haifa,ID-1333,Employee,2023-08-19,2026-08-05,Terminated,CC-465
+ID-1449,E41449,Dana Grant,dana.grant@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1332,Employee,2017-10-16,,Active,CC-465
+ID-1450,E41450,Shira Ohana,shira.ohana@carmelridge.example,Customer Service,Contact Center,Contact Center Agent,Tel Aviv HQ,ID-1333,Employee,2023-02-26,,Active,CC-465
+ID-1451,E41451,Neta Carmi,neta.carmi@carmelridge.example,Customer Service,Client Servicing,Client Servicing Manager,Be'er Sheva,ID-1007,Employee,2023-09-17,,Active,CC-331
+ID-1452,E41452,Emma Sato,emma.sato@carmelridge.example,Customer Service,Client Servicing,Client Servicing Team Lead,Haifa,ID-1451,Employee,2026-01-06,,Active,CC-331
+ID-1453,E41453,Rachel Lindqvist,rachel.lindqvist@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Be'er Sheva,ID-1452,Employee,2019-03-04,,Active,CC-331
+ID-1454,E41454,Dana Friedman,dana.friedman@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Remote,ID-1452,Employee,2018-05-10,,Active,CC-331
+ID-1455,E41455,Michal Sutton,michal.sutton@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Haifa,ID-1452,Employee,2018-03-02,,Active,CC-331
+ID-1456,E41456,Rachel Kaplan,rachel.kaplan@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Tel Aviv HQ,ID-1452,Employee,2026-07-12,,Active,CC-331
+ID-1457,E41457,Neta Rosen,neta.rosen@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Be'er Sheva,ID-1452,Employee,2017-11-08,,Active,CC-331
+ID-1458,E41458,Efrat Amar,efrat.amar@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Be'er Sheva,ID-1452,Employee,2017-08-04,,Active,CC-331
+ID-1459,E41459,Grace Brooks,grace.brooks@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Tel Aviv HQ,ID-1452,Employee,2019-09-03,,Active,CC-331
+ID-1460,E41460,Hannah Walsh,hannah.walsh@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Haifa,ID-1452,Employee,2018-12-09,,Active,CC-331
+ID-1461,E41461,Elad Sutton,elad.sutton@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Haifa,ID-1452,Employee,2016-07-22,,Active,CC-331
+ID-1462,E41462,Hannah Dahan,hannah.dahan@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Tel Aviv HQ,ID-1452,Employee,2022-11-27,,Active,CC-331
+ID-1463,E41463,Gal Weiss,gal.weiss@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer (Contractor),Tel Aviv HQ,ID-1452,Contractor,2018-12-14,,Active,CC-331
+ID-1464,E41464,Avi Oren,avi.oren@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Haifa,ID-1452,Employee,2016-05-24,,Active,CC-331
+ID-1465,E41465,Shira Peretz,shira.peretz@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Remote,ID-1452,Employee,2016-04-19,,Active,CC-331
+ID-1466,E41466,Mateo Lindqvist,mateo.lindqvist@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Haifa,ID-1452,Employee,2018-07-27,,Active,CC-331
+ID-1467,E41467,Yael Foster,yael.foster@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Tel Aviv HQ,ID-1452,Employee,2016-08-04,,Active,CC-331
+ID-1468,E41468,Uri Turner,uri.turner@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Tel Aviv HQ,ID-1452,Employee,2019-02-03,,Active,CC-331
+ID-1469,E41469,Emma Bennett,emma.bennett@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Tel Aviv HQ,ID-1452,Employee,2021-12-08,,Active,CC-331
+ID-1470,E41470,Karim Ronen,karim.ronen@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer (Contractor),Haifa,ID-1452,Contractor,2026-07-23,2026-10-25,Terminated,CC-331
+ID-1471,E41471,Omar Tanaka,omar.tanaka@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Be'er Sheva,ID-1452,Employee,2025-07-14,,Active,CC-331
+ID-1472,E41472,Mia Navon,mia.navon@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Remote,ID-1452,Employee,2025-11-25,,Active,CC-331
+ID-1473,E41473,Hila Stern,hila.stern@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer (Contractor),Tel Aviv HQ,ID-1452,Contractor,2015-07-06,,Active,CC-331
+ID-1474,E41474,Efrat Segal,efrat.segal@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Tel Aviv HQ,ID-1452,Employee,2024-10-11,,Active,CC-331
+ID-1475,E41475,Sivan Peretz,sivan.peretz@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Tel Aviv HQ,ID-1452,Employee,2023-07-25,,Active,CC-331
+ID-1476,E41476,Zoe Brooks,zoe.brooks@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Tel Aviv HQ,ID-1452,Employee,2025-06-25,,Active,CC-331
+ID-1477,E41477,Yael Costa,yael.costa@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Be'er Sheva,ID-1452,Employee,2026-07-16,,Active,CC-331
+ID-1478,E41478,Zoe Moreau,zoe.moreau@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Be'er Sheva,ID-1452,Employee,2024-04-14,,Active,CC-331
+ID-1479,E41479,Elad Moreau,elad.moreau@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Tel Aviv HQ,ID-1452,Employee,2024-01-23,,Active,CC-331
+ID-1480,E41480,Emma Rossi,emma.rossi@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer (Contractor),Tel Aviv HQ,ID-1452,Contractor,2016-01-18,,Active,CC-331
+ID-1481,E41481,Leah Walsh,leah.walsh@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Haifa,ID-1452,Employee,2019-05-17,,Active,CC-331
+ID-1482,E41482,Marco Ohana,marco.ohana@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer (Contractor),Be'er Sheva,ID-1452,Contractor,2023-10-10,,Active,CC-331
+ID-1483,E41483,Itai Segal,itai.segal@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Remote,ID-1452,Employee,2019-08-07,,Active,CC-331
+ID-1484,E41484,Emma Sutton,emma.sutton@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Haifa,ID-1452,Employee,2026-08-27,,Active,CC-331
+ID-1485,E41485,Yael Amar,yael.amar@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Be'er Sheva,ID-1452,Employee,2017-07-13,,Active,CC-331
+ID-1486,E41486,Grace Hadad,grace.hadad@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Remote,ID-1452,Employee,2020-09-30,,Active,CC-331
+ID-1487,E41487,Rachel Petrov,rachel.petrov@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Remote,ID-1452,Employee,2016-03-02,,Active,CC-331
+ID-1488,E41488,Noa Moreau,noa.moreau@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer (Contractor),Be'er Sheva,ID-1452,Contractor,2020-12-03,,Active,CC-331
+ID-1489,E41489,Ariel Marsh,ariel.marsh@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Haifa,ID-1452,Employee,2019-01-12,,Active,CC-331
+ID-1490,E41490,Yuki Ben-David,yuki.bendavid@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Remote,ID-1452,Employee,2018-08-04,,Active,CC-331
+ID-1491,E41491,Nadav Berg,nadav.berg@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Be'er Sheva,ID-1452,Employee,2024-04-12,,Active,CC-331
+ID-1492,E41492,Emma Shamir,emma.shamir@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Tel Aviv HQ,ID-1452,Employee,2017-05-07,,Active,CC-331
+ID-1493,E41493,Adi Fleming,adi.fleming@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer (Contractor),Tel Aviv HQ,ID-1452,Contractor,2025-01-08,,Active,CC-331
+ID-1494,E41494,Ron Weiss,ron.weiss@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Remote,ID-1452,Employee,2019-07-30,,Active,CC-331
+ID-1495,E41495,Jacob Carmi,jacob.carmi@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Be'er Sheva,ID-1452,Employee,2018-07-13,,Active,CC-331
+ID-1496,E41496,Omer Peretz,omer.peretz@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Remote,ID-1452,Employee,2017-02-28,,Active,CC-331
+ID-1497,E41497,Leo Hayes,leo.hayes@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Haifa,ID-1452,Employee,2015-12-19,,Active,CC-331
+ID-1498,E41498,Matan Carmi,matan.carmi@carmelridge.example,Customer Service,Client Servicing,Client Servicing Officer,Be'er Sheva,ID-1452,Employee,2025-05-03,2026-07-15,Terminated,CC-331
+ID-1499,E41499,Tamar Stern,tamar.stern@carmelridge.example,Technology,Infrastructure,Infrastructure Manager,Tel Aviv HQ,ID-1008,Employee,2019-05-18,,Active,CC-378
+ID-1500,E41500,Ivan Rossi,ivan.rossi@carmelridge.example,Technology,Infrastructure,Systems Engineer (Contractor),Tel Aviv HQ,ID-1499,Contractor,2026-01-29,,Active,CC-378
+ID-1501,E41501,Ido Dahan,ido.dahan@carmelridge.example,Technology,Infrastructure,Systems Engineer,Remote,ID-1499,Employee,2018-06-26,,Active,CC-378
+ID-1502,E41502,Diego Ben-David,diego.bendavid@carmelridge.example,Technology,Infrastructure,Systems Engineer,Remote,ID-1499,Employee,2024-04-03,,Active,CC-378
+ID-1503,E41503,Amit Rosen,amit.rosen@carmelridge.example,Technology,Infrastructure,Systems Engineer,Haifa,ID-1499,Employee,2017-11-30,,Active,CC-378
+ID-1504,E41504,Grace Harel,grace.harel@carmelridge.example,Technology,Infrastructure,Systems Engineer,Haifa,ID-1499,Employee,2022-09-01,,Active,CC-378
+ID-1505,E41505,Talia Lindqvist,talia.lindqvist@carmelridge.example,Technology,Infrastructure,Systems Engineer,Tel Aviv HQ,ID-1499,Employee,2022-05-10,,Active,CC-378
+ID-1506,E41506,Mei Fleming,mei.fleming@carmelridge.example,Technology,Infrastructure,Systems Engineer,Haifa,ID-1499,Employee,2019-09-01,,Active,CC-378
+ID-1507,E41507,Emma Mizrahi,emma.mizrahi@carmelridge.example,Technology,Infrastructure,Systems Engineer,Haifa,ID-1499,Employee,2023-10-14,2026-11-16,Terminated,CC-378
+ID-1508,E41508,Mei Reed,mei.reed@carmelridge.example,Technology,Infrastructure,Systems Engineer,Tel Aviv HQ,ID-1499,Employee,2017-04-23,,Active,CC-378
+ID-1509,E41509,Sarah Tal,sarah.tal@carmelridge.example,Technology,Infrastructure,Systems Engineer,Remote,ID-1499,Employee,2026-02-12,,Active,CC-378
+ID-1510,E41510,Ivan Golan,ivan.golan@carmelridge.example,Technology,Infrastructure,Systems Engineer,Remote,ID-1499,Employee,2017-11-28,,Active,CC-378
+ID-1511,E41511,Itai Barak,itai.barak@carmelridge.example,Technology,Infrastructure,Systems Engineer,Tel Aviv HQ,ID-1499,Employee,2023-10-10,,Active,CC-378
+ID-1512,E41512,Itai Golan,itai.golan@carmelridge.example,Technology,Infrastructure,Systems Engineer,Haifa,ID-1499,Employee,2018-05-30,,Active,CC-378
+ID-1513,E41513,Owen Petrov,owen.petrov@carmelridge.example,Technology,Infrastructure,Systems Engineer,Tel Aviv HQ,ID-1499,Employee,2019-02-25,,Active,CC-378
+ID-1514,E41514,Amit Segal,amit.segal@carmelridge.example,Technology,Infrastructure,Systems Engineer,Tel Aviv HQ,ID-1499,Employee,2016-08-10,,Active,CC-378
+ID-1515,E41515,Nadia Dahan,nadia.dahan@carmelridge.example,Technology,Infrastructure,Systems Engineer,Be'er Sheva,ID-1499,Employee,2023-05-16,,Active,CC-378
+ID-1516,E41516,Priya Rao,priya.rao@carmelridge.example,Technology,Infrastructure,Systems Engineer (Contractor),Tel Aviv HQ,ID-1499,Contractor,2015-12-15,,Active,CC-378
+ID-1517,E41517,Sofia Bennett,sofia.bennett@carmelridge.example,Technology,Infrastructure,Systems Engineer,Remote,ID-1499,Employee,2020-05-16,,Active,CC-378
+ID-1518,E41518,Guy Amar,guy.amar@carmelridge.example,Technology,Infrastructure,Systems Engineer,Tel Aviv HQ,ID-1499,Employee,2021-04-11,,Active,CC-378
+ID-1519,E41519,Ben Ronen,ben.ronen@carmelridge.example,Technology,Infrastructure,Systems Engineer,Tel Aviv HQ,ID-1499,Employee,2026-02-06,,Active,CC-378
+ID-1520,E41520,Lior Harel,lior.harel@carmelridge.example,Technology,Infrastructure,Systems Engineer,Haifa,ID-1499,Employee,2021-03-06,,Active,CC-378
+ID-1521,E41521,Marco Marsh,marco.marsh@carmelridge.example,Technology,Infrastructure,Systems Engineer,Be'er Sheva,ID-1499,Employee,2015-08-17,,On leave,CC-378
+ID-1522,E41522,Ava Brooks,ava.brooks@carmelridge.example,Technology,Infrastructure,Systems Engineer,Tel Aviv HQ,ID-1499,Employee,2020-08-02,,Active,CC-378
+ID-1523,E41523,Maya Reed,maya.reed@carmelridge.example,Technology,Identity & Access,Identity & Access Manager,Remote,ID-1008,Employee,2022-10-26,,Active,CC-772
+ID-1524,E41524,Inbar Barak,inbar.barak@carmelridge.example,Technology,Identity & Access,IAM Engineer,Tel Aviv HQ,ID-1523,Employee,2026-09-21,,Active,CC-772
+ID-1525,E41525,Elena Moreau,elena.moreau@carmelridge.example,Technology,Identity & Access,IAM Engineer,Remote,ID-1523,Employee,2020-12-26,,Active,CC-772
+ID-1526,E41526,Ava Novak,ava.novak@carmelridge.example,Technology,Identity & Access,IAM Engineer,Remote,ID-1523,Employee,2026-05-16,,Active,CC-772
+ID-1527,E41527,Noa Brenner,noa.brenner@carmelridge.example,Technology,Identity & Access,IAM Engineer,Tel Aviv HQ,ID-1523,Employee,2025-05-17,,Active,CC-772
+ID-1528,E41528,Karim Rao,karim.rao@carmelridge.example,Technology,Identity & Access,IAM Engineer,Tel Aviv HQ,ID-1523,Employee,2026-10-04,,Active,CC-772
+ID-1529,E41529,Erez Amar,erez.amar@carmelridge.example,Technology,Identity & Access,IAM Engineer,Be'er Sheva,ID-1523,Employee,2026-01-16,,Active,CC-772
+ID-1530,E41530,Gal Hayes,gal.hayes@carmelridge.example,Technology,Identity & Access,IAM Engineer,Tel Aviv HQ,ID-1523,Employee,2017-11-30,2026-09-01,Terminated,CC-772
+ID-1531,E41531,Tomas Rossi,tomas.rossi@carmelridge.example,Technology,Identity & Access,IAM Engineer,Haifa,ID-1523,Employee,2015-07-29,,Active,CC-772
+ID-1532,E41532,Adam Tanaka,adam.tanaka@carmelridge.example,Technology,Identity & Access,IAM Engineer,Be'er Sheva,ID-1523,Employee,2025-12-26,,Active,CC-772
+ID-1533,E41533,Maya Mizrahi,maya.mizrahi@carmelridge.example,Technology,Service Desk,Service Desk Manager,Be'er Sheva,ID-1008,Employee,2023-01-30,,Active,CC-970
+ID-1534,E41534,Yoav Ellis,yoav.ellis@carmelridge.example,Technology,Service Desk,Service Desk Analyst,Remote,ID-1533,Employee,2023-07-29,,Active,CC-970
+ID-1535,E41535,Samuel Petrov,samuel.petrov@carmelridge.example,Technology,Service Desk,Service Desk Analyst,Tel Aviv HQ,ID-1533,Employee,2017-11-03,,Active,CC-970
+ID-1536,E41536,Maya Petrov,maya.petrov@carmelridge.example,Technology,Service Desk,Service Desk Analyst,Tel Aviv HQ,ID-1533,Employee,2016-10-03,,Active,CC-970
+ID-1537,E41537,Avi Kowalski,avi.kowalski@carmelridge.example,Technology,Service Desk,Service Desk Analyst,Tel Aviv HQ,ID-1533,Employee,2025-08-17,,Active,CC-970
+ID-1538,E41538,Rami Cohen,rami.cohen@carmelridge.example,Technology,Service Desk,Service Desk Analyst (Contractor),Tel Aviv HQ,ID-1533,Contractor,2023-07-30,2026-09-12,Terminated,CC-970
+ID-1539,E41539,Marco Lavi,marco.lavi@carmelridge.example,Technology,Service Desk,Service Desk Analyst,Tel Aviv HQ,ID-1533,Employee,2024-10-31,,Active,CC-970
+ID-1540,E41540,Lior Ben-David,lior.bendavid@carmelridge.example,Technology,Service Desk,Service Desk Analyst,Tel Aviv HQ,ID-1533,Employee,2025-04-07,,Active,CC-970
+ID-1541,E41541,Nadav Malka,nadav.malka@carmelridge.example,Technology,Service Desk,Service Desk Analyst (Contractor),Haifa,ID-1533,Contractor,2016-01-29,2026-10-26,Terminated,CC-970
+ID-1542,E41542,Olivia Hadad,olivia.hadad@carmelridge.example,Technology,Service Desk,Service Desk Analyst,Tel Aviv HQ,ID-1533,Employee,2025-05-21,,Active,CC-970
+ID-1543,E41543,Itai Stern,itai.stern@carmelridge.example,Technology,Service Desk,Service Desk Analyst,Remote,ID-1533,Employee,2024-09-28,,Active,CC-970
+ID-1544,E41544,Ron Novak,ron.novak@carmelridge.example,Technology,Service Desk,Service Desk Analyst,Haifa,ID-1533,Employee,2022-09-24,,Active,CC-970
+ID-1545,E41545,Liam Duarte,liam.duarte@carmelridge.example,Technology,Service Desk,Service Desk Analyst,Tel Aviv HQ,ID-1533,Employee,2022-11-07,,Active,CC-970
+ID-1546,E41546,Samuel Iyer,samuel.iyer@carmelridge.example,Technology,Service Desk,Service Desk Analyst,Be'er Sheva,ID-1533,Employee,2026-03-12,,Active,CC-970
+ID-1547,E41547,Rami Turner,rami.turner@carmelridge.example,Technology,Service Desk,Service Desk Analyst,Tel Aviv HQ,ID-1533,Employee,2024-04-16,,Active,CC-970
+ID-1548,E41548,Noah Nasser,noah.nasser@carmelridge.example,Technology,Service Desk,Service Desk Analyst,Tel Aviv HQ,ID-1533,Employee,2026-04-06,,Active,CC-970
+ID-1549,E41549,Yuki Stern,yuki.stern@carmelridge.example,Technology,Service Desk,Service Desk Analyst,Remote,ID-1533,Employee,2021-04-20,,Active,CC-970
+ID-1550,E41550,Karim Sato,karim.sato@carmelridge.example,Technology,Service Desk,Service Desk Analyst,Tel Aviv HQ,ID-1533,Employee,2020-06-02,2026-11-20,Terminated,CC-970
+ID-1551,E41551,Tamar Peretz,tamar.peretz@carmelridge.example,Technology,Service Desk,Service Desk Analyst,Be'er Sheva,ID-1533,Employee,2023-03-11,,Active,CC-970
+ID-1552,E41552,Amit Duarte,amit.duarte@carmelridge.example,Technology,Service Desk,Service Desk Analyst,Haifa,ID-1533,Employee,2023-11-07,,Active,CC-970
+ID-1553,E41553,Elad Turner,elad.turner@carmelridge.example,Technology,Service Desk,Service Desk Analyst,Tel Aviv HQ,ID-1533,Employee,2022-02-12,,Active,CC-970
+ID-1554,E41554,Adam Ellis,adam.ellis@carmelridge.example,Technology,Service Desk,Service Desk Analyst,Tel Aviv HQ,ID-1533,Employee,2022-01-22,,Active,CC-970
+ID-1555,E41555,Orly Moreau,orly.moreau@carmelridge.example,Technology,Database Administration,Database Administration Manager,Be'er Sheva,ID-1008,Employee,2024-01-09,,Active,CC-371
+ID-1556,E41556,Dana Harel,dana.harel@carmelridge.example,Technology,Database Administration,Database Administrator,Tel Aviv HQ,ID-1555,Employee,2017-02-02,,Active,CC-371
+ID-1557,E41557,Lior Mizrahi,lior.mizrahi@carmelridge.example,Technology,Database Administration,Database Administrator (Contractor),Be'er Sheva,ID-1555,Contractor,2026-08-24,,Active,CC-371
+ID-1558,E41558,Hila Hughes,hila.hughes@carmelridge.example,Technology,Database Administration,Database Administrator,Be'er Sheva,ID-1555,Employee,2025-07-25,,Active,CC-371
+ID-1559,E41559,Dana Avraham,dana.avraham@carmelridge.example,Technology,Database Administration,Database Administrator,Haifa,ID-1555,Employee,2025-06-26,,Active,CC-371
+ID-1560,E41560,Amira Duarte,amira.duarte@carmelridge.example,Technology,Database Administration,Database Administrator,Tel Aviv HQ,ID-1555,Employee,2017-06-16,,Active,CC-371
+ID-1561,E41561,Inbar Duarte,inbar.duarte@carmelridge.example,Technology,Database Administration,Database Administrator,Tel Aviv HQ,ID-1555,Employee,2015-06-17,,Active,CC-371
+ID-1562,E41562,Inbar Katz,inbar.katz@carmelridge.example,Technology,Database Administration,Database Administrator,Tel Aviv HQ,ID-1555,Employee,2021-04-14,,Active,CC-371
+ID-1563,E41563,Yael Reed,yael.reed@carmelridge.example,Technology,Database Administration,Database Administrator,Tel Aviv HQ,ID-1555,Employee,2023-02-12,,Active,CC-371
+ID-1564,E41564,Orly Tanaka,orly.tanaka@carmelridge.example,Technology,Platform Engineering,Platform Engineering Manager,Tel Aviv HQ,ID-1008,Employee,2022-07-20,,Active,CC-722
+ID-1565,E41565,Ido Sutton,ido.sutton@carmelridge.example,Technology,Platform Engineering,Platform Engineering Team Lead,Tel Aviv HQ,ID-1564,Employee,2026-09-09,,Active,CC-722
+ID-1566,E41566,Ines Costa,ines.costa@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Tel Aviv HQ,ID-1565,Employee,2015-11-21,,Active,CC-722
+ID-1567,E41567,Karim Barak,karim.barak@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Tel Aviv HQ,ID-1565,Employee,2019-11-10,2026-10-30,Terminated,CC-722
+ID-1568,E41568,Ron Brooks,ron.brooks@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Haifa,ID-1565,Employee,2019-07-26,,Active,CC-722
+ID-1569,E41569,Mei Tal,mei.tal@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Haifa,ID-1565,Employee,2017-12-01,,Active,CC-722
+ID-1570,E41570,Leo Mizrahi,leo.mizrahi@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Tel Aviv HQ,ID-1565,Employee,2016-10-03,,Active,CC-722
+ID-1571,E41571,Diego Sasson,diego.sasson@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Be'er Sheva,ID-1565,Employee,2021-03-11,,Active,CC-722
+ID-1572,E41572,Matan Silva,matan.silva@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Tel Aviv HQ,ID-1565,Employee,2016-09-08,,Active,CC-722
+ID-1573,E41573,Hugo Avraham,hugo.avraham@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Tel Aviv HQ,ID-1565,Employee,2018-05-04,,Active,CC-722
+ID-1574,E41574,Roni Azulay,roni.azulay@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Be'er Sheva,ID-1565,Employee,2025-04-26,,Active,CC-722
+ID-1575,E41575,Noah Iyer,noah.iyer@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Be'er Sheva,ID-1565,Employee,2026-04-16,,Active,CC-722
+ID-1576,E41576,Yonatan Navon,yonatan.navon@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Be'er Sheva,ID-1565,Employee,2017-09-16,,Active,CC-722
+ID-1577,E41577,Leo Levi,leo.levi@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Remote,ID-1565,Employee,2025-04-06,,Active,CC-722
+ID-1578,E41578,Ron Hadad,ron.hadad@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Remote,ID-1565,Employee,2026-03-24,,Active,CC-722
+ID-1579,E41579,Nadav Carmi,nadav.carmi@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Haifa,ID-1565,Employee,2023-06-24,,Active,CC-722
+ID-1580,E41580,Owen Avraham,owen.avraham@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Tel Aviv HQ,ID-1565,Employee,2022-10-14,,Active,CC-722
+ID-1581,E41581,Assaf Avraham,assaf.avraham@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Tel Aviv HQ,ID-1565,Employee,2016-11-16,,Active,CC-722
+ID-1582,E41582,Inbar Mizrahi,inbar.mizrahi@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Tel Aviv HQ,ID-1565,Employee,2024-02-24,,Active,CC-722
+ID-1583,E41583,Guy Petrov,guy.petrov@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Tel Aviv HQ,ID-1565,Employee,2024-08-17,,Active,CC-722
+ID-1584,E41584,Roni Moreau,roni.moreau@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Tel Aviv HQ,ID-1565,Employee,2023-12-06,,Active,CC-722
+ID-1585,E41585,Elad Dahan,elad.dahan@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Tel Aviv HQ,ID-1565,Employee,2025-12-28,,Active,CC-722
+ID-1586,E41586,Jacob Novak,jacob.novak@carmelridge.example,Technology,Platform Engineering,Platform Engineer (Contractor),Remote,ID-1565,Contractor,2019-12-26,,Active,CC-722
+ID-1587,E41587,Dana Ellis,dana.ellis@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Tel Aviv HQ,ID-1565,Employee,2025-05-23,,Active,CC-722
+ID-1588,E41588,Priya Walsh,priya.walsh@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Remote,ID-1565,Employee,2020-11-15,,Active,CC-722
+ID-1589,E41589,Talia Weiss,talia.weiss@carmelridge.example,Technology,Platform Engineering,Platform Engineer (Contractor),Remote,ID-1565,Contractor,2020-05-12,,Active,CC-722
+ID-1590,E41590,David Weiss,david.weiss@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Tel Aviv HQ,ID-1565,Employee,2024-03-26,,Active,CC-722
+ID-1591,E41591,Omar Turner,omar.turner@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Tel Aviv HQ,ID-1565,Employee,2020-09-19,2026-09-26,Terminated,CC-722
+ID-1592,E41592,Elad Oren,elad.oren@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Haifa,ID-1565,Employee,2025-07-07,,Active,CC-722
+ID-1593,E41593,Mia Friedman,mia.friedman@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Tel Aviv HQ,ID-1565,Employee,2021-12-21,,Active,CC-722
+ID-1594,E41594,Hannah Malka,hannah.malka@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Haifa,ID-1565,Employee,2026-05-31,,Active,CC-722
+ID-1595,E41595,Adi Kaplan,adi.kaplan@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Tel Aviv HQ,ID-1565,Employee,2017-08-28,,Active,CC-722
+ID-1596,E41596,Michal Marsh,michal.marsh@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Tel Aviv HQ,ID-1565,Employee,2018-01-31,,Active,CC-722
+ID-1597,E41597,Zoe Mizrahi,zoe.mizrahi@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Tel Aviv HQ,ID-1565,Employee,2020-01-15,,On leave,CC-722
+ID-1598,E41598,Noah Avraham,noah.avraham@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Tel Aviv HQ,ID-1565,Employee,2022-09-27,,Active,CC-722
+ID-1599,E41599,Diego Tanaka,diego.tanaka@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Be'er Sheva,ID-1565,Employee,2024-02-03,,Active,CC-722
+ID-1600,E41600,Shira Carmi,shira.carmi@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Remote,ID-1565,Employee,2018-10-21,,Active,CC-722
+ID-1601,E41601,Ido Ellis,ido.ellis@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Remote,ID-1565,Employee,2018-05-07,,Active,CC-722
+ID-1602,E41602,Amit Kowalski,amit.kowalski@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Haifa,ID-1565,Employee,2025-04-19,,Active,CC-722
+ID-1603,E41603,Nadav Moreau,nadav.moreau@carmelridge.example,Technology,Platform Engineering,Platform Engineer,Remote,ID-1565,Employee,2019-11-29,,Active,CC-722
+ID-1604,E41604,Nadia Peretz,nadia.peretz@carmelridge.example,Technology,Application Development,Application Development Manager,Tel Aviv HQ,ID-1008,Employee,2019-05-31,,Active,CC-153
+ID-1605,E41605,Lucas Marsh,lucas.marsh@carmelridge.example,Technology,Application Development,Application Development Team Lead,Be'er Sheva,ID-1604,Employee,2018-04-15,,Active,CC-153
+ID-1606,E41606,Lior Friedman,lior.friedman@carmelridge.example,Technology,Application Development,Application Development Team Lead,Haifa,ID-1604,Employee,2016-03-13,,Active,CC-153
+ID-1607,E41607,Tomer Rao,tomer.rao@carmelridge.example,Technology,Application Development,Application Development Team Lead,Tel Aviv HQ,ID-1604,Employee,2023-01-09,,Active,CC-153
+ID-1608,E41608,Mia Hadad,mia.hadad@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1605,Employee,2019-08-21,,Active,CC-153
+ID-1609,E41609,Dana Rao,dana.rao@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1607,Employee,2021-10-27,,Active,CC-153
+ID-1610,E41610,Rachel Rossi,rachel.rossi@carmelridge.example,Technology,Application Development,Software Engineer,Remote,ID-1605,Employee,2022-02-12,,Active,CC-153
+ID-1611,E41611,Rachel Nasser,rachel.nasser@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1605,Employee,2023-04-10,,Active,CC-153
+ID-1612,E41612,Ananya Turner,ananya.turner@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1606,Employee,2022-02-21,2026-07-12,Terminated,CC-153
+ID-1613,E41613,Mateo Iyer,mateo.iyer@carmelridge.example,Technology,Application Development,Software Engineer (Contractor),Haifa,ID-1606,Contractor,2017-09-27,,Active,CC-153
+ID-1614,E41614,Ido Petrov,ido.petrov@carmelridge.example,Technology,Application Development,Software Engineer (Contractor),Remote,ID-1606,Contractor,2022-10-03,,Active,CC-153
+ID-1615,E41615,Dana Costa,dana.costa@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1607,Employee,2026-02-21,,Active,CC-153
+ID-1616,E41616,Rami Navon,rami.navon@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1606,Employee,2021-09-13,,Active,CC-153
+ID-1617,E41617,Lucas Turner,lucas.turner@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1607,Employee,2025-04-16,,Active,CC-153
+ID-1618,E41618,Assaf Foster,assaf.foster@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1607,Employee,2021-03-17,,Active,CC-153
+ID-1619,E41619,Rami Ellis,rami.ellis@carmelridge.example,Technology,Application Development,Software Engineer,Haifa,ID-1607,Employee,2024-01-09,,Active,CC-153
+ID-1620,E41620,Itai Silva,itai.silva@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1607,Employee,2024-04-05,,Active,CC-153
+ID-1621,E41621,Samuel Berg,samuel.berg@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1606,Employee,2020-12-03,,Active,CC-153
+ID-1622,E41622,Tomas Costa,tomas.costa@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1607,Employee,2020-02-01,,Active,CC-153
+ID-1623,E41623,Ethan Rao,ethan.rao@carmelridge.example,Technology,Application Development,Software Engineer,Haifa,ID-1606,Employee,2021-12-05,2026-08-15,Terminated,CC-153
+ID-1624,E41624,Olivia Brenner,olivia.brenner@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1605,Employee,2016-10-31,,Active,CC-153
+ID-1625,E41625,Avi Fleming,avi.fleming@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1605,Employee,2025-07-12,,Active,CC-153
+ID-1626,E41626,Elena Hayes,elena.hayes@carmelridge.example,Technology,Application Development,Software Engineer,Haifa,ID-1607,Employee,2020-06-05,,Active,CC-153
+ID-1627,E41627,Ananya Reed,ananya.reed@carmelridge.example,Technology,Application Development,Software Engineer (Contractor),Haifa,ID-1606,Contractor,2019-06-25,,Active,CC-153
+ID-1628,E41628,Sofia Berg,sofia.berg@carmelridge.example,Technology,Application Development,Software Engineer,Remote,ID-1606,Employee,2020-11-16,,Active,CC-153
+ID-1629,E41629,Yael Berg,yael.berg@carmelridge.example,Technology,Application Development,Software Engineer (Contractor),Haifa,ID-1607,Contractor,2017-03-29,,Active,CC-153
+ID-1630,E41630,Jacob Lindqvist,jacob.lindqvist@carmelridge.example,Technology,Application Development,Software Engineer,Haifa,ID-1605,Employee,2020-09-20,,Active,CC-153
+ID-1631,E41631,Tamar Cohen,tamar.cohen@carmelridge.example,Technology,Application Development,Software Engineer,Remote,ID-1605,Employee,2019-03-05,,Active,CC-153
+ID-1632,E41632,Liam Dahan,liam.dahan@carmelridge.example,Technology,Application Development,Software Engineer,Be'er Sheva,ID-1607,Employee,2021-08-15,,Active,CC-153
+ID-1633,E41633,Adam Sasson,adam.sasson@carmelridge.example,Technology,Application Development,Software Engineer,Haifa,ID-1607,Employee,2025-06-21,,Active,CC-153
+ID-1634,E41634,Uri Sasson,uri.sasson@carmelridge.example,Technology,Application Development,Software Engineer,Be'er Sheva,ID-1606,Employee,2017-08-17,,Active,CC-153
+ID-1635,E41635,Shira Navon,shira.navon@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1605,Employee,2018-11-24,,Active,CC-153
+ID-1636,E41636,Rachel Harel,rachel.harel@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1606,Employee,2018-04-16,2026-11-27,Terminated,CC-153
+ID-1637,E41637,Hila Malka,hila.malka@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1607,Employee,2020-12-13,,Active,CC-153
+ID-1638,E41638,Nadia Porter,nadia.porter@carmelridge.example,Technology,Application Development,Software Engineer,Be'er Sheva,ID-1605,Employee,2023-08-26,,Active,CC-153
+ID-1639,E41639,Hila Biton,hila.biton@carmelridge.example,Technology,Application Development,Software Engineer,Haifa,ID-1607,Employee,2021-12-22,,Active,CC-153
+ID-1640,E41640,Nadia Hadad,nadia.hadad@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1606,Employee,2021-10-15,,Active,CC-153
+ID-1641,E41641,Lior Rossi,lior.rossi@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1607,Employee,2024-02-16,,Active,CC-153
+ID-1642,E41642,Keren Hadad,keren.hadad@carmelridge.example,Technology,Application Development,Software Engineer,Remote,ID-1607,Employee,2016-04-13,,Active,CC-153
+ID-1643,E41643,Yoav Barak,yoav.barak@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1605,Employee,2022-03-16,,Active,CC-153
+ID-1644,E41644,Omar Nasser,omar.nasser@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1606,Employee,2019-03-24,,Active,CC-153
+ID-1645,E41645,Zoe Rosen,zoe.rosen@carmelridge.example,Technology,Application Development,Software Engineer,Haifa,ID-1607,Employee,2018-07-23,,Active,CC-153
+ID-1646,E41646,Tomas Azulay,tomas.azulay@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1607,Employee,2026-01-10,,Active,CC-153
+ID-1647,E41647,Rachel Ohana,rachel.ohana@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1607,Employee,2025-09-15,,Active,CC-153
+ID-1648,E41648,Rami Mizrahi,rami.mizrahi@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1606,Employee,2019-02-04,,Active,CC-153
+ID-1649,E41649,Omar Silva,omar.silva@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1607,Employee,2025-02-01,,Active,CC-153
+ID-1650,E41650,Lior Ronen,lior.ronen@carmelridge.example,Technology,Application Development,Software Engineer,Remote,ID-1607,Employee,2026-05-02,,Active,CC-153
+ID-1651,E41651,Leo Marsh,leo.marsh@carmelridge.example,Technology,Application Development,Software Engineer,Be'er Sheva,ID-1606,Employee,2017-03-18,,Active,CC-153
+ID-1652,E41652,Ananya Levi,ananya.levi@carmelridge.example,Technology,Application Development,Software Engineer,Remote,ID-1605,Employee,2021-04-12,,Active,CC-153
+ID-1653,E41653,Roni Hughes,roni.hughes@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1606,Employee,2025-01-23,2026-09-21,Terminated,CC-153
+ID-1654,E41654,Adam Sato,adam.sato@carmelridge.example,Technology,Application Development,Software Engineer,Haifa,ID-1607,Employee,2026-05-01,,Active,CC-153
+ID-1655,E41655,Daniel Rao,daniel.rao@carmelridge.example,Technology,Application Development,Software Engineer,Haifa,ID-1605,Employee,2018-03-15,,Active,CC-153
+ID-1656,E41656,Daniel Ellis,daniel.ellis@carmelridge.example,Technology,Application Development,Software Engineer,Remote,ID-1607,Employee,2024-05-29,,Active,CC-153
+ID-1657,E41657,Shira Nasser,shira.nasser@carmelridge.example,Technology,Application Development,Software Engineer,Haifa,ID-1606,Employee,2019-11-10,,Active,CC-153
+ID-1658,E41658,Neta Shamir,neta.shamir@carmelridge.example,Technology,Application Development,Software Engineer,Haifa,ID-1607,Employee,2024-01-01,,Active,CC-153
+ID-1659,E41659,Itai Ben-David,itai.bendavid@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1607,Employee,2023-11-08,,Active,CC-153
+ID-1660,E41660,Leah Golan,leah.golan@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1605,Employee,2019-03-21,,Active,CC-153
+ID-1661,E41661,Omer Novak,omer.novak@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1605,Employee,2022-06-17,2026-09-18,Terminated,CC-153
+ID-1662,E41662,Hannah Levi,hannah.levi@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1605,Employee,2025-11-08,,Active,CC-153
+ID-1663,E41663,Nadia Moreau,nadia.moreau@carmelridge.example,Technology,Application Development,Software Engineer (Contractor),Be'er Sheva,ID-1607,Contractor,2015-09-12,,Active,CC-153
+ID-1664,E41664,Neta Moreau,neta.moreau@carmelridge.example,Technology,Application Development,Software Engineer,Be'er Sheva,ID-1605,Employee,2017-12-24,,Active,CC-153
+ID-1665,E41665,Samuel Biton,samuel.biton@carmelridge.example,Technology,Application Development,Software Engineer,Be'er Sheva,ID-1606,Employee,2020-03-02,,Active,CC-153
+ID-1666,E41666,Marco Grant,marco.grant@carmelridge.example,Technology,Application Development,Software Engineer,Haifa,ID-1607,Employee,2021-11-19,,Active,CC-153
+ID-1667,E41667,Avi Eshel,avi.eshel@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1606,Employee,2024-07-31,,Active,CC-153
+ID-1668,E41668,Hannah Turner,hannah.turner@carmelridge.example,Technology,Application Development,Software Engineer,Be'er Sheva,ID-1605,Employee,2024-03-29,,Active,CC-153
+ID-1669,E41669,Elad Stern,elad.stern@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1605,Employee,2020-07-08,,Active,CC-153
+ID-1670,E41670,Ines Carmi,ines.carmi@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1607,Employee,2025-10-04,,Active,CC-153
+ID-1671,E41671,Ben Fleming,ben.fleming@carmelridge.example,Technology,Application Development,Software Engineer,Haifa,ID-1605,Employee,2019-07-07,,Active,CC-153
+ID-1672,E41672,Orly Ohana,orly.ohana@carmelridge.example,Technology,Application Development,Software Engineer,Haifa,ID-1607,Employee,2023-10-04,,Active,CC-153
+ID-1673,E41673,Erez Rossi,erez.rossi@carmelridge.example,Technology,Application Development,Software Engineer,Remote,ID-1607,Employee,2025-03-04,,Active,CC-153
+ID-1674,E41674,Sofia Cohen,sofia.cohen@carmelridge.example,Technology,Application Development,Software Engineer,Remote,ID-1605,Employee,2026-09-05,,Active,CC-153
+ID-1675,E41675,Samuel Bennett,samuel.bennett@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1607,Employee,2026-02-01,,Active,CC-153
+ID-1676,E41676,Rachel Weiss,rachel.weiss@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1605,Employee,2026-04-15,,Active,CC-153
+ID-1677,E41677,Ethan Biton,ethan.biton@carmelridge.example,Technology,Application Development,Software Engineer,Haifa,ID-1607,Employee,2016-06-24,,Active,CC-153
+ID-1678,E41678,Chloe Hadad,chloe.hadad@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1606,Employee,2016-05-08,,Active,CC-153
+ID-1679,E41679,Adam Biton,adam.biton@carmelridge.example,Technology,Application Development,Software Engineer (Contractor),Tel Aviv HQ,ID-1606,Contractor,2018-08-16,,Active,CC-153
+ID-1680,E41680,Mateo Stern,mateo.stern@carmelridge.example,Technology,Application Development,Software Engineer,Be'er Sheva,ID-1606,Employee,2022-02-13,,Active,CC-153
+ID-1681,E41681,Priya Sutton,priya.sutton@carmelridge.example,Technology,Application Development,Software Engineer,Be'er Sheva,ID-1606,Employee,2019-03-09,,Active,CC-153
+ID-1682,E41682,Layla Peretz,layla.peretz@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1605,Employee,2020-04-30,,Active,CC-153
+ID-1683,E41683,Liam Rossi,liam.rossi@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1606,Employee,2018-09-10,,Active,CC-153
+ID-1684,E41684,Ava Harel,ava.harel@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1606,Employee,2020-04-14,,Active,CC-153
+ID-1685,E41685,Maya Sato,maya.sato@carmelridge.example,Technology,Application Development,Software Engineer,Be'er Sheva,ID-1606,Employee,2020-10-20,,Active,CC-153
+ID-1686,E41686,Inbar Eshel,inbar.eshel@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1607,Employee,2023-01-12,,Active,CC-153
+ID-1687,E41687,Sofia Navon,sofia.navon@carmelridge.example,Technology,Application Development,Software Engineer,Tel Aviv HQ,ID-1605,Employee,2022-01-23,,Active,CC-153
+ID-1688,E41688,Omar Rao,omar.rao@carmelridge.example,Data & Analytics,Analytics,Analytics Manager,Tel Aviv HQ,ID-1009,Employee,2026-01-06,,Active,CC-969
+ID-1689,E41689,Ethan Shapiro,ethan.shapiro@carmelridge.example,Data & Analytics,Analytics,Data Analyst,Tel Aviv HQ,ID-1688,Employee,2020-03-09,,Active,CC-969
+ID-1690,E41690,Adam Rosen,adam.rosen@carmelridge.example,Data & Analytics,Analytics,Data Analyst,Tel Aviv HQ,ID-1688,Employee,2025-08-21,,Active,CC-969
+ID-1691,E41691,Ron Hayes,ron.hayes@carmelridge.example,Data & Analytics,Analytics,Data Analyst,Tel Aviv HQ,ID-1688,Employee,2022-05-25,,Active,CC-969
+ID-1692,E41692,Ariel Eshel,ariel.eshel@carmelridge.example,Data & Analytics,Analytics,Data Analyst,Tel Aviv HQ,ID-1688,Employee,2016-12-25,,Active,CC-969
+ID-1693,E41693,Nadia Navon,nadia.navon@carmelridge.example,Data & Analytics,Analytics,Data Analyst (Contractor),Tel Aviv HQ,ID-1688,Contractor,2016-08-18,,Active,CC-969
+ID-1694,E41694,Yoav Lindqvist,yoav.lindqvist@carmelridge.example,Data & Analytics,Analytics,Data Analyst,Remote,ID-1688,Employee,2017-07-24,,On leave,CC-969
+ID-1695,E41695,Amit Berg,amit.berg@carmelridge.example,Data & Analytics,Analytics,Data Analyst,Haifa,ID-1688,Employee,2020-08-07,2026-10-26,Terminated,CC-969
+ID-1696,E41696,Pavel Sasson,pavel.sasson@carmelridge.example,Data & Analytics,Analytics,Data Analyst (Contractor),Tel Aviv HQ,ID-1688,Contractor,2023-08-01,,On leave,CC-969
+ID-1697,E41697,Liam Avraham,liam.avraham@carmelridge.example,Data & Analytics,Analytics,Data Analyst,Tel Aviv HQ,ID-1688,Employee,2017-04-15,,Active,CC-969
+ID-1698,E41698,Owen Kowalski,owen.kowalski@carmelridge.example,Data & Analytics,Analytics,Data Analyst,Tel Aviv HQ,ID-1688,Employee,2015-07-29,,Active,CC-969
+ID-1699,E41699,Efrat Tal,efrat.tal@carmelridge.example,Data & Analytics,Analytics,Data Analyst,Tel Aviv HQ,ID-1688,Employee,2018-04-09,,Active,CC-969
+ID-1700,E41700,Ben Cohen,ben.cohen@carmelridge.example,Data & Analytics,Analytics,Data Analyst,Tel Aviv HQ,ID-1688,Employee,2023-06-06,,Active,CC-969
+ID-1701,E41701,Pavel Kaplan,pavel.kaplan@carmelridge.example,Data & Analytics,Analytics,Data Analyst (Contractor),Tel Aviv HQ,ID-1688,Contractor,2021-05-23,,Active,CC-969
+ID-1702,E41702,Noa Silva,noa.silva@carmelridge.example,Data & Analytics,Analytics,Data Analyst,Be'er Sheva,ID-1688,Employee,2025-03-29,,Active,CC-969
+ID-1703,E41703,Adam Porter,adam.porter@carmelridge.example,Data & Analytics,Analytics,Data Analyst,Remote,ID-1688,Employee,2022-04-13,,Active,CC-969
+ID-1704,E41704,Itai Bennett,itai.bennett@carmelridge.example,Data & Analytics,Analytics,Data Analyst,Be'er Sheva,ID-1688,Employee,2017-07-24,,Active,CC-969
+ID-1705,E41705,Maya Tanaka,maya.tanaka@carmelridge.example,Data & Analytics,Analytics,Data Analyst,Tel Aviv HQ,ID-1688,Employee,2020-06-26,,Active,CC-969
+ID-1706,E41706,Inbar Foster,inbar.foster@carmelridge.example,Data & Analytics,Analytics,Data Analyst,Tel Aviv HQ,ID-1688,Employee,2015-12-26,,Active,CC-969
+ID-1707,E41707,Ethan Haddad,ethan.haddad@carmelridge.example,Data & Analytics,Analytics,Data Analyst,Remote,ID-1688,Employee,2019-01-19,,Active,CC-969
+ID-1708,E41708,Hugo Eshel,hugo.eshel@carmelridge.example,Data & Analytics,Analytics,Data Analyst,Tel Aviv HQ,ID-1688,Employee,2024-05-27,,On leave,CC-969
+ID-1709,E41709,Mateo Rosen,mateo.rosen@carmelridge.example,Data & Analytics,Analytics,Data Analyst,Tel Aviv HQ,ID-1688,Employee,2017-05-30,,Active,CC-969
+ID-1710,E41710,Ron Rossi,ron.rossi@carmelridge.example,Data & Analytics,Analytics,Data Analyst,Tel Aviv HQ,ID-1688,Employee,2023-11-02,,Active,CC-969
+ID-1711,E41711,Ivan Rao,ivan.rao@carmelridge.example,Data & Analytics,Analytics,Data Analyst,Haifa,ID-1688,Employee,2018-10-23,,Active,CC-969
+ID-1712,E41712,Owen Barak,owen.barak@carmelridge.example,Data & Analytics,Analytics,Data Analyst,Remote,ID-1688,Employee,2018-05-05,,Active,CC-969
+ID-1713,E41713,Ivan Iyer,ivan.iyer@carmelridge.example,Data & Analytics,Analytics,Data Analyst,Tel Aviv HQ,ID-1688,Employee,2020-03-27,,Active,CC-969
+ID-1714,E41714,Noah Ben-David,noah.bendavid@carmelridge.example,Data & Analytics,Analytics,Data Analyst,Be'er Sheva,ID-1688,Employee,2020-06-13,,Active,CC-969
+ID-1715,E41715,Mateo Brooks,mateo.brooks@carmelridge.example,Data & Analytics,Analytics,Data Analyst,Be'er Sheva,ID-1688,Employee,2025-04-15,,Active,CC-969
+ID-1716,E41716,Liam Carmi,liam.carmi@carmelridge.example,Data & Analytics,Data Engineering,Data Engineering Manager,Be'er Sheva,ID-1009,Employee,2023-08-29,,Active,CC-968
+ID-1717,E41717,Yuki Sato,yuki.sato@carmelridge.example,Data & Analytics,Data Engineering,Data Engineer,Haifa,ID-1716,Employee,2016-04-01,2026-10-16,Terminated,CC-968
+ID-1718,E41718,Keren Morgan,keren.morgan@carmelridge.example,Data & Analytics,Data Engineering,Data Engineer,Remote,ID-1716,Employee,2017-02-10,,Active,CC-968
+ID-1719,E41719,Elad Lindqvist,elad.lindqvist@carmelridge.example,Data & Analytics,Data Engineering,Data Engineer,Remote,ID-1716,Employee,2018-01-02,,Active,CC-968
+ID-1720,E41720,Priya Petrov,priya.petrov@carmelridge.example,Data & Analytics,Data Engineering,Data Engineer,Tel Aviv HQ,ID-1716,Employee,2024-05-26,,On leave,CC-968
+ID-1721,E41721,Shira Costa,shira.costa@carmelridge.example,Data & Analytics,Data Engineering,Data Engineer,Haifa,ID-1716,Employee,2017-01-13,,Active,CC-968
+ID-1722,E41722,Nadav Friedman,nadav.friedman@carmelridge.example,Data & Analytics,Data Engineering,Data Engineer,Tel Aviv HQ,ID-1716,Employee,2023-08-15,,Active,CC-968
+ID-1723,E41723,Ido Nasser,ido.nasser@carmelridge.example,Data & Analytics,Data Engineering,Data Engineer,Remote,ID-1716,Employee,2025-04-06,,Active,CC-968
+ID-1724,E41724,Ananya Stern,ananya.stern@carmelridge.example,Data & Analytics,Data Engineering,Data Engineer,Tel Aviv HQ,ID-1716,Employee,2017-12-08,,Active,CC-968
+ID-1725,E41725,Sivan Ohana,sivan.ohana@carmelridge.example,Data & Analytics,Data Engineering,Data Engineer,Tel Aviv HQ,ID-1716,Employee,2022-03-14,,Active,CC-968
+ID-1726,E41726,Yuki Biton,yuki.biton@carmelridge.example,Data & Analytics,Data Engineering,Data Engineer,Tel Aviv HQ,ID-1716,Employee,2023-01-12,,Active,CC-968
+ID-1727,E41727,Tamar Reed,tamar.reed@carmelridge.example,Data & Analytics,Data Engineering,Data Engineer,Be'er Sheva,ID-1716,Employee,2026-03-08,,Active,CC-968
+ID-1728,E41728,Shira Malka,shira.malka@carmelridge.example,Data & Analytics,Data Engineering,Data Engineer,Haifa,ID-1716,Employee,2025-06-19,2026-12-01,Terminated,CC-968
+ID-1729,E41729,Talia Oren,talia.oren@carmelridge.example,Data & Analytics,Data Engineering,Data Engineer,Tel Aviv HQ,ID-1716,Employee,2020-10-14,,Active,CC-968
+ID-1730,E41730,Hugo Ohana,hugo.ohana@carmelridge.example,Data & Analytics,Data Engineering,Data Engineer,Remote,ID-1716,Employee,2021-10-09,,Active,CC-968
+ID-1731,E41731,Sofia Grant,sofia.grant@carmelridge.example,Data & Analytics,Data Engineering,Data Engineer,Haifa,ID-1716,Employee,2024-07-20,,Active,CC-968
+ID-1732,E41732,Yael Rao,yael.rao@carmelridge.example,Risk & Compliance,Compliance,Compliance Manager,Remote,ID-1010,Employee,2016-05-10,,Active,CC-160
+ID-1733,E41733,Amira Kowalski,amira.kowalski@carmelridge.example,Risk & Compliance,Compliance,Compliance Officer,Remote,ID-1732,Employee,2024-07-08,,Active,CC-160
+ID-1734,E41734,Dana Oren,dana.oren@carmelridge.example,Risk & Compliance,Compliance,Compliance Officer,Tel Aviv HQ,ID-1732,Employee,2022-01-06,,Active,CC-160
+ID-1735,E41735,Amira Shamir,amira.shamir@carmelridge.example,Risk & Compliance,Compliance,Compliance Officer,Tel Aviv HQ,ID-1732,Employee,2016-01-11,,Active,CC-160
+ID-1736,E41736,Yonatan Azulay,yonatan.azulay@carmelridge.example,Risk & Compliance,Compliance,Compliance Officer,Be'er Sheva,ID-1732,Employee,2021-11-16,,Active,CC-160
+ID-1737,E41737,Ines Oren,ines.oren@carmelridge.example,Risk & Compliance,Compliance,Compliance Officer,Tel Aviv HQ,ID-1732,Employee,2023-08-05,,Active,CC-160
+ID-1738,E41738,Assaf Nasser,assaf.nasser@carmelridge.example,Risk & Compliance,Compliance,Compliance Officer,Be'er Sheva,ID-1732,Employee,2017-06-19,,Active,CC-160
+ID-1739,E41739,Michal Tal,michal.tal@carmelridge.example,Risk & Compliance,Compliance,Compliance Officer,Remote,ID-1732,Employee,2026-07-14,,Active,CC-160
+ID-1740,E41740,Karim Duarte,karim.duarte@carmelridge.example,Risk & Compliance,Compliance,Compliance Officer,Haifa,ID-1732,Employee,2017-10-15,,Active,CC-160
+ID-1741,E41741,Ethan Lavi,ethan.lavi@carmelridge.example,Risk & Compliance,Compliance,Compliance Officer,Tel Aviv HQ,ID-1732,Employee,2021-08-29,,Active,CC-160
+ID-1742,E41742,Emma Turner,emma.turner@carmelridge.example,Risk & Compliance,Compliance,Compliance Officer,Tel Aviv HQ,ID-1732,Employee,2024-06-24,,Active,CC-160
+ID-1743,E41743,Emma Tal,emma.tal@carmelridge.example,Risk & Compliance,Compliance,Compliance Officer,Tel Aviv HQ,ID-1732,Employee,2016-12-23,,Active,CC-160
+ID-1744,E41744,Guy Ohana,guy.ohana@carmelridge.example,Risk & Compliance,Compliance,Compliance Officer,Tel Aviv HQ,ID-1732,Employee,2021-02-06,,Active,CC-160
+ID-1745,E41745,Mei Lindqvist,mei.lindqvist@carmelridge.example,Risk & Compliance,Compliance,Compliance Officer (Contractor),Be'er Sheva,ID-1732,Contractor,2019-07-07,,Active,CC-160
+ID-1746,E41746,Ben Shamir,ben.shamir@carmelridge.example,Risk & Compliance,Compliance,Compliance Officer,Tel Aviv HQ,ID-1732,Employee,2018-05-28,,Active,CC-160
+ID-1747,E41747,Jacob Peretz,jacob.peretz@carmelridge.example,Risk & Compliance,Compliance,Compliance Officer,Tel Aviv HQ,ID-1732,Employee,2019-12-07,2026-07-10,Terminated,CC-160
+ID-1748,E41748,Avi Katz,avi.katz@carmelridge.example,Risk & Compliance,Compliance,Compliance Officer,Be'er Sheva,ID-1732,Employee,2022-09-27,,Active,CC-160
+ID-1749,E41749,Samuel Peretz,samuel.peretz@carmelridge.example,Risk & Compliance,Compliance,Compliance Officer (Contractor),Tel Aviv HQ,ID-1732,Contractor,2022-02-20,,Active,CC-160
+ID-1750,E41750,Roni Haddad,roni.haddad@carmelridge.example,Risk & Compliance,Internal Audit,Internal Audit Manager,Tel Aviv HQ,ID-1010,Employee,2025-05-30,,Active,CC-349
+ID-1751,E41751,Dana Berg,dana.berg@carmelridge.example,Risk & Compliance,Internal Audit,Internal Auditor,Remote,ID-1750,Employee,2016-05-27,,Active,CC-349
+ID-1752,E41752,Diego Stern,diego.stern@carmelridge.example,Risk & Compliance,Internal Audit,Internal Auditor,Tel Aviv HQ,ID-1750,Employee,2026-05-08,,Active,CC-349
+ID-1753,E41753,Diego Silva,diego.silva@carmelridge.example,Risk & Compliance,Internal Audit,Internal Auditor (Contractor),Be'er Sheva,ID-1750,Contractor,2025-08-24,,Active,CC-349
+ID-1754,E41754,Matan Bennett,matan.bennett@carmelridge.example,Risk & Compliance,Internal Audit,Internal Auditor,Be'er Sheva,ID-1750,Employee,2020-08-22,,Active,CC-349
+ID-1755,E41755,Amira Brenner,amira.brenner@carmelridge.example,Risk & Compliance,Internal Audit,Internal Auditor,Tel Aviv HQ,ID-1750,Employee,2017-03-11,,Active,CC-349
+ID-1756,E41756,Avi Turner,avi.turner@carmelridge.example,Risk & Compliance,Internal Audit,Internal Auditor (Contractor),Tel Aviv HQ,ID-1750,Contractor,2020-08-01,,Active,CC-349
+ID-1757,E41757,Mei Bennett,mei.bennett@carmelridge.example,Risk & Compliance,Internal Audit,Internal Auditor,Tel Aviv HQ,ID-1750,Employee,2020-03-23,,Active,CC-349
+ID-1758,E41758,Priya Porter,priya.porter@carmelridge.example,Risk & Compliance,Internal Audit,Internal Auditor,Remote,ID-1750,Employee,2018-12-21,,Active,CC-349
+ID-1759,E41759,Matan Ellis,matan.ellis@carmelridge.example,Risk & Compliance,Internal Audit,Internal Auditor,Be'er Sheva,ID-1750,Employee,2018-10-31,,Active,CC-349
+ID-1760,E41760,Yael Bennett,yael.bennett@carmelridge.example,Risk & Compliance,Operational Risk,Operational Risk Manager,Remote,ID-1010,Employee,2023-07-10,,Active,CC-383
+ID-1761,E41761,David Tanaka,david.tanaka@carmelridge.example,Risk & Compliance,Operational Risk,Risk Analyst,Remote,ID-1760,Employee,2026-04-24,,Active,CC-383
+ID-1762,E41762,Olivia Petrov,olivia.petrov@carmelridge.example,Risk & Compliance,Operational Risk,Risk Analyst,Be'er Sheva,ID-1760,Employee,2018-03-24,,Active,CC-383
+ID-1763,E41763,Lucas Haddad,lucas.haddad@carmelridge.example,Risk & Compliance,Operational Risk,Risk Analyst,Haifa,ID-1760,Employee,2018-06-20,,Active,CC-383
+ID-1764,E41764,Mei Sasson,mei.sasson@carmelridge.example,Risk & Compliance,Operational Risk,Risk Analyst,Tel Aviv HQ,ID-1760,Employee,2025-03-28,,Active,CC-383
+ID-1765,E41765,Matan Rosen,matan.rosen@carmelridge.example,Risk & Compliance,Operational Risk,Risk Analyst,Remote,ID-1760,Employee,2021-06-12,,Active,CC-383
+ID-1766,E41766,Amit Avraham,amit.avraham@carmelridge.example,Risk & Compliance,Operational Risk,Risk Analyst,Tel Aviv HQ,ID-1760,Employee,2019-10-11,,Active,CC-383
+ID-1767,E41767,Noah Marsh,noah.marsh@carmelridge.example,Risk & Compliance,Operational Risk,Risk Analyst,Tel Aviv HQ,ID-1760,Employee,2024-11-25,,Active,CC-383
+ID-1768,E41768,Rami Eshel,rami.eshel@carmelridge.example,Risk & Compliance,Operational Risk,Risk Analyst,Haifa,ID-1760,Employee,2023-05-17,,Active,CC-383
+ID-1769,E41769,Sivan Azulay,sivan.azulay@carmelridge.example,Risk & Compliance,Operational Risk,Risk Analyst (Contractor),Tel Aviv HQ,ID-1760,Contractor,2026-01-20,,Active,CC-383
+ID-1770,E41770,Adi Harel,adi.harel@carmelridge.example,Executive Office,Executive Office,Executive Assistant,Remote,ID-1001,Employee,2025-01-04,,Active,CC-835
+ID-1771,E41771,Hila Adler,hila.adler@carmelridge.example,Executive Office,Executive Office,Executive Assistant,Tel Aviv HQ,ID-1001,Employee,2022-09-20,,Active,CC-835
+ID-1772,E41772,Adi Hadad,adi.hadad@carmelridge.example,Executive Office,Executive Office,Executive Assistant,Be'er Sheva,ID-1001,Employee,2015-10-05,,Active,CC-835
+ID-1773,E41773,Chloe Friedman,chloe.friedman@carmelridge.example,Executive Office,Executive Office,Executive Assistant,Tel Aviv HQ,ID-1001,Employee,2019-08-04,,Active,CC-835
+ID-1774,E41774,Ron Rosen,ron.rosen@carmelridge.example,Executive Office,Executive Office,Executive Assistant,Remote,ID-1001,Employee,2016-06-22,,Active,CC-835
+ID-1775,E41775,Rami Amar,rami.amar@carmelridge.example,Executive Office,Executive Office,Executive Assistant,Be'er Sheva,ID-1001,Employee,2016-02-29,2026-10-26,Terminated,CC-835
+ID-1776,E41776,Ines Brenner,ines.brenner@carmelridge.example,Executive Office,Executive Office,Executive Assistant,Haifa,ID-1001,Employee,2016-07-26,,Active,CC-835
+ID-1777,E41777,Hugo Shamir,hugo.shamir@carmelridge.example,Executive Office,Executive Office,Executive Assistant,Remote,ID-1001,Employee,2020-06-11,,Active,CC-835

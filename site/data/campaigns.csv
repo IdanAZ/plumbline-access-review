@@ -1,0 +1,4 @@
+campaign_id,name,type,status,launched_at,due_at,closed_at,items,completed_pct,revoked_pct,on_time_pct
+UAR-2026-Q2,Q2 2026 SOX User Access Review,User access,Closed,2026-05-31,2026-06-21,2026-06-24,2391,100,7.9,91.2
+PAR-2026-Q3,Q3 2026 Privileged Access Review,Privileged,Closed,2026-08-31,2026-09-14,2026-09-15,412,100,12.4,96.8
+UAR-2026-Q4,Q4 2026 SOX User Access Review,User access,Active,2026-11-30,2026-12-21,,885,46.3,,

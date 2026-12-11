@@ -1,0 +1,10 @@
+app_id,name,category,criticality,sox_in_scope,owner_id
+AD,Corporate Directory (AD),Directory,critical,1,ID-1523
+ENTRA,Cloud Identity (Entra ID),Directory,critical,1,ID-1523
+ERP,Ledger ERP,ERP,high,1,ID-1089
+GL,FinCore General Ledger,Finance,critical,1,ID-1011
+HR,PeopleHub HRIS,HR system,high,1,ID-1189
+CRM,Clientele CRM,CRM,medium,0,ID-1227
+PAY,PayStream Payments,Payments,critical,1,ID-1173
+TRS,Harbor Treasury,Treasury,critical,1,ID-1123
+DB,Data Admin Console,DB / admin console,critical,1,ID-1555

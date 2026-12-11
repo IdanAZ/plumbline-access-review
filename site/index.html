@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Plumbline · Access Review &amp; SoD Analytics · Idan Azarya</title>
+<meta name="description" content="Plumbline is a portfolio prototype of an access certification console: risk-ranked reviews, reviewer workbench, segregation-of-duties analytics, remediation tracking, SOX evidence export and live SQL over the identity data. Synthetic data.">
+<meta name="author" content="Idan Azarya">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://plumbline-access-review.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Idan Azarya">
+<meta property="og:title" content="Plumbline · Access Review &amp; SoD Analytics">
+<meta property="og:description" content="Quarterly access certification with SoD analytics, remediation tracking, SOX evidence export and live SQL over the identity data model. Clickable prototype, synthetic data.">
+<meta property="og:url" content="https://plumbline-access-review.pages.dev/">
+<meta property="og:image" content="https://plumbline-access-review.pages.dev/og-image.png?v=2">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Plumbline overview: campaign KPIs, burn-down chart and items needing attention for a quarterly access review">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Plumbline · Access Review &amp; SoD Analytics">
+<meta name="twitter:description" content="Access certification, SoD analytics, remediation tracking and live SQL in the browser. Clickable prototype, synthetic data.">
+<meta name="twitter:image" content="https://plumbline-access-review.pages.dev/og-image.png?v=2">
+<meta name="twitter:image:alt" content="Plumbline overview: campaign KPIs, burn-down chart and items needing attention">
+<meta name="theme-color" content="#23262B">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<nav aria-label="Skip links"><a class="skip" href="#/overview">Skip to main content</a></nav>
+<header id="global" class="gnav">
+  <button class="gicon only-m" id="navOpen" aria-label="Open menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="gbrand" href="#/overview" aria-label="Plumbline home">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6"/><path class="l1" d="M16 5v7"/><path class="l2" d="M16 12l5.5 7L16 27l-5.5-8z"/></svg>
+    <span class="gname">Plumbline</span><span class="gsep" aria-hidden="true"></span><span class="gsub">Access Review &amp; SoD Analytics</span>
+  </a>
+  <div class="gsearch" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg>
+    <input id="gSearch" type="search" placeholder="Search people, access, reviewers" aria-label="Search review items" autocomplete="off">
+    <div class="gresults" id="gResults" hidden></div>
+  </div>
+  <div class="gright">
+    <div class="gcamp" id="campPill"></div>
+    <button class="glink" id="aboutTop">About this demo</button>
+    <div class="gwho" id="who"></div>
+  </div>
+</header>
+<div id="shell">
+  <aside id="side" aria-label="Main navigation">
+    <div class="side-m only-m">
+      <span>Navigation</span>
+      <button class="iconbtn" id="navClose" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <nav id="nav" aria-label="Sections"></nav>
+    <div class="side-foot">
+      <button class="collapse-btn" id="navCollapse" aria-label="Collapse navigation" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Collapse</span></button>
+      <div class="tenant"><span class="tdot"></span><div><b>Carmel Ridge Financial</b><span>Fictional tenant · synthetic data</span></div></div>
+      <div class="side-links"><button class="linkbtn" id="aboutLink">About this demo</button><button class="linkbtn" id="resetDemo">Reset demo data</button></div>
+    </div>
+  </aside>
+  <div id="scrim"></div>
+  <div id="col">
+    <nav class="crumbbar" aria-label="Breadcrumb"><div class="crumbs" id="crumbs"></div><div class="crumb-r" id="crumbR"></div></nav>
+    <main id="main" tabindex="-1"></main>
+  </div>
+</div>
+<div id="drawer" aria-hidden="true"></div>
+<div id="modal" aria-hidden="true"></div>
+<div id="welcome" aria-hidden="true"></div>
+<div id="toasts" aria-live="polite"></div>
+<script src="app.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+role_id,name,team
+RL-GL,GL Accountant role,General Ledger
+RL-FR,Reporting Analyst role,Financial Reporting
+RL-AP,AP Specialist role,Accounts Payable
+RL-PROC,Buyer role,Procurement
+RL-TRS-FO,Treasury Dealer role,Treasury Front Office
+RL-TRS-BO,Treasury Operations Analyst role,Treasury Back Office
+RL-PAY-PROC,Payments Officer role,Payment Processing
+RL-PAY-APPR,Payments Approver role,Payment Approvals
+RL-HROPS,HR Generalist role,HR Operations
+RL-PAYROLL,Payroll Specialist role,Payroll
+RL-COMP,Compensation Analyst role,Compensation
+RL-SALES,Relationship Manager role,Commercial Banking Sales
+RL-ONB,Onboarding Specialist role,Client Onboarding
+RL-CS,Contact Center Agent role,Contact Center
+RL-CSVC,Client Servicing Officer role,Client Servicing
+RL-INFRA,Systems Engineer role,Infrastructure
+RL-IAM,IAM Engineer role,Identity & Access
+RL-DESK,Service Desk Analyst role,Service Desk
+RL-DBA,Database Administrator role,Database Administration
+RL-PLAT,Platform Engineer role,Platform Engineering
+RL-DEV,Software Engineer role,Application Development
+RL-ANA,Data Analyst role,Analytics
+RL-DE,Data Engineer role,Data Engineering
+RL-COMPL,Compliance Officer role,Compliance
+RL-AUDIT,Internal Auditor role,Internal Audit
+RL-OPRISK,Risk Analyst role,Operational Risk
+RL-EXEC,Executive Assistant role,Executive Office

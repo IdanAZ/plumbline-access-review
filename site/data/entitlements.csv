@@ -1,0 +1,51 @@
+entitlement_id,app_id,name,privileged,risk_level,description,owner_id
+AD-USERS,AD,Domain Users,0,1,Standard domain sign-in,ID-1523
+AD-VPN,AD,VPN Users,0,1,Remote network access,ID-1523
+AD-FSFIN,AD,File Share · Finance (RW),0,2,Read/write on finance shares,ID-1523
+AD-PWRESET,AD,Helpdesk Password Reset,0,2,Reset non-admin passwords,ID-1523
+AD-ACCTOPS,AD,Account Operators,1,3,Create and modify domain accounts,ID-1523
+AD-SRVOPS,AD,Server Operators,1,3,Log on to and manage servers,ID-1523
+AD-DA,AD,Domain Admins,1,4,Full control of the domain,ID-1523
+EN-LIC,ENTRA,Workplace E5 License,0,1,"Mail, docs, collaboration",ID-1523
+EN-GREADER,ENTRA,Global Reader,0,2,Read all tenant settings,ID-1523
+EN-UADMIN,ENTRA,User Administrator,1,3,Manage users and groups,ID-1523
+EN-CAADMIN,ENTRA,Conditional Access Administrator,1,3,Change sign-in policies,ID-1523
+EN-PRA,ENTRA,Privileged Role Administrator,1,4,Assign any admin role,ID-1523
+ERP-VIEW,ERP,ERP Viewer,0,1,Read-only ERP access,ID-1089
+ERP-VENDOR,ERP,Vendor Master Maintain,0,3,Create and edit suppliers and their bank accounts,ID-1089
+ERP-POCREATE,ERP,Purchase Order Create,0,2,Raise purchase orders,ID-1089
+ERP-POAPPR,ERP,Purchase Order Approve,0,3,Approve purchase orders,ID-1089
+ERP-INV,ERP,Invoice Entry,0,2,Enter supplier invoices,ID-1089
+ERP-GR,ERP,Goods Receipt,0,1,Confirm received goods,ID-1089
+ERP-ADMIN,ERP,ERP Configuration Admin,1,4,Change ERP configuration,ID-1089
+GL-INQ,GL,GL Inquiry,0,1,Read balances and journals,ID-1011
+GL-POST,GL,Journal Entry Post,0,3,Post manual journal entries,ID-1011
+GL-APPR,GL,Journal Entry Approve,0,3,Approve manual journals,ID-1011
+GL-CLOSE,GL,Period Close,0,3,Open and close accounting periods,ID-1011
+GL-COA,GL,Chart of Accounts Admin,1,4,Change the chart of accounts,ID-1011
+HR-ESS,HR,Employee Self-Service,0,1,Own profile and payslips,ID-1189
+HR-MSS,HR,Manager Self-Service,0,1,Team profiles and approvals,ID-1189
+HR-HIRE,HR,Hire / Terminate Worker,0,3,Create and end employment records,ID-1189
+HR-COMP,HR,Compensation Edit,0,3,Change salaries and bonuses,ID-1189
+HR-PAYRUN,HR,Payroll Run,0,3,Calculate and submit payroll,ID-1189
+HR-ADMIN,HR,HRIS Admin,1,4,Full HRIS administration,ID-1189
+CRM-USER,CRM,CRM User,0,1,Work with client records,ID-1227
+CRM-AM,CRM,Account Manager,0,2,Own client relationships,ID-1227
+CRM-BANK,CRM,Edit Client Bank Details,0,3,Change client payout accounts,ID-1227
+CRM-EXPORT,CRM,Export Client Data,0,3,Bulk export of client records,ID-1227
+CRM-ADMIN,CRM,CRM Admin,1,4,Full CRM administration,ID-1227
+PAY-INQ,PAY,Payment Inquiry,0,1,Look up payments,ID-1173
+PAY-CREATE,PAY,Payment Create,0,3,Create outgoing payments,ID-1173
+PAY-APPR,PAY,Payment Approve,0,3,Approve outgoing payments,ID-1173
+PAY-REL,PAY,Payment Release,0,4,Release approved payments to the network,ID-1173
+PAY-BENE,PAY,Beneficiary Maintain,0,3,Add and edit payees,ID-1173
+PAY-ADMIN,PAY,PayStream Admin,1,4,Full payments administration,ID-1173
+TRS-VIEW,TRS,Treasury Viewer,0,1,Read positions and limits,ID-1123
+TRS-TRADE,TRS,Trade Entry,0,3,Book FX and money-market trades,ID-1123
+TRS-CONF,TRS,Trade Confirmation,0,3,Confirm and settle trades,ID-1123
+TRS-LIMITS,TRS,Limits Admin,1,4,Change counterparty limits,ID-1123
+DB-REPLICA,DB,Read Replica Query,0,1,Query the reporting replica,ID-1555
+DB-PRODR,DB,Production Read,0,2,Read production databases,ID-1555
+DB-PRODW,DB,Production Write,1,4,Write to production databases,ID-1555
+DB-SCHEMA,DB,Schema Change,1,3,Run DDL in production,ID-1555
+DB-SUPER,DB,DBA Superuser,1,4,Unrestricted database superuser,ID-1555

@@ -1,0 +1,12 @@
+rule_id,name,entitlement_a,entitlement_b,severity,risk,mitigating_control
+SOD-01,Supplier setup vs payment release,ERP-VENDOR,PAY-REL,critical,One person could create a fake supplier and pay it.,Dual release above 50k; weekly supplier-bank-change report
+SOD-02,Raise vs approve purchase orders,ERP-POCREATE,ERP-POAPPR,high,Self-approval of purchases.,ERP blocks approving own PO
+SOD-03,Post vs approve journals,GL-POST,GL-APPR,high,Manual journals could be posted and approved by the same person.,Journal approval log reviewed monthly
+SOD-04,Create vs approve payments,PAY-CREATE,PAY-APPR,critical,One person could create and approve an outgoing payment.,None
+SOD-05,Edit payees vs approve payments,PAY-BENE,PAY-APPR,critical,Payee bank details could be changed and the payment approved.,Payee changes call-back verified
+SOD-06,Hire vs run payroll,HR-HIRE,HR-PAYRUN,high,A ghost employee could be created and paid.,Payroll variance report to CFO
+SOD-07,Change salaries vs run payroll,HR-COMP,HR-PAYRUN,high,Salary changes could be paid out without a second check.,None
+SOD-08,Client bank details vs payment release,CRM-BANK,PAY-REL,high,Client payout account could be redirected and released.,None
+SOD-09,Book vs confirm trades,TRS-TRADE,TRS-CONF,critical,Front office could confirm its own trades.,None
+SOD-10,DB superuser vs journal posting,DB-SUPER,GL-POST,high,Ledger data could be changed outside the application.,DB activity monitoring
+SOD-11,Invoice entry vs payment approval,ERP-INV,PAY-APPR,medium,Invoices could be entered and paid by the same person.,Three-way match in ERP
